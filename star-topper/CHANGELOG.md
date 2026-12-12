@@ -4,6 +4,6 @@ Big glowing 5-point star that slides onto the top of an artificial Christmas tre
 
 Page: https://hardwaremack-prog.github.io/3D-Prints/changelog.html?p=star-topper
 
-## v1 (2026-12-12)
+## v1 (2026-12-12 11:57 ET)
 
 First version: 160 mm bevelled star with a 60 x 33 x 14 mm light pocket, snap-in back cover and cable groove; separate tapered sleeve (26 to 13 mm bore, flex slits) with a dovetail rail that slides up into the star.

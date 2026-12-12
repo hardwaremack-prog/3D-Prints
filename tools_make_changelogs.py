@@ -7,6 +7,7 @@ for p in d["projects"]:
     if v: lines += [f"**✓ Verified working on the A1 mini** ({v['date']}): {v['note']}", ""]
     lines += [f"Page: https://hardwaremack-prog.github.io/3D-Prints/changelog.html?p={p['id']}", ""]
     for c in p["changes"]:
-        lines += [f"## {c['version']} ({c['date']})", "", c["text"], ""]
+        when = c["time"].replace("T", " ")[:16] + " ET" if c.get("time") else c["date"]
+        lines += [f"## {c['version']} ({when})", "", c["text"], ""]
     open(f"{p['folder']}/CHANGELOG.md", "w").write("\n".join(lines))
     print("wrote", p["folder"] + "/CHANGELOG.md")

@@ -4,6 +4,6 @@ Stand-up case for the Pi Mesh backplane PCB behind a Raspberry Pi 400/500: Helte
 
 Page: https://hardwaremack-prog.github.io/3D-Prints/changelog.html?p=pi-mesh-case
 
-## v1 (2026-12-12)
+## v1 (2026-12-12 02:33 ET)
 
 Added from the "RPi400 backplane PCB project" chat: rebuilt from its OpenSCAD design with all its final fixes (mirrored front view, blind standoff holes, battery pocket and lead exit), then sliced for the A1 mini. Needs the Pi Mesh backplane PCB, 4 M2.5 self-tapping screws and 2 M2.5 screws for the back cover.

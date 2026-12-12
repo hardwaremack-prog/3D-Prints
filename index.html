@@ -206,7 +206,10 @@ const absUrl = p => new URL(p, location.href).href;
 const studioLink = p => isMac ? "bambustudioopen://" + encodeURIComponent(absUrl(p)) : "bambustudio://open?file=" + encodeURIComponent(absUrl(p));
 let helperUrl = ""; try { helperUrl = localStorage.getItem("helperUrl") || ""; } catch(e) {}
 const helperLink = (path) => (helperUrl ? helperUrl.replace(/\/+$/,"") : "#helper") + "/send?" + new URLSearchParams({url: absUrl(path), name: path.split("/").pop()});
-const fmtDate = d => new Date(d + "T12:00:00").toLocaleDateString(undefined, {month:"short", day:"numeric", year:"numeric"});
+const fmtDate = d => d.length > 10
+  ? (() => { const t = new Date(d); return t.toLocaleDateString(undefined, {month:"short", day:"numeric", year:"numeric", timeZone:"America/Detroit"}) + " \u00b7 " + t.toLocaleTimeString(undefined, {hour:"numeric", minute:"2-digit", timeZone:"America/Detroit", timeZoneName:"short"}); })()
+  : new Date(d + "T12:00:00").toLocaleDateString(undefined, {month:"short", day:"numeric", year:"numeric"});
+const when = c => c.time || c.date;   // change entries carry an exact time (Detroit) when known
 // my printer + current price (printer.json is refreshed daily by a GitHub Action)
 try {
   const pr = await (await fetch("printer.json", {cache:"no-store"})).json();
@@ -223,17 +226,17 @@ try {
 const data = await (await fetch("projects.json", {cache:"no-store"})).json();
 document.getElementById("printer").textContent = `Everything designed for the ${data.printer}. Newest changes first.`;
 
-const projects = data.projects.slice().sort((a,b) => b.changes[0].date.localeCompare(a.changes[0].date));
+const projects = data.projects.slice().sort((a,b) => when(b.changes[0]).localeCompare(when(a.changes[0])));
 const fileCount = projects.reduce((n,p) => n + p.files.length, 0);
 document.getElementById("stats").innerHTML = [
-  [projects.length, "projects"], [fileCount, "files"], [projects.filter(p=>p.verified).length + data.missing.filter(m=>m.verified).length, "verified prints"], [fmtDate(data.updated), "last update"]
+  [projects.length, "projects"], [fileCount, "files"], [projects.filter(p=>p.verified).length + data.missing.filter(m=>m.verified).length, "verified prints"], [fmtDate(data.updated_time || data.updated), "last update"]
 ].map(([b,s]) => `<div class="stat"><b>${esc(b)}</b><small>${s}</small></div>`).join("");
 
 // feed
 const feed = projects.flatMap(p => p.changes.map(c => ({...c, p})))
-  .sort((a,b) => b.date.localeCompare(a.date)).slice(0, 8);
+  .sort((a,b) => when(b).localeCompare(when(a))).slice(0, 8);
 document.getElementById("feed").innerHTML = feed.map(c => `
-  <div class="feed-row"><div class="mono">${esc(fmtDate(c.date))}</div>
+  <div class="feed-row"><div class="mono">${esc(fmtDate(when(c)))}</div>
   <div class="what"><b data-go="${c.p.id}">${esc(c.p.name)}</b> <span class="mono">${esc(c.version)}</span> · ${esc(c.text)}</div></div>`).join("");
 document.querySelectorAll("[data-go]").forEach(el => el.onclick = () =>
   document.getElementById(el.dataset.go).scrollIntoView({behavior:"smooth"}));
@@ -250,7 +253,7 @@ document.getElementById("grid").innerHTML = projects.map(p => {
     <div class="scrollwrap"><div class="body">
       <h3>${esc(p.name)}</h3>
       <p>${esc(p.tagline)}</p>
-      <div class="latest"><span class="mono">${esc(latest.version)} · ${esc(fmtDate(latest.date))}</span><br>${esc(latest.text)}</div>
+      <div class="latest"><span class="mono">${esc(latest.version)} · Updated ${esc(fmtDate(when(latest)))}</span><br>${esc(latest.text)}</div>
       ${p.verified ? vBadge(p.verified) : `<span class="unv">Not verified on the printer yet</span>`}
       <div class="meta"><span>Size</span><b>${esc(p.size)}</b><span>Material</span><b>${esc(p.material)}</b></div>
       ${p.plates ? `<div class="print"><b>Print it</b>${p.plates.map(pl => `<div class="plate">
@@ -264,7 +267,7 @@ document.getElementById("grid").innerHTML = projects.map(p => {
           <span>${esc(f.label)}</span><small>${esc(f.note || f.path.split(".").pop().toUpperCase())}</small></a></li>`).join("")}</ul>
       </details>
       <details><summary>Change history (${p.changes.length})</summary>
-        <ul class="hist">${p.changes.map(c => `<li><span class="mono">${esc(c.version)} · ${esc(fmtDate(c.date))}</span><br>${esc(c.text)}</li>`).join("")}</ul>
+        <ul class="hist">${p.changes.map(c => `<li><span class="mono">${esc(c.version)} · ${esc(fmtDate(when(c)))}</span><br>${esc(c.text)}</li>`).join("")}</ul>
       </details>
     </div><div class="rail" aria-hidden="true"><div class="thumb"></div></div></div>
     <div class="foot">

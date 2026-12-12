@@ -67,7 +67,8 @@
         {
           "date": "2026-12-12",
           "version": "v1",
-          "text": "First version: 160 mm bevelled star with a 60 x 33 x 14 mm light pocket, snap-in back cover and cable groove; separate tapered sleeve (26 to 13 mm bore, flex slits) with a dovetail rail that slides up into the star."
+          "text": "First version: 160 mm bevelled star with a 60 x 33 x 14 mm light pocket, snap-in back cover and cable groove; separate tapered sleeve (26 to 13 mm bore, flex slits) with a dovetail rail that slides up into the star.",
+          "time": "2026-12-12T11:57-05:00"
         }
       ]
     },
@@ -126,7 +127,8 @@
         {
           "date": "2026-12-12",
           "version": "v1",
-          "text": "First version: 9 + 7 LED ring matched to the board's pins, end ledges with fences, USB-C opening, EN/BOOT pen holes, snap lid, \"LightShow16\" engraved on top."
+          "text": "First version: 9 + 7 LED ring matched to the board's pins, end ledges with fences, USB-C opening, EN/BOOT pen holes, snap lid, \"LightShow16\" engraved on top.",
+          "time": "2026-12-12T02:33-05:00"
         }
       ]
     },
@@ -189,42 +191,50 @@
         {
           "date": "2026-12-12",
           "version": "v5.2",
-          "text": "Added a 5-cases-on-one-plate file. The plate scraper now has its own project."
+          "text": "Added a 5-cases-on-one-plate file. The plate scraper now has its own project.",
+          "time": "2026-12-12T02:33-05:00"
         },
         {
           "date": "2026-12-12",
           "version": "v5.2",
-          "text": "\"ESP32\" engraved on the lid top. Same fit as the verified v5.1; PETG uses the same anti-stringing settings."
+          "text": "\"ESP32\" engraved on the lid top. Same fit as the verified v5.1; PETG uses the same anti-stringing settings.",
+          "time": "2026-12-12T02:33-05:00"
         },
         {
           "date": "2026-12-12",
           "version": "v5.1+",
-          "text": "Added to the tracker; timelapse added to the proven PETG file, plus a PLA version."
+          "text": "Added to the tracker; timelapse added to the proven PETG file, plus a PLA version.",
+          "time": "2026-12-12T02:33-05:00"
         },
         {
           "date": "2026-12-11",
           "version": "v5.1",
-          "text": "BOOT (IO0) peg 0.3 mm longer so a light press clicks the button."
+          "text": "BOOT (IO0) peg 0.3 mm longer so a light press clicks the button.",
+          "time": "2026-12-12T02:33-05:00"
         },
         {
           "date": "2026-12-11",
           "version": "v5",
-          "text": "Firmer snap (taller ramped bumps) and posts that hold a plug-in screen socket."
+          "text": "Firmer snap (taller ramped bumps) and posts that hold a plug-in screen socket.",
+          "time": "2026-12-12T02:33-05:00"
         },
         {
           "date": "2026-12-11",
           "version": "v4",
-          "text": "Lid lip built on solid wall so nothing prints over air; walls 2.4 mm."
+          "text": "Lid lip built on solid wall so nothing prints over air; walls 2.4 mm.",
+          "time": "2026-12-12T02:33-05:00"
         },
         {
           "date": "2026-12-11",
           "version": "v3",
-          "text": "Sized to your board; flex-button hinges moved to the walls; anti-stringing PETG settings."
+          "text": "Sized to your board; flex-button hinges moved to the walls; anti-stringing PETG settings.",
+          "time": "2026-12-12T02:33-05:00"
         },
         {
           "date": "2026-12-11",
           "version": "v1",
-          "text": "First slim and jumper-wire versions, plus the plate scraper."
+          "text": "First slim and jumper-wire versions, plus the plate scraper.",
+          "time": "2026-12-12T02:33-05:00"
         }
       ]
     },
@@ -296,7 +306,8 @@
         {
           "date": "2026-12-12",
           "version": "v1",
-          "text": "First version. Jig rests on the ESP32 module and USB-C port and sets the screen 6.0 mm above the board, with the screen's GND on the 6th pin from the USB end. Two thin levers reach under the screen edge to EN and BOOT. New lid for the v5 base: window moved over the stacked screen, 1.6 mm taller, button pegs press the levers. Gauge trims the screen pins to 2 mm below the black plastic."
+          "text": "First version. Jig rests on the ESP32 module and USB-C port and sets the screen 6.0 mm above the board, with the screen's GND on the 6th pin from the USB end. Two thin levers reach under the screen edge to EN and BOOT. New lid for the v5 base: window moved over the stacked screen, 1.6 mm taller, button pegs press the levers. Gauge trims the screen pins to 2 mm below the black plastic.",
+          "time": "2026-12-12T12:47-05:00"
         }
       ]
     },
@@ -360,7 +371,8 @@
         {
           "date": "2026-12-12",
           "version": "v1",
-          "text": "First version, based on the verified Tidbit case v5.1: 14 mm wider on the SD module side, a 15 x 9 mm card slot with a collar, and a pop-on cap (two click bumps, pull ridge) that covers the card. SHELF engraved on the lid."
+          "text": "First version, based on the verified Tidbit case v5.1: 14 mm wider on the SD module side, a 15 x 9 mm card slot with a collar, and a pop-on cap (two click bumps, pull ridge) that covers the card. SHELF engraved on the lid.",
+          "time": "2026-12-12T02:33-05:00"
         }
       ]
     },
@@ -453,47 +465,56 @@
         {
           "date": "2026-12-12",
           "version": "v3.4",
-          "text": "v3.3 test print works (board stops, antenna channel, battery fit). Both button pegs (PRG/BOOT and RST) 0.3 mm shorter so the closed case doesn't hold the buttons down."
+          "text": "v3.3 test print works (board stops, antenna channel, battery fit). Both button pegs (PRG/BOOT and RST) 0.3 mm shorter so the closed case doesn't hold the buttons down.",
+          "time": "2026-12-12T16:16-05:00"
         },
         {
           "date": "2026-12-12",
           "version": "v3.3",
-          "text": "From the v3.2 test print: BOOT (PRG) peg moved 0.4 mm back toward the screen, RST peg 0.4 mm shorter so closing the lid no longer presses reset. The far-end board support is much stiffer (deeper rib) and now has end stops plus a side peg, so pushing in a USB-C plug can't shove the board around. The fragile wall clips are gone: the coil antenna snaps into one solid channel on that support and rests on the battery, and nothing hangs over the battery any more."
+          "text": "From the v3.2 test print: BOOT (PRG) peg moved 0.4 mm back toward the screen, RST peg 0.4 mm shorter so closing the lid no longer presses reset. The far-end board support is much stiffer (deeper rib) and now has end stops plus a side peg, so pushing in a USB-C plug can't shove the board around. The fragile wall clips are gone: the coil antenna snaps into one solid channel on that support and rests on the battery, and nothing hangs over the battery any more.",
+          "time": "2026-12-12T11:33-05:00"
         },
         {
           "date": "2026-12-12",
           "version": "v3.2",
-          "text": "Lid holds on much tighter: snap bumps 0.75 mm tall (was 0.55) and 3 per side (was 2), walls 2.8 mm so the lid grooves stay strong. PRG/RST button pegs 0.3 mm shorter, and the BOOT (PRG) peg moved 0.6 mm closer to the USB-C port. The coil-antenna holders are now small V-clips on the base wall (were large C-clips under the lid): drop the coil in before closing. V3 still engraved on the lid. Outside grows 0.8 mm each way."
+          "text": "Lid holds on much tighter: snap bumps 0.75 mm tall (was 0.55) and 3 per side (was 2), walls 2.8 mm so the lid grooves stay strong. PRG/RST button pegs 0.3 mm shorter, and the BOOT (PRG) peg moved 0.6 mm closer to the USB-C port. The coil-antenna holders are now small V-clips on the base wall (were large C-clips under the lid): drop the coil in before closing. V3 still engraved on the lid. Outside grows 0.8 mm each way.",
+          "time": "2026-12-12T03:00-05:00"
         },
         {
           "date": "2026-12-12",
           "version": "v3.1",
-          "text": "Added 3-cases-on-one-plate files (3 is the most that fit the A1 mini bed)."
+          "text": "Added 3-cases-on-one-plate files (3 is the most that fit the A1 mini bed).",
+          "time": "2026-12-12T02:33-05:00"
         },
         {
           "date": "2026-12-12",
           "version": "v3.1",
-          "text": "\"V3\" engraved on the lid top. PETG files now use the anti-stringing settings (255°C, longer retract, wipe, travel stays over the part)."
+          "text": "\"V3\" engraved on the lid top. PETG files now use the anti-stringing settings (255\u00b0C, longer retract, wipe, travel stays over the part).",
+          "time": "2026-12-12T02:33-05:00"
         },
         {
           "date": "2026-12-12",
           "version": "v3+",
-          "text": "Added to the tracker; timelapse added, plus PLA versions."
+          "text": "Added to the tracker; timelapse added, plus PLA versions.",
+          "time": "2026-12-12T02:33-05:00"
         },
         {
           "date": "2026-12-11",
           "version": "v3",
-          "text": "Back to the end-ledge idea that worked: a rib across the case holds the board, battery slides under it; 2.4 mm shorter."
+          "text": "Back to the end-ledge idea that worked: a rib across the case holds the board, battery slides under it; 2.4 mm shorter.",
+          "time": "2026-12-12T02:33-05:00"
         },
         {
           "date": "2026-12-11",
           "version": "v2",
-          "text": "Bigger for the 3000 mAh battery, stronger snap, screen window moved; external SMA antenna option."
+          "text": "Bigger for the 3000 mAh battery, stronger snap, screen window moved; external SMA antenna option.",
+          "time": "2026-12-12T02:33-05:00"
         },
         {
           "date": "2026-12-11",
           "version": "v1",
-          "text": "First snap case for an 803450 battery with coil-antenna clips."
+          "text": "First snap case for an 803450 battery with coil-antenna clips.",
+          "time": "2026-12-12T02:33-05:00"
         }
       ]
     },
@@ -582,12 +603,14 @@
         {
           "date": "2026-12-12",
           "version": "v1",
-          "text": "Added 3-cases-on-one-plate files (3 is the most that fit the A1 mini bed)."
+          "text": "Added 3-cases-on-one-plate files (3 is the most that fit the A1 mini bed).",
+          "time": "2026-12-12T02:33-05:00"
         },
         {
           "date": "2026-12-12",
           "version": "v1",
-          "text": "First V4 version: the Heltec V3 v3.1 case with \"V4\" engraved on the lid. Heltec says the V4 keeps the V3's size and pin layout; its new solar and GPS plugs fit in the spare room. Test-fit the screen window and buttons on the first print."
+          "text": "First V4 version: the Heltec V3 v3.1 case with \"V4\" engraved on the lid. Heltec says the V4 keeps the V3's size and pin layout; its new solar and GPS plugs fit in the spare room. Test-fit the screen window and buttons on the first print.",
+          "time": "2026-12-12T02:33-05:00"
         }
       ]
     },
@@ -639,37 +662,44 @@
         {
           "date": "2026-12-12",
           "version": "v4.2",
-          "text": "Gentler snap pins on the base: the catch is 0.2 mm instead of 0.35 mm with a sloped ramp, and the slot is wider so the prongs flex more. The tree comes off with a firm pull. Only the base changed; your printed tree still fits."
+          "text": "Gentler snap pins on the base: the catch is 0.2 mm instead of 0.35 mm with a sloped ramp, and the slot is wider so the prongs flex more. The tree comes off with a firm pull. Only the base changed; your printed tree still fits.",
+          "time": "2026-12-12T11:32-05:00"
         },
         {
           "date": "2026-12-12",
           "version": "v4.1",
-          "text": "Verified working on the A1 mini."
+          "text": "Verified working on the A1 mini.",
+          "time": "2026-12-12T02:33-05:00"
         },
         {
           "date": "2026-12-12",
           "version": "v4.1",
-          "text": "Print-ready files now include timelapse camera steps, so the printer can record a timelapse."
+          "text": "Print-ready files now include timelapse camera steps, so the printer can record a timelapse.",
+          "time": "2026-12-12T02:33-05:00"
         },
         {
           "date": "2026-12-11",
           "version": "v4",
-          "text": "Back to two pieces. Two split snap pins in the base lock into plugs inside the tree so it clicks on securely. Print-ready files for PLA and PETG."
+          "text": "Back to two pieces. Two split snap pins in the base lock into plugs inside the tree so it clicks on securely. Print-ready files for PLA and PETG.",
+          "time": "2026-12-12T02:33-05:00"
         },
         {
           "date": "2026-12-11",
           "version": "v3",
-          "text": "Tried a one-piece tree and base (178 mm total) with a separate board tray. Dropped because the tree got too short."
+          "text": "Tried a one-piece tree and base (178 mm total) with a separate board tray. Dropped because the tree got too short.",
+          "time": "2026-12-12T02:33-05:00"
         },
         {
           "date": "2026-12-11",
           "version": "v2",
-          "text": "Rectangular base with a 150 x 104 mm bay for the ESP32 board and WLED controllers, cable slots on both ends."
+          "text": "Rectangular base with a 150 x 104 mm bay for the ESP32 board and WLED controllers, cable slots on both ends.",
+          "time": "2026-12-12T02:33-05:00"
         },
         {
           "date": "2026-12-11",
           "version": "v1",
-          "text": "First version: 178 mm twisted-star hollow tree on a round base with a pocket for the ESP32 LED fan."
+          "text": "First version: 178 mm twisted-star hollow tree on a round base with a pocket for the ESP32 LED fan.",
+          "time": "2026-12-12T02:33-05:00"
         }
       ],
       "verified": {
@@ -748,12 +778,14 @@
         {
           "date": "2026-12-12",
           "version": "v1+",
-          "text": "Print-ready PLA and PETG files with timelapse for every part, so each one can be sent from the iPhone."
+          "text": "Print-ready PLA and PETG files with timelapse for every part, so each one can be sent from the iPhone.",
+          "time": "2026-12-12T02:33-05:00"
         },
         {
           "date": "2026-11-05",
           "version": "v1",
-          "text": "Dash Node (USB-C pass-through, SMA antenna tower, magnet pockets) and Shelf Brick (LiPo bay, microSD tray, slide switch, lanyard loop)."
+          "text": "Dash Node (USB-C pass-through, SMA antenna tower, magnet pockets) and Shelf Brick (LiPo bay, microSD tray, slide switch, lanyard loop).",
+          "time": "2026-12-12T02:33-05:00"
         }
       ],
       "verified": null,
@@ -835,17 +867,20 @@
         {
           "date": "2026-12-12",
           "version": "v1.1+",
-          "text": "Print-ready PLA and PETG files with timelapse for every part, so each one can be sent from the iPhone."
+          "text": "Print-ready PLA and PETG files with timelapse for every part, so each one can be sent from the iPhone.",
+          "time": "2026-12-12T02:33-05:00"
         },
         {
           "date": "2026-12-07",
           "version": "v1.1",
-          "text": "Matching keyboard and one-button mouse shells added."
+          "text": "Matching keyboard and one-button mouse shells added.",
+          "time": "2026-12-12T02:33-05:00"
         },
         {
           "date": "2026-12-07",
           "version": "v1",
-          "text": "Macintosh 128K-style case with stepped base, side vents, microSD 'floppy' slot and 'Tidbit Computer 512K' on the back."
+          "text": "Macintosh 128K-style case with stepped base, side vents, microSD 'floppy' slot and 'Tidbit Computer 512K' on the back.",
+          "time": "2026-12-12T02:33-05:00"
         }
       ],
       "verified": null,
@@ -988,7 +1023,8 @@
         {
           "date": "2026-12-12",
           "version": "v1",
-          "text": "Added from the \"RPi400 backplane PCB project\" chat: rebuilt from its OpenSCAD design with all its final fixes (mirrored front view, blind standoff holes, battery pocket and lead exit), then sliced for the A1 mini. Needs the Pi Mesh backplane PCB, 4 M2.5 self-tapping screws and 2 M2.5 screws for the back cover."
+          "text": "Added from the \"RPi400 backplane PCB project\" chat: rebuilt from its OpenSCAD design with all its final fixes (mirrored front view, blind standoff holes, battery pocket and lead exit), then sliced for the A1 mini. Needs the Pi Mesh backplane PCB, 4 M2.5 self-tapping screws and 2 M2.5 screws for the back cover.",
+          "time": "2026-12-12T02:33-05:00"
         }
       ]
     },
@@ -1042,12 +1078,14 @@
         {
           "date": "2026-12-12",
           "version": "v1.1",
-          "text": "Moved into its own project; added a 5-on-one-plate file."
+          "text": "Moved into its own project; added a 5-on-one-plate file.",
+          "time": "2026-12-12T02:33-05:00"
         },
         {
           "date": "2026-12-11",
           "version": "v1",
-          "text": "First version, printed on the same plate as the Tidbit case: 4 mm handle tapering to a 0.6 mm edge."
+          "text": "First version, printed on the same plate as the Tidbit case: 4 mm handle tapering to a 0.6 mm edge.",
+          "time": "2026-12-12T02:33-05:00"
         }
       ]
     },
@@ -1092,17 +1130,20 @@
         {
           "date": "2026-12-12",
           "version": "v1+",
-          "text": "Verified working on the A1 mini."
+          "text": "Verified working on the A1 mini.",
+          "time": "2026-12-12T02:33-05:00"
         },
         {
           "date": "2026-12-12",
           "version": "v1+",
-          "text": "Added to the tracker with timelapse."
+          "text": "Added to the tracker with timelapse.",
+          "time": "2026-12-12T02:33-05:00"
         },
         {
           "date": "2026-12-11",
           "version": "v1",
-          "text": "Custom bin: 3.6 cm tall against the printer, 7.5 cm on the far side, finger notch to lift it."
+          "text": "Custom bin: 3.6 cm tall against the printer, 7.5 cm on the far side, finger notch to lift it.",
+          "time": "2026-12-12T02:33-05:00"
         }
       ]
     },
@@ -1149,10 +1190,12 @@
         {
           "date": "2026-12-12",
           "version": "v1",
-          "text": "Added the MakerWorld design (fits the BLB489, ~186 prints, 4.3 stars) with a stronger print profile: 5 walls instead of 2, 40% infill instead of 15%, PETG at 255 °C, tree supports. Run it briefly with the housing closed and safety glasses on before real use."
+          "text": "Added the MakerWorld design (fits the BLB489, ~186 prints, 4.3 stars) with a stronger print profile: 5 walls instead of 2, 40% infill instead of 15%, PETG at 255 \u00b0C, tree supports. Run it briefly with the housing closed and safety glasses on before real use.",
+          "time": "2026-12-12T02:33-05:00"
         }
       ]
     }
   ],
-  "missing": []
+  "missing": [],
+  "updated_time": "2026-12-12T16:16-05:00"
 }

@@ -42,7 +42,9 @@ h1{font-size:clamp(24px,5vw,34px);line-height:1.1;margin:0 0 6px;letter-spacing:
 </div>
 <script>
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const fmt = d => new Date(d + "T12:00:00").toLocaleDateString(undefined, {month:"short", day:"numeric", year:"numeric"});
+const fmt = d => d.length > 10
+  ? (() => { const t = new Date(d); return t.toLocaleDateString(undefined, {month:"short", day:"numeric", year:"numeric", timeZone:"America/Detroit"}) + " \u00b7 " + t.toLocaleTimeString(undefined, {hour:"numeric", minute:"2-digit", timeZone:"America/Detroit", timeZoneName:"short"}); })()
+  : new Date(d + "T12:00:00").toLocaleDateString(undefined, {month:"short", day:"numeric", year:"numeric"});
 (async () => {
   const data = await (await fetch("projects.json", {cache:"no-store"})).json();
   const id = new URLSearchParams(location.search).get("p");
@@ -54,7 +56,7 @@ const fmt = d => new Date(d + "T12:00:00").toLocaleDateString(undefined, {month:
       <div><h1>${esc(p.name)}</h1><p class="sub">${esc(p.tagline)}</p>
       ${v ? `<div class="vb">✓ Verified working with my 3D printer · ${esc(fmt(v.date))}</div>` : ""}</div></div>
     <ol class="tl">${p.changes.map((c,i) => `<li><div class="card">
-      <span class="ver">${esc(c.version)}</span><span class="date">${esc(fmt(c.date))}</span>${i === 0 ? '<span class="latest">Latest</span>' : ""}
+      <span class="ver">${esc(c.version)}</span><span class="date">${esc(fmt(c.time || c.date))}</span>${i === 0 ? '<span class="latest">Latest</span>' : ""}
       <p>${esc(c.text)}</p></div></li>`).join("")}</ol>
     <div class="others"><span>Other change logs:</span> ${data.projects.filter(x => x.id !== p.id).map(x => `<a href="?p=${x.id}">${esc(x.name)}</a>`).join("")}</div>`;
 })();
