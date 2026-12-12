@@ -3,6 +3,187 @@
   "updated": "2026-12-12",
   "projects": [
     {
+      "id": "tidbit-snap-case",
+      "name": "Tidbit ESP32 + OLED Snap Case",
+      "tagline": "Small snap-together case for the NodeMCU ESP32 and yellow/blue OLED, with flex buttons for EN and BOOT. Plus the plate scraper.",
+      "status": "Done",
+      "folder": "tidbit-snap-case",
+      "preview": "tidbit-snap-case/images/preview.png",
+      "gallery": [
+        "tidbit-snap-case/images/scraper.png"
+      ],
+      "model": [
+        {
+          "file": "tidbit-snap-case/stl/Tidbit-Case-slim-bottom.stl",
+          "color": "#9fc3e8",
+          "z": 0
+        },
+        {
+          "file": "tidbit-snap-case/stl/Tidbit-Case-slim-lid.stl",
+          "color": "#9fc3e8",
+          "z": 0
+        }
+      ],
+      "size": "56.6 x 36.6 x 22 mm",
+      "material": "Clear PETG (proven), or PLA",
+      "verified": {
+        "date": "2026-12-11",
+        "note": "Printed on the A1 mini: board fit, lid snapped, EN/BOOT buttons worked. v5.1 only lengthens the BOOT peg."
+      },
+      "plates": [
+        {
+          "label": "Case (base + lid)",
+          "path": "tidbit-snap-case/plates/Tidbit-Snap-Case.3mf",
+          "sd": {
+            "PETG": "tidbit-snap-case/print-ready/Tidbit-Snap-Case-v5.1-PETG-A1mini.gcode.3mf",
+            "PLA": "tidbit-snap-case/print-ready/Tidbit-Snap-Case-v5.1-PLA-A1mini.gcode.3mf"
+          },
+          "note": "PETG file is the one you printed, ~46 min"
+        },
+        {
+          "label": "Plate scraper",
+          "path": "tidbit-snap-case/plates/Plate-Scraper.3mf",
+          "sd": {
+            "PLA": "tidbit-snap-case/print-ready/Plate-Scraper-PLA-A1mini.gcode.3mf",
+            "PETG": "tidbit-snap-case/print-ready/Plate-Scraper-PETG-A1mini.gcode.3mf"
+          },
+          "note": "~25 min"
+        }
+      ],
+      "files": [
+        {
+          "label": "Base (STL)",
+          "path": "tidbit-snap-case/stl/Tidbit-Case-slim-bottom.stl"
+        },
+        {
+          "label": "Lid (STL)",
+          "path": "tidbit-snap-case/stl/Tidbit-Case-slim-lid.stl"
+        },
+        {
+          "label": "Scraper (STL)",
+          "path": "tidbit-snap-case/stl/Tidbit-Scraper.stl"
+        }
+      ],
+      "changes": [
+        {
+          "date": "2026-12-12",
+          "version": "v5.1+",
+          "text": "Added to the tracker; timelapse added to the proven PETG file, plus a PLA version."
+        },
+        {
+          "date": "2026-12-11",
+          "version": "v5.1",
+          "text": "BOOT (IO0) peg 0.3 mm longer so a light press clicks the button."
+        },
+        {
+          "date": "2026-12-11",
+          "version": "v5",
+          "text": "Firmer snap (taller ramped bumps) and posts that hold a plug-in screen socket."
+        },
+        {
+          "date": "2026-12-11",
+          "version": "v4",
+          "text": "Lid lip built on solid wall so nothing prints over air; walls 2.4 mm."
+        },
+        {
+          "date": "2026-12-11",
+          "version": "v3",
+          "text": "Sized to your board; flex-button hinges moved to the walls; anti-stringing PETG settings."
+        },
+        {
+          "date": "2026-12-11",
+          "version": "v1",
+          "text": "First slim and jumper-wire versions, plus the plate scraper."
+        }
+      ]
+    },
+    {
+      "id": "heltec-v3-case",
+      "name": "Heltec V3 Battery Snap Case",
+      "tagline": "Snap-together case for the Heltec V3 with a 3000 mAh battery, screen window, PRG/RST buttons and either the coil antenna or an external SMA antenna.",
+      "status": "Testing",
+      "folder": "heltec-v3-case",
+      "preview": "heltec-v3-case/images/preview.png",
+      "gallery": [
+        "heltec-v3-case/images/preview-ext.png"
+      ],
+      "model": [
+        {
+          "file": "heltec-v3-case/stl/Heltec-V3-Case-base.stl",
+          "color": "#9fc3e8",
+          "z": 0
+        },
+        {
+          "file": "heltec-v3-case/stl/Heltec-V3-Case-lid.stl",
+          "color": "#9fc3e8",
+          "z": 0
+        }
+      ],
+      "size": "73.6 x 42.6 x 30 mm",
+      "material": "Clear PETG, or PLA",
+      "verified": null,
+      "plates": [
+        {
+          "label": "Coil antenna version",
+          "path": "heltec-v3-case/plates/Heltec-V3-Case.3mf",
+          "sd": {
+            "PLA": "heltec-v3-case/print-ready/Heltec-V3-Case-v3-PLA-A1mini.gcode.3mf",
+            "PETG": "heltec-v3-case/print-ready/Heltec-V3-Case-v3-PETG-A1mini.gcode.3mf"
+          },
+          "note": "~1 h"
+        },
+        {
+          "label": "External SMA antenna version",
+          "path": "heltec-v3-case/plates/Heltec-V3-Case-ExtAntenna.3mf",
+          "sd": {
+            "PLA": "heltec-v3-case/print-ready/Heltec-V3-Case-v3-ExtAntenna-PLA-A1mini.gcode.3mf",
+            "PETG": "heltec-v3-case/print-ready/Heltec-V3-Case-v3-ExtAntenna-PETG-A1mini.gcode.3mf"
+          },
+          "note": "~1 h"
+        }
+      ],
+      "files": [
+        {
+          "label": "Base (STL)",
+          "path": "heltec-v3-case/stl/Heltec-V3-Case-base.stl"
+        },
+        {
+          "label": "Lid (STL)",
+          "path": "heltec-v3-case/stl/Heltec-V3-Case-lid.stl"
+        },
+        {
+          "label": "Base, SMA (STL)",
+          "path": "heltec-v3-case/stl/Heltec-V3-Case-base-ext.stl"
+        },
+        {
+          "label": "Lid, SMA (STL)",
+          "path": "heltec-v3-case/stl/Heltec-V3-Case-lid-ext.stl"
+        }
+      ],
+      "changes": [
+        {
+          "date": "2026-12-12",
+          "version": "v3+",
+          "text": "Added to the tracker; timelapse added, plus PLA versions."
+        },
+        {
+          "date": "2026-12-11",
+          "version": "v3",
+          "text": "Back to the end-ledge idea that worked: a rib across the case holds the board, battery slides under it; 2.4 mm shorter."
+        },
+        {
+          "date": "2026-12-11",
+          "version": "v2",
+          "text": "Bigger for the 3000 mAh battery, stronger snap, screen window moved; external SMA antenna option."
+        },
+        {
+          "date": "2026-12-11",
+          "version": "v1",
+          "text": "First snap case for an 803450 battery with coil-antenna clips."
+        }
+      ]
+    },
+    {
       "id": "christmas-tree",
       "name": "Light-Up Christmas Tree",
       "tagline": "7-inch hollow clear tree that snaps onto a base holding the ESP32 LED board and WLED controllers.",
@@ -144,6 +325,11 @@
       ],
       "changes": [
         {
+          "date": "2026-12-12",
+          "version": "v1+",
+          "text": "Print-ready PLA and PETG files with timelapse for every part, so each one can be sent from the iPhone."
+        },
+        {
           "date": "2026-11-05",
           "version": "v1",
           "text": "Dash Node (USB-C pass-through, SMA antenna tower, magnet pockets) and Shelf Brick (LiPo bay, microSD tray, slide switch, lanyard loop)."
@@ -154,12 +340,20 @@
         {
           "label": "Dash Node (body + lid)",
           "path": "heltec-car-mounts/plates/Dash-Node.3mf",
-          "note": "PETG or ASA"
+          "note": "PETG or ASA for a hot dash, ~1.5 h",
+          "sd": {
+            "PLA": "heltec-car-mounts/print-ready/Dash-Node-PLA-A1mini.gcode.3mf",
+            "PETG": "heltec-car-mounts/print-ready/Dash-Node-PETG-A1mini.gcode.3mf"
+          }
         },
         {
           "label": "Shelf Brick (body + lid + SD tray)",
           "path": "heltec-car-mounts/plates/Shelf-Brick.3mf",
-          "note": "PETG"
+          "note": "~1-1.2 h",
+          "sd": {
+            "PLA": "heltec-car-mounts/print-ready/Shelf-Brick-PLA-A1mini.gcode.3mf",
+            "PETG": "heltec-car-mounts/print-ready/Shelf-Brick-PETG-A1mini.gcode.3mf"
+          }
         }
       ]
     },
@@ -218,6 +412,11 @@
       ],
       "changes": [
         {
+          "date": "2026-12-12",
+          "version": "v1.1+",
+          "text": "Print-ready PLA and PETG files with timelapse for every part, so each one can be sent from the iPhone."
+        },
+        {
           "date": "2026-12-07",
           "version": "v1.1",
           "text": "Matching keyboard and one-button mouse shells added."
@@ -232,58 +431,128 @@
       "plates": [
         {
           "label": "Case (front + back + button bar)",
-          "path": "tidbit-computer/plates/Case.3mf"
+          "path": "tidbit-computer/plates/Case.3mf",
+          "sd": {
+            "PLA": "tidbit-computer/print-ready/Tidbit-Case-PLA-A1mini.gcode.3mf",
+            "PETG": "tidbit-computer/print-ready/Tidbit-Case-PETG-A1mini.gcode.3mf"
+          }
         },
         {
           "label": "Mouse (base + top)",
-          "path": "tidbit-computer/plates/Mouse.3mf"
+          "path": "tidbit-computer/plates/Mouse.3mf",
+          "sd": {
+            "PLA": "tidbit-computer/print-ready/Tidbit-Mouse-PLA-A1mini.gcode.3mf",
+            "PETG": "tidbit-computer/print-ready/Tidbit-Mouse-PETG-A1mini.gcode.3mf"
+          }
         },
         {
           "label": "Keyboard top, left",
-          "path": "tidbit-computer/plates/Keyboard-Top-Left.3mf"
+          "path": "tidbit-computer/plates/Keyboard-Top-Left.3mf",
+          "sd": {
+            "PLA": "tidbit-computer/print-ready/Keyboard-Top-Left-PLA-A1mini.gcode.3mf",
+            "PETG": "tidbit-computer/print-ready/Keyboard-Top-Left-PETG-A1mini.gcode.3mf"
+          }
         },
         {
           "label": "Keyboard top, right",
-          "path": "tidbit-computer/plates/Keyboard-Top-Right.3mf"
+          "path": "tidbit-computer/plates/Keyboard-Top-Right.3mf",
+          "sd": {
+            "PLA": "tidbit-computer/print-ready/Keyboard-Top-Right-PLA-A1mini.gcode.3mf",
+            "PETG": "tidbit-computer/print-ready/Keyboard-Top-Right-PETG-A1mini.gcode.3mf"
+          }
         },
         {
           "label": "Keyboard bottom, left",
-          "path": "tidbit-computer/plates/Keyboard-Bottom-Left.3mf"
+          "path": "tidbit-computer/plates/Keyboard-Bottom-Left.3mf",
+          "sd": {
+            "PLA": "tidbit-computer/print-ready/Keyboard-Bottom-Left-PLA-A1mini.gcode.3mf",
+            "PETG": "tidbit-computer/print-ready/Keyboard-Bottom-Left-PETG-A1mini.gcode.3mf"
+          }
         },
         {
           "label": "Keyboard bottom, right",
-          "path": "tidbit-computer/plates/Keyboard-Bottom-Right.3mf"
+          "path": "tidbit-computer/plates/Keyboard-Bottom-Right.3mf",
+          "sd": {
+            "PLA": "tidbit-computer/print-ready/Keyboard-Bottom-Right-PLA-A1mini.gcode.3mf",
+            "PETG": "tidbit-computer/print-ready/Keyboard-Bottom-Right-PETG-A1mini.gcode.3mf"
+          }
         },
         {
           "label": "Keyboard bezel, left",
-          "path": "tidbit-computer/plates/Keyboard-Bezel-Left.3mf"
+          "path": "tidbit-computer/plates/Keyboard-Bezel-Left.3mf",
+          "sd": {
+            "PLA": "tidbit-computer/print-ready/Keyboard-Bezel-Left-PLA-A1mini.gcode.3mf",
+            "PETG": "tidbit-computer/print-ready/Keyboard-Bezel-Left-PETG-A1mini.gcode.3mf"
+          }
         },
         {
           "label": "Keyboard bezel, right",
-          "path": "tidbit-computer/plates/Keyboard-Bezel-Right.3mf"
+          "path": "tidbit-computer/plates/Keyboard-Bezel-Right.3mf",
+          "sd": {
+            "PLA": "tidbit-computer/print-ready/Keyboard-Bezel-Right-PLA-A1mini.gcode.3mf",
+            "PETG": "tidbit-computer/print-ready/Keyboard-Bezel-Right-PETG-A1mini.gcode.3mf"
+          }
         },
         {
           "label": "Keycaps + feet",
           "path": "tidbit-computer/plates/Keyboard-Keycaps-and-Feet.3mf",
-          "note": "One of each; set how many in Bambu Studio"
+          "note": "One of each; set how many in Bambu Studio",
+          "sd": {
+            "PLA": "tidbit-computer/print-ready/Keyboard-Keycaps-and-Feet-PLA-A1mini.gcode.3mf",
+            "PETG": "tidbit-computer/print-ready/Keyboard-Keycaps-and-Feet-PETG-A1mini.gcode.3mf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "poop-bin",
+      "name": "A1 mini Poop Bin",
+      "tagline": "Stand-alone purge bin that sits beside the printer, low on the printer side and tall on the far side to catch bouncing blobs.",
+      "status": "Done",
+      "folder": "poop-bin",
+      "preview": "poop-bin/images/preview.png",
+      "model": [
+        {
+          "file": "poop-bin/stl/Poop-Bin-A1mini.stl",
+          "color": "#e9e4d8",
+          "z": 0
+        }
+      ],
+      "size": "105 x 125 x 75 mm",
+      "material": "PLA",
+      "verified": null,
+      "plates": [
+        {
+          "label": "Poop bin",
+          "path": "poop-bin/plates/Poop-Bin.3mf",
+          "sd": {
+            "PLA": "poop-bin/print-ready/Poop-Bin-PLA-A1mini.gcode.3mf",
+            "PETG": "poop-bin/print-ready/Poop-Bin-PETG-A1mini.gcode.3mf"
+          },
+          "note": "~2-2.5 h, 80 g"
+        }
+      ],
+      "files": [
+        {
+          "label": "Bin (STL)",
+          "path": "poop-bin/stl/Poop-Bin-A1mini.stl"
+        }
+      ],
+      "changes": [
+        {
+          "date": "2026-12-12",
+          "version": "v1+",
+          "text": "Added to the tracker with timelapse."
+        },
+        {
+          "date": "2026-12-11",
+          "version": "v1",
+          "text": "Custom bin: 3.6 cm tall against the printer, 7.5 cm on the far side, finger notch to lift it."
         }
       ]
     }
   ],
   "missing": [
-    {
-      "name": "Tidbit ESP32 + OLED snap case (v5.1) and plate scraper",
-      "where": "\"Bamboo Labs printer case\" chat",
-      "verified": {
-        "date": "2026-12-11",
-        "note": "Printed on the A1 mini; board fit, lid snapped, buttons worked"
-      }
-    },
-    {
-      "name": "Heltec V3 battery case with SMA antenna slot",
-      "where": "\"Bamboo Labs printer case\" chat",
-      "verified": null
-    },
     {
       "name": "Pi Mesh backplane case (Pi 400/500)",
       "where": "\"RPi400 backplane PCB project\" chat",

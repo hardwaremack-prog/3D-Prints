@@ -1,0 +1,21 @@
+# Heltec V3 Battery Snap Case: change log
+
+Snap-together case for the Heltec V3 with a 3000 mAh battery, screen window, PRG/RST buttons and either the coil antenna or an external SMA antenna.
+
+Page: https://hardwaremack-prog.github.io/3D-Prints/changelog.html?p=heltec-v3-case
+
+## v3+ (2026-12-12)
+
+Added to the tracker; timelapse added, plus PLA versions.
+
+## v3 (2026-12-11)
+
+Back to the end-ledge idea that worked: a rib across the case holds the board, battery slides under it; 2.4 mm shorter.
+
+## v2 (2026-12-11)
+
+Bigger for the 3000 mAh battery, stronger snap, screen window moved; external SMA antenna option.
+
+## v1 (2026-12-11)
+
+First snap case for an 803450 battery with coil-antenna clips.

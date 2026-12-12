@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change log</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f1ea;--panel:#fffdf8;--ink:#1f1d1a;--muted:#6b665d;--line:#e2dccf;--accent:#e2572b;--good:#2f8f5b;--chip:#efe9dc}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#16150f;--panel:#201e18;--ink:#f1ede4;--muted:#a49d8f;--line:#34312a;--accent:#ff7a4a;--good:#5fca8c;--chip:#2a2721}}
+:root[data-theme="dark"]{--bg:#16150f;--panel:#201e18;--ink:#f1ede4;--muted:#a49d8f;--line:#34312a;--accent:#ff7a4a;--good:#5fca8c;--chip:#2a2721}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Space Grotesk",system-ui,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:28px 16px 64px}
+a{color:var(--accent)}
+.back{font-size:14px;text-decoration:none}
+.head{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;margin:14px 0 22px}
+.head img{width:120px;height:120px;object-fit:contain;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+h1{font-size:clamp(24px,5vw,34px);line-height:1.1;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0;font-size:15px}
+.vb{display:inline-flex;gap:6px;align-items:center;margin-top:8px;font-size:13px;font-weight:700;color:var(--good)}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl:before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{position:relative;padding:0 0 18px 36px}
+.tl li:before{content:"";position:absolute;left:5px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--panel);border:3px solid var(--line)}
+.tl li:first-child:before{border-color:var(--accent);background:var(--accent)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.ver{font:500 14px "IBM Plex Mono",monospace;color:var(--accent)}
+.date{font:13px "IBM Plex Mono",monospace;color:var(--muted);margin-left:8px}
+.latest{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;background:var(--accent);color:#fff;border-radius:99px;padding:2px 8px;margin-left:8px;vertical-align:2px}
+.card p{margin:4px 0 0}
+.others{margin-top:28px;font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px}
+.others span{flex-basis:100%}
+@media (max-width:480px){.head{grid-template-columns:80px 1fr}.head img{width:80px;height:80px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← Back to 3D Prints</a>
+  <div id="out"></div>
+</div>
+<script>
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = d => new Date(d + "T12:00:00").toLocaleDateString(undefined, {month:"short", day:"numeric", year:"numeric"});
+(async () => {
+  const data = await (await fetch("projects.json", {cache:"no-store"})).json();
+  const id = new URLSearchParams(location.search).get("p");
+  const p = data.projects.find(x => x.id === id) || data.projects[0];
+  document.title = p.name + " change log";
+  const v = p.verified;
+  document.getElementById("out").innerHTML = `
+    <div class="head"><img src="${p.preview}" alt="">
+      <div><h1>${esc(p.name)}</h1><p class="sub">${esc(p.tagline)}</p>
+      ${v ? `<div class="vb">✓ Verified working with my 3D printer · ${esc(fmt(v.date))}</div>` : ""}</div></div>
+    <ol class="tl">${p.changes.map((c,i) => `<li><div class="card">
+      <span class="ver">${esc(c.version)}</span><span class="date">${esc(fmt(c.date))}</span>${i === 0 ? '<span class="latest">Latest</span>' : ""}
+      <p>${esc(c.text)}</p></div></li>`).join("")}</ol>
+    <div class="others"><span>Other change logs:</span> ${data.projects.filter(x => x.id !== p.id).map(x => `<a href="?p=${x.id}">${esc(x.name)}</a>`).join("")}</div>`;
+})();
+</script>
+</body>
+</html>
