@@ -76,16 +76,70 @@ def printer_ctx():
     return ctx
 
 
-def upload(s, name, data):
+def printer_ftp(s, timeout=30):
     ftp = ImplicitFTP_TLS(context=printer_ctx())
-    ftp.connect(s["printer_ip"], 990, timeout=30)
+    ftp.connect(s["printer_ip"], 990, timeout=timeout)
     ftp.login("bblp", s["access_code"])
     ftp.prot_p()
-    ftp.storbinary(f"STOR {name}", io.BytesIO(data))
+    return ftp
+
+
+def printer_size(s, name):
+    """Size of a file on the printer's SD card, or None if it isn't there."""
+    ftp = printer_ftp(s, 15)
     try:
-        ftp.quit()
-    except Exception:
-        pass
+        ftp.voidcmd("TYPE I")
+        return ftp.size(name)
+    except ftplib.error_perm:
+        return None
+    finally:
+        try: ftp.quit()
+        except Exception: pass
+
+
+def upload(s, name, data):
+    # Not ftplib's storbinary(): it ends the encrypted upload with a TLS shutdown
+    # and waits for the printer to answer it. Bambu printers never answer, so the
+    # upload "fails" with "The read operation timed out" after the file is sent.
+    ftp = printer_ftp(s)
+    try:
+        ftp.voidcmd("TYPE I")
+        conn = ftp.transfercmd(f"STOR {name}")
+        try:
+            view = memoryview(data)
+            for i in range(0, len(data), 65536):
+                conn.sendall(view[i:i + 65536])
+            # Say "done sending", then wait for the printer to close its side so no
+            # data is lost (closing hard can reset the link before it all arrives).
+            # Send TLS "end of file" without waiting for the printer's reply to it
+            # (non-blocking: the reply Bambu never sends would raise WantRead).
+            conn.setblocking(False)
+            try:
+                conn.unwrap()
+            except (ssl.SSLWantReadError, ssl.SSLWantWriteError, ssl.SSLError, OSError):
+                pass
+            conn.settimeout(5)
+            try: socket.socket.shutdown(conn, socket.SHUT_WR)
+            except OSError: pass
+            try:
+                while conn.recv(4096):
+                    pass
+            except (socket.timeout, TimeoutError, ssl.SSLError, OSError):
+                pass
+        finally:
+            conn.close()
+        try:
+            ftp.voidresp()                     # "226 Transfer complete"
+            return
+        except (socket.timeout, TimeoutError, ssl.SSLError, OSError):
+            pass                               # printer went quiet: check the file below
+    finally:
+        try: ftp.quit()
+        except Exception: pass
+    time.sleep(2)
+    got = printer_size(s, name)
+    if got != len(data):
+        raise RuntimeError(f"The printer stopped answering and only has {got or 0} of {len(data)} bytes. Try again.")
 
 
 def start_print(s, name):
@@ -219,10 +273,7 @@ class H(BaseHTTPRequestHandler):
         if u.path == "/test":
             s = load()
             try:
-                ftp = ImplicitFTP_TLS(context=printer_ctx())
-                ftp.connect(s["printer_ip"], 990, timeout=15)
-                ftp.login("bblp", s["access_code"])
-                ftp.prot_p()
+                ftp = printer_ftp(s, 15)
                 n = len(ftp.nlst())
                 ftp.quit()
                 msg = f'<div class="card ok">Connected to the printer. Its SD card has {n} items.</div>'
