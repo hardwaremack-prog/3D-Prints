@@ -260,7 +260,7 @@ document.getElementById("grid").innerHTML = projects.map(p => {
         <span class="pl">${esc(pl.label)}${pl.note ? `<small>${esc(pl.note)}</small>` : ""}</span>
         <a class="btn sm studio" href="${studioLink(pl.path)}">Open in Bambu Studio</a>
         ${pl.sd ? Object.entries(pl.sd).map(([k,v]) => `<a class="btn sm ghost" href="${v}" download>SD card · ${esc(k)}</a>`).join("") : `<a class="btn sm ghost" href="${pl.path}" download>Download</a>`}
-        ${pl.sd ? Object.entries(pl.sd).map(([k,v]) => `<a class="btn sm phone" data-helper="${v}" href="${helperLink(v)}">iPhone → printer · ${esc(k)}</a>`).join("") : ""}
+        ${pl.sd ? Object.entries(pl.sd).map(([k,v]) => `<a class="btn sm phone" data-helper="${v}" href="${helperLink(v)}" target="a1-print-helper">iPhone → printer · ${esc(k)}</a>`).join("") : ""}
       </div>`).join("")}</div>` : ""}
       <details><summary>Files (${p.files.length})</summary>
         <ul class="files">${p.files.map(f => `<li><a href="${href(f.path)}" ${f.path.endsWith("/")?'target="_blank"':"download"}>

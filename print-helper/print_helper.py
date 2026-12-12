@@ -207,7 +207,7 @@ def page(title, body):
     return f"""<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)}</title><style>{CSS}</style></head><body><div class="w">
 <h1>A1 mini <span>Print Helper</span></h1><p class="sub">Sends files from your 3D Prints page to the printer over Wi-Fi.</p>
-<nav><a class="btn ghost" href="/">Prints</a><a class="btn ghost" href="/settings">Settings</a><a class="btn ghost" href="{SITE}">3D Prints page</a></nav>
+<nav><a class="btn ghost" href="/">Prints</a><a class="btn ghost" href="/settings">Settings</a><a class="btn ghost" href="{SITE}" target="_blank">3D Prints page</a></nav>
 {body}</div></body></html>"""
 
 
