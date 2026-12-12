@@ -229,6 +229,78 @@
       ]
     },
     {
+      "id": "tidbit-stacked-screen",
+      "name": "Tidbit Stacked Screen Jig + Lid",
+      "tagline": "Spacer jig that sits on the NodeMCU ESP32 so the OLED solders straight onto its pins at a fixed 6 mm height, plus a matching lid for the Tidbit snap case base.",
+      "status": "New",
+      "folder": "tidbit-stacked-screen",
+      "preview": "tidbit-stacked-screen/images/preview.png",
+      "model": [
+        {
+          "file": "tidbit-stacked-screen/stl/Stack-Lid.stl",
+          "color": "#9fc3e8",
+          "z": 0
+        },
+        {
+          "file": "tidbit-stacked-screen/stl/Stack-Jig.stl",
+          "color": "#f28c28",
+          "z": 0
+        },
+        {
+          "file": "tidbit-stacked-screen/stl/Pin-Trim-Gauge.stl",
+          "color": "#f28c28",
+          "z": 0
+        }
+      ],
+      "size": "Lid 56.6 x 36.6 x 9.9 mm; jig 32 x 19.5 x 4.3 mm",
+      "material": "Clear PETG (like the snap case), or PLA",
+      "plates": [
+        {
+          "label": "Kit: new lid + jig + pin-trim gauge",
+          "path": "tidbit-stacked-screen/plates/Tidbit-Stacked-Screen-Kit.3mf",
+          "sd": {
+            "PLA": "tidbit-stacked-screen/print-ready/Tidbit-Stacked-Screen-Kit-PLA-A1mini.gcode.3mf",
+            "PETG": "tidbit-stacked-screen/print-ready/Tidbit-Stacked-Screen-Kit-PETG-A1mini.gcode.3mf"
+          },
+          "note": "~21-25 min, 8 g"
+        },
+        {
+          "label": "Jig only (test fit first)",
+          "path": "tidbit-stacked-screen/plates/Stack-Jig-only.3mf",
+          "sd": {
+            "PLA": "tidbit-stacked-screen/print-ready/Stack-Jig-only-PLA-A1mini.gcode.3mf",
+            "PETG": "tidbit-stacked-screen/print-ready/Stack-Jig-only-PETG-A1mini.gcode.3mf"
+          },
+          "note": "~4 min, 1.3 g"
+        }
+      ],
+      "files": [
+        {
+          "label": "Jig (STL)",
+          "path": "tidbit-stacked-screen/stl/Stack-Jig.stl"
+        },
+        {
+          "label": "Lid (STL)",
+          "path": "tidbit-stacked-screen/stl/Stack-Lid.stl"
+        },
+        {
+          "label": "Pin-trim gauge (STL)",
+          "path": "tidbit-stacked-screen/stl/Pin-Trim-Gauge.stl"
+        },
+        {
+          "label": "Design script (Python)",
+          "path": "tidbit-stacked-screen/source/build.py"
+        }
+      ],
+      "changes": [
+        {
+          "date": "2026-12-12",
+          "version": "v1",
+          "text": "First version. Jig rests on the ESP32 module and USB-C port and sets the screen 6.0 mm above the board, with the screen's GND on the 6th pin from the USB end. Two thin levers reach under the screen edge to EN and BOOT. New lid for the v5 base: window moved over the stacked screen, 1.6 mm taller, button pegs press the levers. Gauge trims the screen pins to 2 mm below the black plastic."
+        }
+      ]
+    },
+    {
       "id": "shelf-case",
       "name": "The Shelf Case",
       "tagline": "Snap-together case for the NodeMCU-32S + yellow/blue OLED + microSD module, with a pop-on cap that shields the SD card, EN/BOOT flex buttons and SHELF on the lid.",

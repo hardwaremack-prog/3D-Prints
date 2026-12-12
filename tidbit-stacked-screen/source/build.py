@@ -1,0 +1,137 @@
+import numpy as np, trimesh, manifold3d as mf
+S='../../tidbit-snap-case/stl/'  # run from this folder
+def tm2mf(t):
+    return mf.Manifold(mf.Mesh(vert_properties=np.asarray(t.vertices,np.float32), tri_verts=np.asarray(t.faces,np.uint32)))
+def mf2tm(m):
+    g=m.to_mesh(); return trimesh.Trimesh(g.vert_properties[:,:3], g.tri_verts, process=True)
+def box(x0,x1,y0,y1,z0,z1):
+    return mf.Manifold.cube([x1-x0,y1-y0,z1-z0]).translate([x0,y0,z0])
+def cyl(x,y,z0,z1,d,n=40):
+    return mf.Manifold.cylinder(z1-z0, d/2, d/2, n).translate([x,y,z0])
+U=lambda parts: mf.Manifold.batch_boolean(parts, mf.OpType.Add)
+
+# ---------------- reference geometry (base frame, mm) ----------------
+ZB   = 12.7          # top of ESP32 PCB inside the verified base
+BX0,BX1 = 4.4, 52.0  # PCB ends (USB end, antenna end)
+YC   = 16.07         # board centre line (= USB opening centre)
+ROWA, ROWB = YC+11.43, YC-11.43
+pin  = lambda k: BX0+0.94+(k-1)*2.54       # k counted from USB end
+H    = 6.0           # OLED PCB underside above ESP32 PCB top  <-- the standard
+OL_X0, OL_X1 = 7.05, 34.85                 # OLED PCB along the board
+OL_Y1 = ROWA+2.0; OL_Y0 = OL_Y1-27.8       # OLED PCB across the board
+BTN = {'BOOT':(7.2,8.2),'EN':(7.2,24.3)}   # plunger centres (from verified v5 pegs)
+
+# ---------------- the jig (z relative to ESP32 PCB top) ----------------
+z0 = 2.75            # flat underside: bed side when printing
+zs = 3.10            # underside over the ESP32 module can
+zf = 4.70            # recess floor under the OLED
+J = []
+J.append(box(10.5, 35.0, 6.35, 25.85, z0, zf))            # main plate
+J.append(box(6.35, 11.0, 10.5, 21.5, z0, zf))             # USB-end foot
+J.append(box(34.0, 35.0, 6.35, 13.5, zf, H))              # OLED rest pads, module end
+J.append(box(34.0, 35.0, 19.5, 25.85, zf, H))
+J.append(box(6.9, 7.9, 10.5, 13.5, zf, H))                # OLED rest pads, USB end
+J.append(box(6.9, 7.9, 19.5, 21.5, zf, H))
+J.append(box(6.35, 6.9, 12.0, 20.0, zf, H+1.0))           # end fences (square the screen)
+J.append(box(35.0, 35.6, 9.0, 23.0, z0, H+1.0))
+jig = U(J)
+jig = jig - box(26.0, 40, YC-9.15, YC+9.15, z0-1, zs)     # pocket that sits on the module can
+jig = jig - box(6.0, 11.2, YC-4.9, YC+4.9, z0-1, 3.25)    # pocket that sits on the USB-C shell
+# button levers: thin tongues rooted in the plate, reaching past the screen edge
+for nm,(bx,by) in BTN.items():
+    jig = jig - box(3.0, 11.2, by-2.1, by+2.1, z0-1, H+2)  # clear a channel first
+    t = box(3.6, 11.0, by-1.5, by+1.5, z0, z0+0.7)        # 0.7 mm flexing tongue
+    root = box(10.5, 11.2, by-1.5, by+1.5, z0, zf)
+    jig = jig + t + root
+# lettering-free: small notch marks the USB end
+jig = jig - box(6.35, 7.0, 15.4, 16.7, zf-0.6, zf+0.1)
+jig_base = jig.translate([0,0,ZB])                     # in case coordinates
+
+# ---------------- trim gauge ----------------
+g = box(0, 16, 0, 7, 0, 2.0)
+for i in range(4): g = g - cyl(4.19+i*2.54, 3.5, -1, 3, 1.05, 24)
+g = g + box(16, 26, 1.5, 5.5, 0, 1.2)
+gauge = g
+
+# ---------------- new lid from the verified v5.2 lid ----------------
+lid_old = trimesh.load(S+'Tidbit-Case-slim-lid.stl'); lid_old.apply_translation(-lid_old.bounds[0])
+L = tm2mf(lid_old)
+# lid print frame -> closed position in base frame: rotate 180 about X, then move
+L = L.rotate([180,0,0]).translate([0,36.6,22.0])
+L = L - box(2.45, 54.15, 2.45, 34.15, 13.0, 20.4)             # drop old screen clips, lugs, pegs
+D = 1.6
+lower = L ^ box(-1,60,-1,40,0,19.5)
+upper = (L ^ box(-1,60,-1,40,19.5,30)).translate([0,0,D])
+fill  = (L ^ box(-1,60,-1,40,18.0,19.6)).translate([0,0,1.5])
+lid = lower + upper + fill
+CE = 20.4 + D                                               # new ceiling (22.0)
+TOP = CE + 1.6
+lid = lid + box(2.4, 44.0, 2.4, 34.2, CE, TOP)              # close old window + old flaps
+# window over the glass, chamfered on top
+wx0,wx1,wy0,wy1 = 8.0, 34.0, 9.5, 24.5
+win = mf.Manifold.extrude(mf.CrossSection([[ [wx0,wy0],[wx1,wy0],[wx1,wy1],[wx0,wy1] ]]), TOP-CE+0.2).translate([0,0,CE-0.1])
+ch  = mf.Manifold.extrude(mf.CrossSection([[ [wx0,wy0],[wx1,wy0],[wx1,wy1],[wx0,wy1] ]]), 0.7, 0, 0, [1.0,1.0])
+# simple chamfer: a slightly larger pocket on the top 0.5 mm
+lid = lid - win - box(wx0-0.5, wx1+0.5, wy0-0.5, wy1+0.5, TOP-0.5, TOP+0.1)
+# room for the screen's far edge (it hangs ~1 mm past the board edge)
+lid = lid - box(6.0, 36.0, 1.2, 2.46, 18.3, CE)
+# clamp pads on the screen's corners (outside the glass)
+OT = ZB + H + 1.6
+for x0 in (7.6, 32.0):
+    for (y0,y1) in ((OL_Y0+0.5, OL_Y0+3.2), (OL_Y1-3.1, OL_Y1-0.3)):
+        lid = lid + box(x0, x0+2.4, y0, y1, OT+0.15, CE+0.01)
+# flex buttons, hinged at the side walls, with pegs down to the jig's levers
+TIP = ZB + z0 + 0.7 + 0.1
+flaps = {'BOOT':(2.4, 12.0, 'lo'), 'EN':(20.6, 34.2, 'hi')}
+fx0, fx1, sl = 2.9, 6.6, 0.45
+for nm,(y0,y1,side) in flaps.items():
+    by = BTN[nm][1]
+    if side=='lo':
+        cuts=[box(fx0-sl,fx0,y0,y1+sl,CE-0.1,TOP+0.1), box(fx1,fx1+sl,y0,y1+sl,CE-0.1,TOP+0.1), box(fx0-sl,fx1+sl,y1,y1+sl,CE-0.1,TOP+0.1)]
+    else:
+        cuts=[box(fx0-sl,fx0,y0-sl,y1,CE-0.1,TOP+0.1), box(fx1,fx1+sl,y0-sl,y1,CE-0.1,TOP+0.1), box(fx0-sl,fx1+sl,y0-sl,y0,CE-0.1,TOP+0.1)]
+    for c in cuts: lid = lid - c
+    lid = lid - box(fx0, fx1, y0 if side=='lo' else y0, y1, CE-0.1, CE+0.6)   # thin the flap to 1.0 mm
+    px = (fx0+fx1)/2
+    lid = lid + cyl(px, by, TIP, CE+0.7, 1.6)
+    # finger dimple
+    lid = lid - mf.Manifold.sphere(2.2, 40).translate([px, by, TOP+1.85])
+lid_base = lid
+
+base = tm2mf(trimesh.load(S+'Tidbit-Case-slim-bottom.stl'))
+bt = trimesh.load(S+'Tidbit-Case-slim-bottom.stl'); base = base.translate(list(-bt.bounds[0]))
+
+# ---------------- stand-in parts for clash checks ----------------
+P = {}
+P['pcb']    = box(BX0, BX1, YC-12.65, YC+12.65, ZB-1.6, ZB)
+P['module'] = box(BX1-25.5, BX1, YC-9.0, YC+9.0, ZB, ZB+3.1)
+P['usbc']   = box(BX0-1.4, BX0+5.95, YC-4.47, YC+4.47, ZB, ZB+3.2)
+for nm,(bx,by) in BTN.items():
+    P['btn_'+nm] = box(bx-1.75, bx+1.75, by-1.5, by+1.5, ZB, ZB+2.5)
+P['parts']  = box(11.5, 26.0, YC-7, YC+7, ZB, ZB+2.0)        # CP2102 / LDO / caps envelope
+P['joints'] = U([cyl(pin(k), r, ZB, ZB+1.5, 2.2, 16) for k in range(1,20) for r in (ROWA,ROWB)])
+P['oled']   = box(OL_X0, OL_X1, OL_Y0, OL_Y1, ZB+H, ZB+H+1.6)
+P['glass']  = box(OL_X0+0.55, OL_X1-0.55, OL_Y0+6.0, OL_Y1-4.5, ZB+H+1.6, ZB+H+3.0)
+P['oled_comp'] = box(OL_X0+1.0, OL_X1-1.0, OL_Y0+1.0, OL_Y1-4.0, ZB+H-1.1, ZB+H)  # parts on the screen's back
+P['header'] = box(pin(6)-1.27, pin(9)+1.27, ROWA-1.27, ROWA+1.27, ZB+H-2.5, ZB+H)
+P['opins']  = U([box(pin(k)-0.32, pin(k)+0.32, ROWA-0.32, ROWA+0.32, ZB+1.5, ZB+H-2.5) for k in (6,7,8,9)])
+P['base']   = base
+P['lid']    = lid_base
+P['jig']    = jig_base
+if __name__=='__main__':
+    import itertools
+    names=list(P)
+    bad=[]
+    for a,b in itertools.combinations(names,2):
+        if {a,b} in ({'opins','joints'},{'opins','header'},{'header','oled'},{'oled','glass'},{'oled','oled_comp'},{'pcb','module'},{'pcb','usbc'},{'pcb','joints'},{'pcb','parts'},{'pcb','btn_BOOT'},{'pcb','btn_EN'},{'pcb','base'}): continue
+        v=(P[a]^P[b]).volume()
+        if v>1e-3: bad.append((a,b,round(v,3)))
+    print('clashes:',bad)
+    print('jig vol',round(jig.volume(),1),'lid vol',round(lid.volume(),1), 'lid genus', lid.genus())
+    for n,m in (('jig',jig_base),('lid',lid_base)):
+        b=m.bounding_box(); print(n,[round(v,2) for v in b])
+    import pickle
+    for n,m in (('Stack-Jig',jig),('Stack-Lid',lid_base),('Pin-Trim-Gauge',gauge)):
+        mf2tm(m).export(f'{n}.stl')
+    # whole assembly for previews
+    for n in P: mf2tm(P[n]).export(f'asm_{n}.stl')
