@@ -130,6 +130,25 @@
           "text": "First version: 9 + 7 LED ring matched to the board's pins, end ledges with fences, USB-C opening, EN/BOOT pen holes, snap lid, \"LightShow16\" engraved on top.",
           "time": "2026-12-12T02:33-05:00"
         }
+      ],
+      "views": [
+        {
+          "label": "Base",
+          "model": true
+        },
+        {
+          "label": "Cover",
+          "parts": [
+            {
+              "file": "lightshow16-case/stl/LightShow16-Case-cover.stl",
+              "color": "#e8e8f0"
+            }
+          ]
+        },
+        {
+          "label": "Wiring diagram",
+          "image": "lightshow16-case/images/wiring-ring.svg"
+        }
       ]
     },
     {
@@ -516,6 +535,25 @@
           "text": "First snap case for an 803450 battery with coil-antenna clips.",
           "time": "2026-12-12T02:33-05:00"
         }
+      ],
+      "views": [
+        {
+          "label": "Standard case",
+          "model": true
+        },
+        {
+          "label": "External antenna case",
+          "parts": [
+            {
+              "file": "heltec-v3-case/stl/Heltec-V3-Case-base-ext.stl",
+              "color": "#9fc3e8"
+            },
+            {
+              "file": "heltec-v3-case/stl/Heltec-V3-Case-lid-ext.stl",
+              "color": "#9fc3e8"
+            }
+          ]
+        }
       ]
     },
     {
@@ -611,6 +649,25 @@
           "version": "v1",
           "text": "First V4 version: the Heltec V3 v3.1 case with \"V4\" engraved on the lid. Heltec says the V4 keeps the V3's size and pin layout; its new solar and GPS plugs fit in the spare room. Test-fit the screen window and buttons on the first print.",
           "time": "2026-12-12T02:33-05:00"
+        }
+      ],
+      "views": [
+        {
+          "label": "Standard case",
+          "model": true
+        },
+        {
+          "label": "External antenna case",
+          "parts": [
+            {
+              "file": "heltec-v4-case/stl/Heltec-V4-Case-base-ext.stl",
+              "color": "#b7a6e3"
+            },
+            {
+              "file": "heltec-v4-case/stl/Heltec-V4-Case-lid-ext.stl",
+              "color": "#b7a6e3"
+            }
+          ]
         }
       ]
     },
@@ -808,6 +865,38 @@
             "PETG": "heltec-car-mounts/print-ready/Shelf-Brick-PETG-A1mini.gcode.3mf"
           }
         }
+      ],
+      "views": [
+        {
+          "label": "Dash Node",
+          "parts": [
+            {
+              "file": "heltec-car-mounts/stl/dash_node_body.stl",
+              "color": "#5b8fd6"
+            },
+            {
+              "file": "heltec-car-mounts/stl/dash_node_lid.stl",
+              "color": "#5b8fd6"
+            }
+          ]
+        },
+        {
+          "label": "Shelf Brick",
+          "parts": [
+            {
+              "file": "heltec-car-mounts/stl/shelf_brick_body.stl",
+              "color": "#5b8fd6"
+            },
+            {
+              "file": "heltec-car-mounts/stl/shelf_brick_lid.stl",
+              "color": "#5b8fd6"
+            },
+            {
+              "file": "heltec-car-mounts/stl/shelf_brick_sd_tray.stl",
+              "color": "#5b8fd6"
+            }
+          ]
+        }
       ]
     },
     {
@@ -957,6 +1046,83 @@
             "PLA": "tidbit-computer/print-ready/Keyboard-Keycaps-and-Feet-PLA-A1mini.gcode.3mf",
             "PETG": "tidbit-computer/print-ready/Keyboard-Keycaps-and-Feet-PETG-A1mini.gcode.3mf"
           }
+        }
+      ],
+      "views": [
+        {
+          "label": "Case front",
+          "model": true
+        },
+        {
+          "label": "Case back + button bar",
+          "parts": [
+            {
+              "file": "tidbit-computer/case/stl/tidbit_back.stl",
+              "color": "#e8dfc8"
+            },
+            {
+              "file": "tidbit-computer/case/stl/tidbit_button_bar.stl",
+              "color": "#e8dfc8"
+            }
+          ]
+        },
+        {
+          "label": "Keyboard",
+          "parts": [
+            {
+              "file": "tidbit-computer/keyboard/stl/tidbit_keyboard_top_left.stl",
+              "color": "#e8dfc8"
+            },
+            {
+              "file": "tidbit-computer/keyboard/stl/tidbit_keyboard_top_right.stl",
+              "color": "#e8dfc8"
+            },
+            {
+              "file": "tidbit-computer/keyboard/stl/tidbit_keyboard_bottom_left.stl",
+              "color": "#e8dfc8"
+            },
+            {
+              "file": "tidbit-computer/keyboard/stl/tidbit_keyboard_bottom_right.stl",
+              "color": "#e8dfc8"
+            },
+            {
+              "file": "tidbit-computer/keyboard/stl/tidbit_keyboard_bezel_left.stl",
+              "color": "#e8dfc8"
+            },
+            {
+              "file": "tidbit-computer/keyboard/stl/tidbit_keyboard_bezel_right.stl",
+              "color": "#e8dfc8"
+            },
+            {
+              "file": "tidbit-computer/keyboard/stl/tidbit_keyboard_cap_1u.stl",
+              "color": "#4a4d55"
+            },
+            {
+              "file": "tidbit-computer/keyboard/stl/tidbit_keyboard_cap_1_5u.stl",
+              "color": "#4a4d55"
+            },
+            {
+              "file": "tidbit-computer/keyboard/stl/tidbit_keyboard_cap_2u.stl",
+              "color": "#4a4d55"
+            },
+            {
+              "file": "tidbit-computer/keyboard/stl/tidbit_keyboard_feet.stl",
+              "color": "#4a4d55"
+            }
+          ]
+        },
+        {
+          "label": "Mouse",
+          "parts": [
+            {
+              "file": "tidbit-computer/mouse/stl/tidbit_mouse_base.stl",
+              "color": "#e8dfc8"
+            },
+            {
+              "file": "tidbit-computer/mouse/stl/tidbit_mouse_top.stl",
+              "color": "#e8dfc8"
+            }
+          ]
         }
       ]
     },

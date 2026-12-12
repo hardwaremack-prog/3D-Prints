@@ -371,25 +371,62 @@ let stop = null;
 document.getElementById("dlg-close").onclick = () => dlg.close();
 dlg.addEventListener("close", () => { if (stop) stop(); stop = null; });
 
-// arrows: 3D model first, then the card's pictures
+// ---------- viewer: arrows step through 3D views (each part set is its own spinnable model) ----------
 const dImg = document.getElementById("dlg-img"), dPrev = document.getElementById("dlg-prev"),
       dNext = document.getElementById("dlg-next"), dCount = document.getElementById("dlg-count"),
-      dHint = document.getElementById("dlg-hint");
-let slides = [], slide = 0;
-function showSlide(i){
-  if (!slides.length) return;
-  slide = (i + slides.length) % slides.length;
-  const pic = slides[slide];
-  dImg.hidden = pic === "3d";
-  if (pic !== "3d") dImg.src = pic;
-  dCount.textContent = slide === 0 ? `3D model · 1 of ${slides.length}` : `Picture ${slide} · ${slide + 1} of ${slides.length}`;
-  dHint.textContent = pic === "3d" ? "Drag to spin, scroll or pinch to zoom. Arrows show the pictures."
-                                   : "Arrows or swipe for the next picture.";
+      dHint = document.getElementById("dlg-hint"), status = document.getElementById("dlg-status");
+let views = [], slide = 0, V = null, loadToken = 0;
+const geoCache = new Map();
+function viewsFor(p){
+  const v = (p.views || [{label: "Model", model: true}]).map(x => x.model ? {label: x.label, parts: p.model, keep: true} : x);
+  return v;
+}
+async function showSlide(i){
+  if (!views.length) return;
+  slide = (i + views.length) % views.length;
+  const v = views[slide], token = ++loadToken;
+  const many = views.length > 1;
+  dCount.textContent = many ? `${v.label} · ${slide + 1} of ${views.length}` : v.label;
+  dImg.hidden = !v.image;
+  if (v.image) { dImg.src = v.image; status.textContent = ""; dHint.textContent = "Arrows or swipe for the next view."; return; }
+  dHint.textContent = "Drag to spin, scroll or pinch to zoom." + (many ? " Arrows show the other parts." : "");
+  if (!V) return;
+  status.textContent = "Loading model…";
+  const { THREE } = V;
+  try {
+    const geos = await Promise.all(v.parts.map(async part => {
+      if (!geoCache.has(part.file)) geoCache.set(part.file, V.loader.loadAsync(part.file).then(g => (g.computeVertexNormals(), g)));
+      return geoCache.get(part.file);
+    }));
+    if (token !== loadToken || !V) return;          // user moved on while loading
+    V.group.traverse(o => o.material?.dispose());
+    V.group.clear(); V.group.position.set(0, 0, 0);
+    const meshes = v.parts.map((part, k) => {
+      const mat = new THREE.MeshStandardMaterial({ color: part.color, roughness:.55, metalness:.05,
+        transparent: !!part.clear, opacity: part.clear ? .82 : 1 });
+      const m = new THREE.Mesh(geos[k], mat); V.group.add(m); return m;
+    });
+    if (v.keep) meshes.forEach((m, k) => m.position.z = v.parts[k].z || 0);
+    else {                                          // lay parts out side by side, sitting on the bed
+      const boxes = meshes.map(m => new THREE.Box3().setFromObject(m)), gap = 8;
+      const area = boxes.reduce((t, b) => { const z = b.getSize(new THREE.Vector3()); return t + (z.x + gap) * (z.y + gap); }, 0);
+      const rowW = Math.max(...boxes.map(b => b.max.x - b.min.x), Math.sqrt(area) * 1.5);
+      let x = 0, y = 0, rowH = 0;
+      meshes.forEach((m, k) => {
+        const b = boxes[k], w = b.max.x - b.min.x, h = b.max.y - b.min.y;
+        if (x > 0 && x + w > rowW) { x = 0; y -= rowH + gap; rowH = 0; }
+        m.position.set(x - b.min.x, y - b.max.y, -b.min.z);
+        x += w + gap; rowH = Math.max(rowH, h);
+      });
+    }
+    V.fit();
+    status.textContent = v.parts.length > 3 ? `${v.parts.length} parts` : v.parts.map(m => m.file.split("/").pop()).join(" + ");
+  } catch(e) { if (token === loadToken) status.textContent = "Couldn't load the model."; }
 }
 dPrev.onclick = () => showSlide(slide - 1);
 dNext.onclick = () => showSlide(slide + 1);
 dlg.addEventListener("keydown", e => {
-  if (slides.length < 2) return;
+  if (views.length < 2) return;
   if (e.key === "ArrowRight") { e.preventDefault(); showSlide(slide + 1); }
   if (e.key === "ArrowLeft")  { e.preventDefault(); showSlide(slide - 1); }
 });
@@ -404,43 +441,46 @@ dImg.addEventListener("touchend", e => {
 document.querySelectorAll("[data-view]").forEach(b => b.onclick = async () => {
   const p = projects.find(x => x.id === b.dataset.view);
   document.getElementById("dlg-title").textContent = p.name;
-  slides = ["3d", ...[p.preview, ...(p.gallery || [])].filter(Boolean)];
-  [dPrev, dNext, dCount].forEach(el => el.hidden = slides.length < 2);
-  showSlide(0);
-  const status = document.getElementById("dlg-status");
+  views = viewsFor(p); slide = 0;
+  [dPrev, dNext].forEach(el => el.hidden = views.length < 2);
+  dCount.hidden = false;
   status.textContent = "Loading model…";
   dlg.showModal();
-  const { THREE, STLLoader, OrbitControls } = await loadThree();
+  showSlide(0);
+  let three;
+  try { three = await loadThree(); } catch(e) { status.textContent = "Couldn't load the 3D viewer."; return; }
+  if (!dlg.open) return;
+  const { THREE, STLLoader, OrbitControls } = three;
   const canvas = document.getElementById("viewer");
   const renderer = new THREE.WebGLRenderer({ canvas, antialias:true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   const scene = new THREE.Scene(); scene.background = new THREE.Color(0xefece4);
-  const cam = new THREE.PerspectiveCamera(35, 1, 1, 5000);
+  const cam = new THREE.PerspectiveCamera(35, 1, 1, 8000);
   scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8170, 1.6));
   const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(200, -300, 400); scene.add(sun);
   const group = new THREE.Group(); scene.add(group);
-  const loader = new STLLoader();
-  try {
-    for (const part of p.model) {
-      const geo = await loader.loadAsync(part.file);
-      geo.computeVertexNormals();
-      const mat = new THREE.MeshStandardMaterial({ color: part.color, roughness:.55, metalness:.05,
-        transparent: !!part.clear, opacity: part.clear ? .82 : 1 });
-      const mesh = new THREE.Mesh(geo, mat); mesh.position.z = part.z || 0; group.add(mesh);
-    }
-    status.textContent = p.model.map(m => m.file.split("/").pop()).join(" + ");
-  } catch(e) { status.textContent = "Couldn't load the model."; }
-  const box = new THREE.Box3().setFromObject(group), c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3()).length();
-  group.position.sub(c);
-  const grid = new THREE.GridHelper(180, 18, 0xb9b1a0, 0xd8d1c2); grid.rotation.x = Math.PI/2; grid.position.z = -box.getSize(new THREE.Vector3()).z/2; scene.add(grid);
-  cam.up.set(0,0,1); cam.position.set(s*.9, -s*1.1, s*.6);
   const ctl = new OrbitControls(cam, canvas); ctl.enableDamping = true; ctl.autoRotate = true; ctl.autoRotateSpeed = 1.5;
   canvas.addEventListener("pointerdown", () => ctl.autoRotate = false, { once:true });
+  cam.up.set(0,0,1);
+  let grid = null;
+  const fit = () => {
+    const box = new THREE.Box3().setFromObject(group);
+    if (box.isEmpty()) return;
+    const c = box.getCenter(new THREE.Vector3()), sz = box.getSize(new THREE.Vector3()), s = sz.length();
+    group.position.sub(c);
+    if (grid) { scene.remove(grid); grid.geometry.dispose(); grid.material.dispose(); }
+    const g = Math.max(180, Math.ceil(Math.max(sz.x, sz.y) * 1.3 / 10) * 10);
+    grid = new THREE.GridHelper(g, g / 10, 0xb9b1a0, 0xd8d1c2); grid.rotation.x = Math.PI/2; grid.position.z = -sz.z/2; scene.add(grid);
+    cam.position.set(s*.9, -s*1.1, s*.6); ctl.target.set(0, 0, 0); ctl.update();
+  };
+  V = { THREE, loader: new STLLoader(), group, fit };
+  showSlide(slide);
   let raf;
   const size = () => { const w = canvas.clientWidth, h = canvas.clientHeight; renderer.setSize(w, h, false); cam.aspect = w/h; cam.updateProjectionMatrix(); };
   const loop = () => { size(); ctl.update(); renderer.render(scene, cam); raf = requestAnimationFrame(loop); };
   loop();
-  stop = () => { cancelAnimationFrame(raf); ctl.dispose(); renderer.dispose(); group.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); }); };
+  stop = () => { cancelAnimationFrame(raf); ctl.dispose(); renderer.dispose(); V = null; loadToken++;
+    group.traverse(o => o.material?.dispose()); geoCache.forEach(pr => pr.then(g => g.dispose(), () => {})); geoCache.clear(); };
 });
 </script>
 </body>
