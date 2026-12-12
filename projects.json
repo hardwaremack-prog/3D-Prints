@@ -5,13 +5,10 @@
     {
       "id": "tidbit-snap-case",
       "name": "Tidbit ESP32 + OLED Snap Case",
-      "tagline": "Small snap-together case for the NodeMCU ESP32 and yellow/blue OLED, with flex buttons for EN and BOOT. Plus the plate scraper.",
+      "tagline": "Small snap-together case for the NodeMCU ESP32 and yellow/blue OLED, with flex buttons for EN and BOOT, and ESP32 on the lid.",
       "status": "Done",
       "folder": "tidbit-snap-case",
       "preview": "tidbit-snap-case/images/preview.png",
-      "gallery": [
-        "tidbit-snap-case/images/scraper.png"
-      ],
       "model": [
         {
           "file": "tidbit-snap-case/stl/Tidbit-Case-slim-bottom.stl",
@@ -41,13 +38,13 @@
           "note": "~40-48 min"
         },
         {
-          "label": "Plate scraper",
-          "path": "tidbit-snap-case/plates/Plate-Scraper.3mf",
+          "label": "5 cases on one plate",
+          "path": "tidbit-snap-case/plates/Tidbit-Snap-Case-x5.3mf",
           "sd": {
-            "PLA": "tidbit-snap-case/print-ready/Plate-Scraper-PLA-A1mini.gcode.3mf",
-            "PETG": "tidbit-snap-case/print-ready/Plate-Scraper-PETG-A1mini.gcode.3mf"
+            "PLA": "tidbit-snap-case/print-ready/Tidbit-Snap-Case-v5.2-x5-PLA-A1mini.gcode.3mf",
+            "PETG": "tidbit-snap-case/print-ready/Tidbit-Snap-Case-v5.2-x5-PETG-A1mini.gcode.3mf"
           },
-          "note": "~25 min"
+          "note": "~3.2-3.8 h, 88 g"
         }
       ],
       "files": [
@@ -58,13 +55,14 @@
         {
           "label": "Lid (STL)",
           "path": "tidbit-snap-case/stl/Tidbit-Case-slim-lid.stl"
-        },
-        {
-          "label": "Scraper (STL)",
-          "path": "tidbit-snap-case/stl/Tidbit-Scraper.stl"
         }
       ],
       "changes": [
+        {
+          "date": "2026-12-12",
+          "version": "v5.2",
+          "text": "Added a 5-cases-on-one-plate file. The plate scraper now has its own project."
+        },
         {
           "date": "2026-12-12",
           "version": "v5.2",
@@ -145,6 +143,24 @@
             "PETG": "heltec-v3-case/print-ready/Heltec-V3-Case-ExtAntenna-PETG-A1mini.gcode.3mf"
           },
           "note": "~1 h"
+        },
+        {
+          "label": "3 cases on one plate (coil antenna)",
+          "path": "heltec-v3-case/plates/Heltec-V3-Case-x3.3mf",
+          "sd": {
+            "PLA": "heltec-v3-case/print-ready/Heltec-V3-Case-x3-PLA-A1mini.gcode.3mf",
+            "PETG": "heltec-v3-case/print-ready/Heltec-V3-Case-x3-PETG-A1mini.gcode.3mf"
+          },
+          "note": "Most that fit the bed, ~2.5-3 h"
+        },
+        {
+          "label": "3 cases on one plate (SMA antenna)",
+          "path": "heltec-v3-case/plates/Heltec-V3-Case-ExtAntenna-x3.3mf",
+          "sd": {
+            "PLA": "heltec-v3-case/print-ready/Heltec-V3-Case-ExtAntenna-x3-PLA-A1mini.gcode.3mf",
+            "PETG": "heltec-v3-case/print-ready/Heltec-V3-Case-ExtAntenna-x3-PETG-A1mini.gcode.3mf"
+          },
+          "note": "~2.5-3 h"
         }
       ],
       "files": [
@@ -166,6 +182,11 @@
         }
       ],
       "changes": [
+        {
+          "date": "2026-12-12",
+          "version": "v3.1",
+          "text": "Added 3-cases-on-one-plate files (3 is the most that fit the A1 mini bed)."
+        },
         {
           "date": "2026-12-12",
           "version": "v3.1",
@@ -236,6 +257,24 @@
             "PETG": "heltec-v4-case/print-ready/Heltec-V4-Case-ExtAntenna-PETG-A1mini.gcode.3mf"
           },
           "note": "~1 h"
+        },
+        {
+          "label": "3 cases on one plate (coil antenna)",
+          "path": "heltec-v4-case/plates/Heltec-V4-Case-x3.3mf",
+          "sd": {
+            "PLA": "heltec-v4-case/print-ready/Heltec-V4-Case-x3-PLA-A1mini.gcode.3mf",
+            "PETG": "heltec-v4-case/print-ready/Heltec-V4-Case-x3-PETG-A1mini.gcode.3mf"
+          },
+          "note": "Most that fit the bed, ~2.5-3 h"
+        },
+        {
+          "label": "3 cases on one plate (SMA antenna)",
+          "path": "heltec-v4-case/plates/Heltec-V4-Case-ExtAntenna-x3.3mf",
+          "sd": {
+            "PLA": "heltec-v4-case/print-ready/Heltec-V4-Case-ExtAntenna-x3-PLA-A1mini.gcode.3mf",
+            "PETG": "heltec-v4-case/print-ready/Heltec-V4-Case-ExtAntenna-x3-PETG-A1mini.gcode.3mf"
+          },
+          "note": "~2.5-3 h"
         }
       ],
       "files": [
@@ -257,6 +296,11 @@
         }
       ],
       "changes": [
+        {
+          "date": "2026-12-12",
+          "version": "v1",
+          "text": "Added 3-cases-on-one-plate files (3 is the most that fit the A1 mini bed)."
+        },
         {
           "date": "2026-12-12",
           "version": "v1",
@@ -582,6 +626,65 @@
             "PLA": "tidbit-computer/print-ready/Keyboard-Keycaps-and-Feet-PLA-A1mini.gcode.3mf",
             "PETG": "tidbit-computer/print-ready/Keyboard-Keycaps-and-Feet-PETG-A1mini.gcode.3mf"
           }
+        }
+      ]
+    },
+    {
+      "id": "plate-scraper",
+      "name": "Plate Scraper",
+      "tagline": "Plastic scraper with a thin tapered blade for popping prints off the plate without scratching it, grip ridges and a hanging hole.",
+      "status": "Done",
+      "folder": "plate-scraper",
+      "preview": "plate-scraper/images/preview.png",
+      "model": [
+        {
+          "file": "plate-scraper/stl/Plate-Scraper.stl",
+          "color": "#9fc3e8",
+          "z": 0
+        }
+      ],
+      "size": "34 x 98 x 4 mm",
+      "material": "PLA or PETG",
+      "verified": {
+        "date": "2026-12-11",
+        "note": "Printed on the A1 mini alongside the first Tidbit case."
+      },
+      "plates": [
+        {
+          "label": "1 scraper",
+          "path": "plate-scraper/plates/Plate-Scraper.3mf",
+          "sd": {
+            "PLA": "plate-scraper/print-ready/Plate-Scraper-PLA-A1mini.gcode.3mf",
+            "PETG": "plate-scraper/print-ready/Plate-Scraper-PETG-A1mini.gcode.3mf"
+          },
+          "note": "~25 min"
+        },
+        {
+          "label": "5 scrapers on one plate",
+          "path": "plate-scraper/plates/Plate-Scraper-x5.3mf",
+          "sd": {
+            "PLA": "plate-scraper/print-ready/Plate-Scraper-x5-PLA-A1mini.gcode.3mf",
+            "PETG": "plate-scraper/print-ready/Plate-Scraper-x5-PETG-A1mini.gcode.3mf"
+          },
+          "note": "~2-2.3 h"
+        }
+      ],
+      "files": [
+        {
+          "label": "Scraper (STL)",
+          "path": "plate-scraper/stl/Plate-Scraper.stl"
+        }
+      ],
+      "changes": [
+        {
+          "date": "2026-12-12",
+          "version": "v1.1",
+          "text": "Moved into its own project; added a 5-on-one-plate file."
+        },
+        {
+          "date": "2026-12-11",
+          "version": "v1",
+          "text": "First version, printed on the same plate as the Tidbit case: 4 mm handle tapering to a 0.6 mm edge."
         }
       ]
     },

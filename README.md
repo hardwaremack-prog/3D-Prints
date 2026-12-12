@@ -8,7 +8,8 @@ The page shows a preview of every project, its latest change and full history, d
 
 | Project | Folder | Verified on my printer |
 |---|---|---|
-| Tidbit ESP32 + OLED Snap Case + plate scraper | [`tidbit-snap-case`](tidbit-snap-case) | ✓ Yes |
+| Tidbit ESP32 + OLED Snap Case | [`tidbit-snap-case`](tidbit-snap-case) | ✓ Yes |
+| Plate Scraper | [`plate-scraper`](plate-scraper) | ✓ Yes |
 | Heltec V3 Battery Snap Case | [`heltec-v3-case`](heltec-v3-case) | Testing |
 | Heltec V4 Battery Snap Case | [`heltec-v4-case`](heltec-v4-case) | Testing |
 | Light-Up Christmas Tree | [`christmas-tree`](christmas-tree) | Not yet |

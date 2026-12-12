@@ -1,10 +1,14 @@
 # Tidbit ESP32 + OLED Snap Case: change log
 
-Small snap-together case for the NodeMCU ESP32 and yellow/blue OLED, with flex buttons for EN and BOOT. Plus the plate scraper.
+Small snap-together case for the NodeMCU ESP32 and yellow/blue OLED, with flex buttons for EN and BOOT, and ESP32 on the lid.
 
 **✓ Verified working on the A1 mini** (2026-12-11): v5/v5.1 printed on the A1 mini: board fit, lid snapped, EN/BOOT buttons worked. v5.2 only adds the ESP32 label.
 
 Page: https://hardwaremack-prog.github.io/3D-Prints/changelog.html?p=tidbit-snap-case
+
+## v5.2 (2026-12-12)
+
+Added a 5-cases-on-one-plate file. The plate scraper now has its own project.
 
 ## v5.2 (2026-12-12)
 

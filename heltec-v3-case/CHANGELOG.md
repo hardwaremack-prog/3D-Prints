@@ -6,6 +6,10 @@ Page: https://hardwaremack-prog.github.io/3D-Prints/changelog.html?p=heltec-v3-c
 
 ## v3.1 (2026-12-12)
 
+Added 3-cases-on-one-plate files (3 is the most that fit the A1 mini bed).
+
+## v3.1 (2026-12-12)
+
 "V3" engraved on the lid top. PETG files now use the anti-stringing settings (255°C, longer retract, wipe, travel stays over the part).
 
 ## v3+ (2026-12-12)
