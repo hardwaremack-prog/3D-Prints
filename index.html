@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charles's 3D Prints</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f1ea; --panel:#fffdf8; --ink:#1f1d1a; --muted:#6b665d; --line:#e2dccf;
+  --accent:#e2572b; --accent-ink:#fff; --good:#2f8f5b; --warn:#c98a12; --chip:#efe9dc;
+  --shadow:0 1px 0 #00000008, 0 8px 24px -12px #00000030;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16150f; --panel:#201e18; --ink:#f1ede4; --muted:#a49d8f; --line:#34312a;
+    --accent:#ff7a4a; --accent-ink:#1a1208; --good:#5fca8c; --warn:#f0b840; --chip:#2a2721;
+    --shadow:0 1px 0 #ffffff08, 0 8px 24px -12px #00000090;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16150f; --panel:#201e18; --ink:#f1ede4; --muted:#a49d8f; --line:#34312a;
+  --accent:#ff7a4a; --accent-ink:#1a1208; --good:#5fca8c; --warn:#f0b840; --chip:#2a2721;
+  --shadow:0 1px 0 #ffffff08, 0 8px 24px -12px #00000090;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Space Grotesk",system-ui,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 16px 64px}
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:28px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0;letter-spacing:-.02em}
+h1 span{color:var(--accent)}
+.sub{color:var(--muted);margin:6px 0 0;font-size:15px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.stat b{display:block;font-size:20px}
+.stat small{color:var(--muted)}
+h2.section{font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:32px 0 12px;font-weight:500}
+.feed{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px 16px;box-shadow:var(--shadow)}
+.feed-row{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.feed-row:last-child{border-bottom:0}
+.feed-row .what b{cursor:pointer}
+.feed-row .what b:hover{color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;scroll-margin-top:16px}
+.shot{position:relative;aspect-ratio:4/3;background:#f4f1ea;overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:contain;display:block}
+.shot .thumbs{position:absolute;left:8px;bottom:8px;display:flex;gap:6px}
+.shot .thumbs img{width:38px;height:38px;object-fit:cover;border-radius:6px;border:2px solid #fff;cursor:pointer;background:#fff}
+.shot .thumbs img.on{border-color:var(--accent)}
+.badge{position:absolute;top:10px;left:10px;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--good);color:#fff}
+.badge.Printing{background:var(--warn)}
+.body{padding:16px;display:flex;flex-direction:column;gap:12px;flex:1}
+.body h3{margin:0;font-size:21px;line-height:1.2}
+.body p{margin:0;color:var(--muted);font-size:15px}
+.latest{background:var(--chip);border-radius:10px;padding:10px 12px;font-size:14px}
+.latest .mono{color:var(--accent);font-weight:500}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:13px;color:var(--muted)}
+.meta b{color:var(--ink);font-weight:500}
+details{border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:500;font-size:14px}
+.files{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.files a{display:flex;justify-content:space-between;gap:8px;text-decoration:none;color:var(--ink);background:var(--chip);border-radius:8px;padding:7px 10px;font-size:14px}
+.files a:hover{outline:2px solid var(--accent)}
+.files small{color:var(--muted);white-space:nowrap}
+.hist{list-style:none;margin:8px 0 0;padding:0 0 0 14px;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:8px;font-size:14px}
+.hist li .mono{color:var(--muted)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.btn{appearance:none;border:0;border-radius:10px;padding:9px 14px;font:inherit;font-size:14px;font-weight:500;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:hover{filter:brightness(1.05)}
+.missing{background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:14px 16px;font-size:14px}
+.missing ul{margin:6px 0 0;padding-left:18px}
+.missing li{margin:4px 0}
+.missing span{color:var(--muted)}
+dialog{border:0;border-radius:18px;padding:0;width:min(920px,96vw);background:var(--panel);color:var(--ink);box-shadow:0 30px 80px #0008}
+dialog::backdrop{background:#0009}
+.dlg-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.dlg-head b{font-size:17px}
+#viewer{width:100%;height:min(70vh,560px);display:block;background:#efece4;touch-action:none}
+.dlg-foot{padding:10px 16px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+footer{margin-top:40px;color:var(--muted);font-size:13px}
+.vbadge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--good);background:color-mix(in srgb,var(--good) 14%,transparent);border:1px solid color-mix(in srgb,var(--good) 40%,transparent);border-radius:8px;padding:4px 9px;width:max-content}
+.vbadge svg{width:16px;height:16px;flex:none}
+.vbadge small{font-weight:400;color:var(--muted)}
+.unv{font-size:13px;color:var(--muted)}
+.vfilter{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+.vfilter button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:99px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
+.vfilter button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+footer a{color:inherit}
+@media (max-width:520px){ .feed-row{grid-template-columns:1fr;gap:0} .grid{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Charles's <span>3D Prints</span></h1>
+      <p class="sub" id="printer">Everything designed for the Bambu Lab A1 mini, newest changes first.</p>
+    </div>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <h2 class="section">Latest changes</h2>
+  <div class="feed" id="feed"></div>
+
+  <h2 class="section">Projects</h2>
+  <div class="vfilter" id="vfilter"><button class="on" data-f="all">All</button><button data-f="yes">Verified on my printer</button><button data-f="no">Not tested yet</button></div>
+  <div class="grid" id="grid"></div>
+
+  <h2 class="section">Not uploaded yet</h2>
+  <div class="missing" id="missing"></div>
+
+  <footer>
+    Files live in <a href="https://github.com/hardwaremack-prog/3D-Prints">hardwaremack-prog/3D-Prints</a>.
+    Print-ready <span class="mono">.gcode.3mf</span> files go on the printer's SD card; plain <span class="mono">.3mf</span> and <span class="mono">.stl</span> files open in Bambu Studio.
+  </footer>
+</div>
+
+<dialog id="dlg">
+  <div class="dlg-head"><b id="dlg-title">Model</b><button class="btn ghost" id="dlg-close">Close</button></div>
+  <canvas id="viewer"></canvas>
+  <div class="dlg-foot"><span>Drag to spin, scroll or pinch to zoom.</span><span id="dlg-status" class="mono"></span></div>
+</dialog>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+const REPO = "https://github.com/hardwaremack-prog/3D-Prints";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const href = p => p.endsWith("/") ? `${REPO}/tree/main/${p}` : p;
+const CHECK = `<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="3" fill="currentColor"/><path d="M4.2 8.3l2.4 2.4 5.2-5.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const vBadge = v => v ? `<span class="vbadge" title="${esc(v.note||"")}">${CHECK} Verified working with my 3D printer <small>${esc(fmtDate(v.date))}</small></span>` : "";
+const fmtDate = d => new Date(d + "T12:00:00").toLocaleDateString(undefined, {month:"short", day:"numeric", year:"numeric"});
+
+const data = await (await fetch("projects.json", {cache:"no-store"})).json();
+document.getElementById("printer").textContent = `Everything designed for the ${data.printer}. Newest changes first.`;
+
+const projects = data.projects.slice().sort((a,b) => b.changes[0].date.localeCompare(a.changes[0].date));
+const fileCount = projects.reduce((n,p) => n + p.files.length, 0);
+document.getElementById("stats").innerHTML = [
+  [projects.length, "projects"], [fileCount, "files"], [projects.filter(p=>p.verified).length + data.missing.filter(m=>m.verified).length, "verified prints"], [fmtDate(data.updated), "last update"]
+].map(([b,s]) => `<div class="stat"><b>${esc(b)}</b><small>${s}</small></div>`).join("");
+
+// feed
+const feed = projects.flatMap(p => p.changes.map(c => ({...c, p})))
+  .sort((a,b) => b.date.localeCompare(a.date)).slice(0, 8);
+document.getElementById("feed").innerHTML = feed.map(c => `
+  <div class="feed-row"><div class="mono">${esc(fmtDate(c.date))}</div>
+  <div class="what"><b data-go="${c.p.id}">${esc(c.p.name)}</b> <span class="mono">${esc(c.version)}</span> · ${esc(c.text)}</div></div>`).join("");
+document.querySelectorAll("[data-go]").forEach(el => el.onclick = () =>
+  document.getElementById(el.dataset.go).scrollIntoView({behavior:"smooth"}));
+
+// cards
+document.getElementById("grid").innerHTML = projects.map(p => {
+  const pics = [p.preview, ...(p.gallery || [])];
+  const latest = p.changes[0];
+  return `<article class="card" id="${p.id}" data-v="${p.verified?"yes":"no"}">
+    <div class="shot"><img src="${p.preview}" alt="${esc(p.name)} preview" data-main>
+      <span class="badge ${esc(p.status)}">${esc(p.status)}</span>
+      ${pics.length > 1 ? `<div class="thumbs">${pics.map((g,i) => `<img src="${g}" alt="" class="${i?"":"on"}" data-pic="${g}">`).join("")}</div>` : ""}
+    </div>
+    <div class="body">
+      <h3>${esc(p.name)}</h3>
+      <p>${esc(p.tagline)}</p>
+      <div class="latest"><span class="mono">${esc(latest.version)} · ${esc(fmtDate(latest.date))}</span><br>${esc(latest.text)}</div>
+      ${p.verified ? vBadge(p.verified) : `<span class="unv">Not verified on the printer yet</span>`}
+      <div class="meta"><span>Size</span><b>${esc(p.size)}</b><span>Material</span><b>${esc(p.material)}</b></div>
+      <details><summary>Files (${p.files.length})</summary>
+        <ul class="files">${p.files.map(f => `<li><a href="${href(f.path)}" ${f.path.endsWith("/")?'target="_blank"':"download"}>
+          <span>${esc(f.label)}</span><small>${esc(f.note || f.path.split(".").pop().toUpperCase())}</small></a></li>`).join("")}</ul>
+      </details>
+      <details><summary>Change history (${p.changes.length})</summary>
+        <ul class="hist">${p.changes.map(c => `<li><span class="mono">${esc(c.version)} · ${esc(fmtDate(c.date))}</span><br>${esc(c.text)}</li>`).join("")}</ul>
+      </details>
+      <div class="actions">
+        <button class="btn primary" data-view="${p.id}">Spin in 3D</button>
+        <a class="btn ghost" href="${REPO}/tree/main/${p.folder}" target="_blank">Folder on GitHub</a>
+        ${p.repo ? `<a class="btn ghost" href="${p.repo}" target="_blank">Project repo</a>` : ""}
+      </div>
+    </div></article>`;
+}).join("");
+document.querySelectorAll(".thumbs img").forEach(t => t.onclick = () => {
+  const card = t.closest(".card");
+  card.querySelector("[data-main]").src = t.dataset.pic;
+  card.querySelectorAll(".thumbs img").forEach(x => x.classList.toggle("on", x === t));
+});
+
+document.getElementById("missing").innerHTML =
+  `These were made in other chats and haven't been added here yet. Ask in that chat to "add it to my 3D-Prints repo".
+   <ul>${data.missing.map(m => `<li>${esc(m.name)} <span>(${esc(m.where)})</span>${m.verified ? "<br>" + vBadge(m.verified) : ""}</li>`).join("")}</ul>`;
+
+document.querySelectorAll("#vfilter button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#vfilter button").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll(".card").forEach(c => c.style.display = (b.dataset.f === "all" || c.dataset.v === b.dataset.f) ? "" : "none");
+});
+
+// ---------- 3D viewer ----------
+let three = null;
+async function loadThree(){
+  if (three) return three;
+  const THREE = await import("three");
+  const { STLLoader } = await import("three/addons/loaders/STLLoader.js");
+  const { OrbitControls } = await import("three/addons/controls/OrbitControls.js");
+  three = { THREE, STLLoader, OrbitControls };
+  return three;
+}
+const dlg = document.getElementById("dlg");
+let stop = null;
+document.getElementById("dlg-close").onclick = () => dlg.close();
+dlg.addEventListener("close", () => { if (stop) stop(); stop = null; });
+
+document.querySelectorAll("[data-view]").forEach(b => b.onclick = async () => {
+  const p = projects.find(x => x.id === b.dataset.view);
+  document.getElementById("dlg-title").textContent = p.name;
+  const status = document.getElementById("dlg-status");
+  status.textContent = "Loading model…";
+  dlg.showModal();
+  const { THREE, STLLoader, OrbitControls } = await loadThree();
+  const canvas = document.getElementById("viewer");
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias:true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0xefece4);
+  const cam = new THREE.PerspectiveCamera(35, 1, 1, 5000);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8170, 1.6));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(200, -300, 400); scene.add(sun);
+  const group = new THREE.Group(); scene.add(group);
+  const loader = new STLLoader();
+  try {
+    for (const part of p.model) {
+      const geo = await loader.loadAsync(part.file);
+      geo.computeVertexNormals();
+      const mat = new THREE.MeshStandardMaterial({ color: part.color, roughness:.55, metalness:.05,
+        transparent: !!part.clear, opacity: part.clear ? .82 : 1 });
+      const mesh = new THREE.Mesh(geo, mat); mesh.position.z = part.z || 0; group.add(mesh);
+    }
+    status.textContent = p.model.map(m => m.file.split("/").pop()).join(" + ");
+  } catch(e) { status.textContent = "Couldn't load the model."; }
+  const box = new THREE.Box3().setFromObject(group), c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3()).length();
+  group.position.sub(c);
+  const grid = new THREE.GridHelper(180, 18, 0xb9b1a0, 0xd8d1c2); grid.rotation.x = Math.PI/2; grid.position.z = -box.getSize(new THREE.Vector3()).z/2; scene.add(grid);
+  cam.up.set(0,0,1); cam.position.set(s*.9, -s*1.1, s*.6);
+  const ctl = new OrbitControls(cam, canvas); ctl.enableDamping = true; ctl.autoRotate = true; ctl.autoRotateSpeed = 1.5;
+  canvas.addEventListener("pointerdown", () => ctl.autoRotate = false, { once:true });
+  let raf;
+  const size = () => { const w = canvas.clientWidth, h = canvas.clientHeight; renderer.setSize(w, h, false); cam.aspect = w/h; cam.updateProjectionMatrix(); };
+  const loop = () => { size(); ctl.update(); renderer.render(scene, cam); raf = requestAnimationFrame(loop); };
+  loop();
+  stop = () => { cancelAnimationFrame(raf); ctl.dispose(); renderer.dispose(); group.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); }); };
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+{
+  "printer": "Bambu Lab A1 mini (180 x 180 x 180 mm)",
+  "updated": "2026-12-12",
+  "projects": [
+    {
+      "id": "christmas-tree",
+      "name": "Light-Up Christmas Tree",
+      "tagline": "7-inch hollow clear tree that snaps onto a base holding the ESP32 LED board and WLED controllers.",
+      "status": "Printing",
+      "folder": "christmas-tree",
+      "preview": "christmas-tree/images/preview.png",
+      "model": [
+        {
+          "file": "christmas-tree/stl/Tree_Base_Snap.stl",
+          "color": "#c9c3b6",
+          "z": 0
+        },
+        {
+          "file": "christmas-tree/stl/Christmas_Tree_Snap.stl",
+          "color": "#7fd4a8",
+          "z": 38,
+          "clear": true
+        }
+      ],
+      "size": "176 x 168 x 216 mm assembled (tree 178 mm)",
+      "material": "Clear PLA or PETG for the tree, any color for the base",
+      "files": [
+        {
+          "label": "Tree, print-ready (PLA)",
+          "path": "christmas-tree/print-ready/Christmas-Tree-PLA-A1mini.gcode.3mf",
+          "note": "SD card, ~3.5 h, 82 g"
+        },
+        {
+          "label": "Base, print-ready (PLA)",
+          "path": "christmas-tree/print-ready/Tree-Base-PLA-A1mini.gcode.3mf",
+          "note": "SD card, ~5.7 h, 180 g"
+        },
+        {
+          "label": "Tree, print-ready (PETG)",
+          "path": "christmas-tree/print-ready/Christmas-Tree-PETG-A1mini.gcode.3mf",
+          "note": "SD card, ~4 h"
+        },
+        {
+          "label": "Base, print-ready (PETG)",
+          "path": "christmas-tree/print-ready/Tree-Base-PETG-A1mini.gcode.3mf",
+          "note": "SD card, ~6.4 h"
+        },
+        {
+          "label": "Tree model (3MF)",
+          "path": "christmas-tree/stl/Christmas_Tree_Snap.3mf",
+          "note": "Open in Bambu Studio"
+        },
+        {
+          "label": "Base model (3MF)",
+          "path": "christmas-tree/stl/Tree_Base_Snap.3mf",
+          "note": "Open in Bambu Studio"
+        }
+      ],
+      "changes": [
+        {
+          "date": "2026-12-12",
+          "version": "v4.1",
+          "text": "Print-ready files now include timelapse camera steps, so the printer can record a timelapse."
+        },
+        {
+          "date": "2026-12-11",
+          "version": "v4",
+          "text": "Back to two pieces. Two split snap pins in the base lock into plugs inside the tree so it clicks on securely. Print-ready files for PLA and PETG."
+        },
+        {
+          "date": "2026-12-11",
+          "version": "v3",
+          "text": "Tried a one-piece tree and base (178 mm total) with a separate board tray. Dropped because the tree got too short."
+        },
+        {
+          "date": "2026-12-11",
+          "version": "v2",
+          "text": "Rectangular base with a 150 x 104 mm bay for the ESP32 board and WLED controllers, cable slots on both ends."
+        },
+        {
+          "date": "2026-12-11",
+          "version": "v1",
+          "text": "First version: 178 mm twisted-star hollow tree on a round base with a pocket for the ESP32 LED fan."
+        }
+      ],
+      "verified": null
+    },
+    {
+      "id": "heltec-car-mounts",
+      "name": "Heltec Car Mounts",
+      "tagline": "Dash-mount Meshtastic node with an upright antenna tower, plus the Shelf Brick battery case.",
+      "status": "Done",
+      "folder": "heltec-car-mounts",
+      "preview": "heltec-car-mounts/images/preview_dash.png",
+      "gallery": [
+        "heltec-car-mounts/images/preview_brick.png"
+      ],
+      "model": [
+        {
+          "file": "heltec-car-mounts/stl/dash_node_body.stl",
+          "color": "#5b8fd6",
+          "z": 0
+        }
+      ],
+      "size": "Dash Node ~38 mm antenna tower; Shelf Brick 67 x 40 x 40 mm",
+      "material": "PETG or ASA (dashboards get too hot for PLA)",
+      "repo": "https://github.com/hardwaremack-prog/Heltec-Car-Mounts",
+      "files": [
+        {
+          "label": "Dash Node body",
+          "path": "heltec-car-mounts/stl/dash_node_body.stl"
+        },
+        {
+          "label": "Dash Node lid",
+          "path": "heltec-car-mounts/stl/dash_node_lid.stl"
+        },
+        {
+          "label": "Shelf Brick body",
+          "path": "heltec-car-mounts/stl/shelf_brick_body.stl"
+        },
+        {
+          "label": "Shelf Brick lid",
+          "path": "heltec-car-mounts/stl/shelf_brick_lid.stl"
+        },
+        {
+          "label": "Shelf Brick SD tray",
+          "path": "heltec-car-mounts/stl/shelf_brick_sd_tray.stl"
+        },
+        {
+          "label": "Design script",
+          "path": "heltec-car-mounts/build.py",
+          "note": "Change sizes and rebuild"
+        }
+      ],
+      "changes": [
+        {
+          "date": "2026-11-05",
+          "version": "v1",
+          "text": "Dash Node (USB-C pass-through, SMA antenna tower, magnet pockets) and Shelf Brick (LiPo bay, microSD tray, slide switch, lanyard loop)."
+        }
+      ],
+      "verified": null
+    },
+    {
+      "id": "tidbit-computer",
+      "name": "Tidbit Computer 512K",
+      "tagline": "Little Mac-style case for the ESP32 + OLED Tidbit, with a matching keyboard and mouse.",
+      "status": "Done",
+      "folder": "tidbit-computer",
+      "preview": "tidbit-computer/images/case-front.png",
+      "gallery": [
+        "tidbit-computer/images/case-back.png",
+        "tidbit-computer/images/case-inside.png",
+        "tidbit-computer/images/keyboard.png",
+        "tidbit-computer/images/mouse.png"
+      ],
+      "model": [
+        {
+          "file": "tidbit-computer/case/stl/tidbit_front.stl",
+          "color": "#e8dfc8",
+          "z": 0
+        }
+      ],
+      "size": "61 x 66 x 72 mm",
+      "material": "PLA or PETG, 0.2 mm layers, no supports",
+      "repo": "https://github.com/hardwaremack-prog/Tidbit",
+      "files": [
+        {
+          "label": "Case front",
+          "path": "tidbit-computer/case/stl/tidbit_front.stl",
+          "note": "Front face down"
+        },
+        {
+          "label": "Case back",
+          "path": "tidbit-computer/case/stl/tidbit_back.stl",
+          "note": "Back face down"
+        },
+        {
+          "label": "Button bar",
+          "path": "tidbit-computer/case/stl/tidbit_button_bar.stl"
+        },
+        {
+          "label": "Case design (OpenSCAD)",
+          "path": "tidbit-computer/case/tidbit_case.scad"
+        },
+        {
+          "label": "Keyboard parts",
+          "path": "tidbit-computer/keyboard/stl/",
+          "note": "Folder"
+        },
+        {
+          "label": "Mouse parts",
+          "path": "tidbit-computer/mouse/stl/",
+          "note": "Folder"
+        }
+      ],
+      "changes": [
+        {
+          "date": "2026-12-07",
+          "version": "v1.1",
+          "text": "Matching keyboard and one-button mouse shells added."
+        },
+        {
+          "date": "2026-12-07",
+          "version": "v1",
+          "text": "Macintosh 128K-style case with stepped base, side vents, microSD 'floppy' slot and 'Tidbit Computer 512K' on the back."
+        }
+      ],
+      "verified": null
+    }
+  ],
+  "missing": [
+    {
+      "name": "Tidbit ESP32 + OLED snap case (v5.1) and plate scraper",
+      "where": "\"Bamboo Labs printer case\" chat",
+      "verified": {
+        "date": "2026-12-11",
+        "note": "Printed on the A1 mini; board fit, lid snapped, buttons worked"
+      }
+    },
+    {
+      "name": "Heltec V3 battery case with SMA antenna slot",
+      "where": "\"Bamboo Labs printer case\" chat",
+      "verified": null
+    },
+    {
+      "name": "Pi Mesh backplane case (Pi 400/500)",
+      "where": "\"RPi400 backplane PCB project\" chat",
+      "verified": null
+    }
+  ]
+}

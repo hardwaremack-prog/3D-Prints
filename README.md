@@ -1,0 +1,26 @@
+# Charles's 3D Prints
+
+All my 3D printing projects in one place, designed for the **Bambu Lab A1 mini** (180 × 180 × 180 mm).
+
+**Browse them here:** https://hardwaremack-prog.github.io/3D-Prints/
+
+The page shows a preview of every project, its latest change and full history, download links, a 3D model you can spin, and a green **✓ Verified working with my 3D printer** check on prints that have actually come off the printer working.
+
+| Project | Folder | Verified on my printer |
+|---|---|---|
+| Light-Up Christmas Tree | [`christmas-tree`](christmas-tree) | Not yet |
+| Heltec Car Mounts | [`heltec-car-mounts`](heltec-car-mounts) | Not yet |
+| Tidbit Computer 512K case, keyboard, mouse | [`tidbit-computer`](tidbit-computer) | Not yet |
+
+## Which file do I use?
+
+- **`.gcode.3mf`**: print-ready. Copy it to the top level of the printer's SD card and start it from the printer screen or Bambu Handy.
+- **`.3mf` / `.stl`**: the model. Open it in Bambu Studio, pick the A1 mini and your filament, then slice and print.
+- **`.py` / `.scad`**: the design source, for changing sizes.
+
+## Keeping it up to date
+
+Everything on the page comes from [`projects.json`](projects.json). Each project has:
+
+- `changes`: newest first. Add a line here whenever a design changes.
+- `verified`: `null` until a print is confirmed working, then `{"date": "YYYY-MM-DD", "note": "what worked"}`. That turns on the green check.
