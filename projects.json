@@ -3,6 +3,65 @@
   "updated": "2026-12-12",
   "projects": [
     {
+      "id": "lightshow16-case",
+      "name": "LightShow16 Display Case",
+      "tagline": "Snap case for the 38-pin ESP32 NodeMCU with the 16 rainbow LEDs in a ring on the lid, so the bare legs are covered and nothing can short.",
+      "status": "New",
+      "folder": "lightshow16-case",
+      "preview": "lightshow16-case/images/preview.png",
+      "gallery": [
+        "lightshow16-case/images/wiring-ring.svg"
+      ],
+      "model": [
+        {
+          "file": "lightshow16-case/stl/LightShow16-Case-base.stl",
+          "color": "#e8e8f0",
+          "z": 0
+        }
+      ],
+      "size": "67.8 x 49.8 x 27.6 mm",
+      "material": "PLA or PETG (white or clear makes the LEDs glow)",
+      "verified": null,
+      "repo": "https://github.com/hardwaremack-prog/ESP32-LightShow16",
+      "plates": [
+        {
+          "label": "Base + cover",
+          "path": "lightshow16-case/plates/LightShow16-Case.3mf",
+          "sd": {
+            "PLA": "lightshow16-case/print-ready/LightShow16-Case-PLA-A1mini.gcode.3mf",
+            "PETG": "lightshow16-case/print-ready/LightShow16-Case-PETG-A1mini.gcode.3mf"
+          },
+          "note": "~70-80 min, 32 g"
+        }
+      ],
+      "files": [
+        {
+          "label": "Base (STL)",
+          "path": "lightshow16-case/stl/LightShow16-Case-base.stl"
+        },
+        {
+          "label": "Cover (STL)",
+          "path": "lightshow16-case/stl/LightShow16-Case-cover.stl"
+        },
+        {
+          "label": "Wiring and assembly",
+          "path": "lightshow16-case/README.md"
+        },
+        {
+          "label": "Design script",
+          "path": "lightshow16-case/build.py",
+          "note": "Change sizes and rebuild"
+        }
+      ],
+      "changes": [
+        {
+          "date": "2026-12-12",
+          "version": "v1",
+          "text": "First version: 9 + 7 LED ring matched to the board's pins, end ledges with fences, USB-C opening, EN/BOOT pen holes, snap lid, \"LightShow16\" engraved on top."
+        }
+      ]
+    },
+    {
       "id": "tidbit-snap-case",
       "name": "Tidbit ESP32 + OLED Snap Case",
       "tagline": "Small snap-together case for the NodeMCU ESP32 and yellow/blue OLED, with flex buttons for EN and BOOT, and ESP32 on the lid.",
