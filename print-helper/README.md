@@ -18,4 +18,6 @@ Tap **iPhone → printer** on a part. The file goes onto the printer's SD card. 
 
 The helper must be running (leave its window open) and the iPhone must be on your home Wi-Fi.
 
+The **Print Helper window** shows its version, the address to open on your iPhone, recent activity and an **Update** button (also on the iPhone page: "Check for updates" at the bottom). Updates keep your printer settings.
+
 **Print now** copies the file and starts printing in one tap. It needs the serial number in Settings and the printer in LAN Only + Developer Mode, which turns off Bambu Handy and the cloud.

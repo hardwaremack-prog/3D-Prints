@@ -74,10 +74,13 @@ Say 'Installing paho-mqtt ...'
 
 # 4. Shortcuts
 $script = Join-Path $Dest 'print_helper.py'
+# the app window: pythonw.exe has no black console window behind it
+$pyw = Join-Path (Split-Path $pyExe) 'pythonw.exe'
+$appExe = if (Test-Path $pyw) { $pyw } else { $pyExe }
 $shell = New-Object -ComObject WScript.Shell
 function Make-Shortcut($path) {
     $s = $shell.CreateShortcut($path)
-    $s.TargetPath = $pyExe
+    $s.TargetPath = $appExe
     $s.Arguments = "`"$script`""
     $s.WorkingDirectory = $Dest
     $s.Description = 'A1 mini Print Helper'
@@ -98,10 +101,14 @@ if ($answer -match '^[Yy]') {
 $ip = (Get-NetIPAddress -AddressFamily IPv4 -ErrorAction SilentlyContinue |
        Where-Object { $_.IPAddress -notmatch '^(127\.|169\.254\.)' -and $_.PrefixOrigin -ne 'WellKnown' } |
        Sort-Object -Property InterfaceMetric | Select-Object -First 1).IPAddress
-Start-Process -FilePath $pyExe -ArgumentList "`"$script`"" -WorkingDirectory $Dest
+Get-CimInstance Win32_Process -Filter "Name like 'python%'" -ErrorAction SilentlyContinue |
+    Where-Object { $_.CommandLine -like '*print_helper.py*' } |
+    ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }   # stop an older copy
+Start-Sleep -Seconds 1
+Start-Process -FilePath $appExe -ArgumentList "`"$script`"" -WorkingDirectory $Dest
 
 Say "`n=== Done ===" 'Green'
-Say "The Print Helper is running in its own window. Leave that window open."
+Say "The Print Helper window is open. Leave it open (you can minimize it). Next time, update it with its Update button."
 Say "If Windows asks whether to allow Python on networks, choose Allow (Private networks)." 'Yellow'
 Say "`nOn your iPhone (same Wi-Fi), open:   http://$($ip):8800" 'Green'
 Say "Then tap Settings, enter the printer's IP address and access code (printer screen: Settings > WLAN), and tap Test connection."

@@ -11,5 +11,4 @@ if errorlevel 1 (
   exit /b
 )
 python -m pip install --quiet --disable-pip-version-check paho-mqtt
-python print_helper.py
-pause
+start "" pythonw print_helper.py

@@ -11,18 +11,21 @@ then you start it on the printer screen or in Handy (printer storage).
 One-tap mode (only if the printer is in LAN Only + Developer Mode): the
 helper also tells the printer to start the print.
 
-Start it with start-print-helper.bat. Settings are saved in settings.json
-next to this file.
+Start it from the "Print Helper" shortcut: it opens the Print Helper window
+(version, iPhone address, activity, Update button). Settings are saved in
+settings.json next to this file and are kept when it updates itself.
 """
-import html, io, json, os, socket, ssl, ftplib, sys, threading, time, urllib.parse, urllib.request
+import html, io, json, os, socket, ssl, ftplib, subprocess, sys, threading, time, urllib.parse, urllib.request, zipfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+VERSION = "2.0.0"
 PORT = 8800
 SITE = "https://hardwaremack-prog.github.io/3D-Prints/"
 HERE = os.path.dirname(os.path.abspath(__file__))
 SETTINGS = os.path.join(HERE, "settings.json")
 DEFAULTS = {"printer_ip": "", "access_code": "", "serial": "", "one_tap": False}
 LOG = []
+LOGFILE = os.path.join(HERE, "helper.log")
 
 
 def load():
@@ -41,7 +44,76 @@ def save(s):
 def log(msg):
     LOG.insert(0, time.strftime("%H:%M:%S ") + msg)
     del LOG[30:]
-    print(msg, flush=True)
+    try:
+        print(msg, flush=True)
+    except Exception:
+        pass
+    try:
+        if os.path.exists(LOGFILE) and os.path.getsize(LOGFILE) > 200_000:
+            os.replace(LOGFILE, LOGFILE + ".old")
+        with open(LOGFILE, "a", encoding="utf-8") as f:
+            f.write(time.strftime("%Y-%m-%d ") + LOG[0] + "\n")
+    except Exception:
+        pass
+
+
+# ---------- version + self-update ----------
+def vtuple(v):
+    return tuple(int(x) for x in str(v).split(".") if x.isdigit())
+
+
+def latest_version():
+    """Newest version published on the 3D Prints site: {"version", "notes"}."""
+    with urllib.request.urlopen(f"{SITE}print-helper/version.json?t={int(time.time())}", timeout=15) as r:
+        return json.load(r)
+
+
+def update_available():
+    try:
+        info = latest_version()
+    except Exception as e:
+        return None, f"Couldn't check for updates ({e})."
+    if vtuple(info.get("version", "0")) > vtuple(VERSION):
+        return info, f"Version {info['version']} is available."
+    return None, f"You have the newest version ({VERSION})."
+
+
+RESTART = threading.Event()        # set after an update; the app restarts itself
+
+
+def apply_update():
+    """Download the newest helper, keep settings.json, swap the files in."""
+    log("Downloading the newest Print Helper")
+    with urllib.request.urlopen(f"{SITE}Print-Helper.zip?t={int(time.time())}", timeout=60) as r:
+        data = r.read()
+    z = zipfile.ZipFile(io.BytesIO(data))
+    names = [n for n in z.namelist() if not n.endswith("/")]
+    if "print_helper.py" not in names:
+        raise RuntimeError("The download didn't contain the Print Helper.")
+    new_src = z.read("print_helper.py")
+    compile(new_src, "print_helper.py", "exec")          # never install a broken file
+    for n in names:
+        base = os.path.basename(n)
+        if not base or base in ("settings.json", "helper.log") or n != base:
+            continue
+        tmp = os.path.join(HERE, base + ".new")
+        with open(tmp, "wb") as f:
+            f.write(z.read(n))
+        os.replace(tmp, os.path.join(HERE, base))
+    log("Updated. Restarting the Print Helper")
+    threading.Timer(1.5, RESTART.set).start()     # let the iPhone page get its answer first
+
+
+def restart_self():
+    exe = sys.executable
+    if os.name == "nt":
+        w = os.path.join(os.path.dirname(exe), "pythonw.exe")
+        if os.path.exists(w):
+            exe = w
+        flags = 0x00000008 | 0x00000200          # DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP
+        subprocess.Popen([exe, os.path.join(HERE, "print_helper.py"), "--after-update"], cwd=HERE, creationflags=flags)
+    else:
+        subprocess.Popen([exe, os.path.join(HERE, "print_helper.py"), "--after-update"], cwd=HERE, start_new_session=True)
 
 
 # ---------- printer: FTPS (implicit TLS on port 990) ----------
@@ -239,6 +311,7 @@ input[type=text],input[type=password]{width:100%;font:inherit;padding:10px;borde
 .ok{color:var(--good);font-weight:600}.err{color:var(--bad);font-weight:600}
 .log{font:12px/1.5 ui-monospace,monospace;color:var(--muted);white-space:pre-wrap}
 nav{display:flex;gap:8px;margin:0 0 16px}
+.foot{color:var(--muted);font-size:13px;text-align:center;margin-top:24px}.foot a{color:inherit}
 """
 
 
@@ -247,7 +320,7 @@ def page(title, body):
 <title>{html.escape(title)}</title><style>{CSS}</style></head><body><div class="w">
 <h1>A1 mini <span>Print Helper</span></h1><p class="sub">Sends files from your 3D Prints page to the printer over Wi-Fi.</p>
 <nav><a class="btn ghost" href="/">Prints</a><a class="btn ghost" href="/settings">Settings</a><a class="btn ghost" href="{SITE}" target="_blank">3D Prints page</a></nav>
-{body}</div></body></html>"""
+{body}<p class="foot">Print Helper {VERSION} · <a href="/update">Check for updates</a></p></div></body></html>"""
 
 
 def home():
@@ -320,6 +393,16 @@ class H(BaseHTTPRequestHandler):
             except Exception as e:
                 msg = f'<div class="card"><span class="err">Couldn\'t reach the printer:</span> {html.escape(str(e))}</div>'
             return self._send(settings_page(msg))
+        if u.path == "/update":
+            info, msg = update_available()
+            if info:
+                notes = f'<p>{html.escape(info.get("notes", ""))}</p>' if info.get("notes") else ""
+                body = (f'<div class="card"><h3 class="ok">{html.escape(msg)}</h3><p>You have {VERSION}.</p>{notes}'
+                        '<form method="post" action="/update"><button type="submit">Update now</button></form>'
+                        '<small>Your printer settings are kept. The helper restarts by itself.</small></div>')
+            else:
+                body = f'<div class="card"><h3>{html.escape(msg)}</h3></div>'
+            return self._send(page("Update", body))
         if u.path == "/send":
             url, name = q.get("url", ""), q.get("name", "")
             if not url.startswith(SITE) or "/" in name or "\\" in name:
@@ -354,6 +437,15 @@ class H(BaseHTTPRequestHandler):
         self._send(page("Not found", '<div class="card">Not found.</div>'), 404)
 
     def do_POST(self):
+        if self.path == "/update":
+            try:
+                apply_update()
+                body = ('<div class="card"><h3 class="ok">Updated</h3><p>The helper is restarting. This page reloads in a few seconds.</p></div>'
+                        '<script>setTimeout(()=>location.href="/",8000)</script>')
+            except Exception as e:
+                log(f"Update failed: {e}")
+                body = f'<div class="card"><h3 class="err">Update failed</h3><p>{html.escape(str(e))}</p></div>'
+            return self._send(page("Update", body))
         if self.path != "/settings":
             return self._send("", 404)
         n = int(self.headers.get("Content-Length", 0))
@@ -374,8 +466,192 @@ def lan_ip():
         return "this-pc"
 
 
-if __name__ == "__main__":
+# ---------- the app window ----------
+def run_gui(server, ip):
+    import tkinter as tk
+    from tkinter import ttk, messagebox
+    import webbrowser
+
+    url = f"http://{ip}:{PORT}"
+    BG, PANEL, INK, MUTED, LINE, ACCENT, GOOD, BAD = "#f4f1ea", "#fffdf8", "#1f1d1a", "#6b665d", "#e2dccf", "#e2572b", "#2f8f5b", "#c0392b"
+    root = tk.Tk()
+    root.title(f"A1 mini Print Helper {VERSION}")
+    root.configure(bg=BG)
+    root.geometry("520x600")
+    root.minsize(440, 480)
+    F = "Segoe UI" if os.name == "nt" else "Helvetica"
+    st = ttk.Style(root)
+    try: st.theme_use("clam")
+    except Exception: pass
+    st.configure("A.TButton", font=(F, 10, "bold"), foreground="#fff", background=ACCENT, borderwidth=0, padding=(12, 7))
+    st.map("A.TButton", background=[("active", "#c94820"), ("disabled", "#d9b7a8")])
+    st.configure("G.TButton", font=(F, 10), foreground=INK, background=PANEL, bordercolor=LINE, borderwidth=1, padding=(12, 7))
+    st.map("G.TButton", background=[("active", "#efe9dc")])
+
+    def card(parent, **kw):
+        f = tk.Frame(parent, bg=PANEL, highlightbackground=LINE, highlightthickness=1, **kw)
+        f.pack(fill="x", padx=16, pady=(0, 10))
+        return f
+
+    head = tk.Frame(root, bg=BG); head.pack(fill="x", padx=16, pady=(14, 10))
+    tk.Label(head, text="A1 mini ", font=(F, 18, "bold"), fg=INK, bg=BG).pack(side="left")
+    tk.Label(head, text="Print Helper", font=(F, 18, "bold"), fg=ACCENT, bg=BG).pack(side="left")
+    tk.Label(head, text=f"v{VERSION}", font=(F, 10), fg=MUTED, bg=BG).pack(side="right", anchor="s", pady=(0, 4))
+
+    # status + iPhone address
+    c1 = card(root)
+    status = tk.Label(c1, text="● Running", font=(F, 11, "bold"), fg=GOOD, bg=PANEL)
+    status.pack(anchor="w", padx=12, pady=(10, 0))
+    tk.Label(c1, text="On your iPhone (same Wi-Fi) open:", font=(F, 10), fg=MUTED, bg=PANEL).pack(anchor="w", padx=12, pady=(4, 0))
+    tk.Label(c1, text=url, font=(F, 15, "bold"), fg=INK, bg=PANEL).pack(anchor="w", padx=12)
+    b1 = tk.Frame(c1, bg=PANEL); b1.pack(anchor="w", padx=12, pady=(6, 12))
+    def copy():
+        root.clipboard_clear(); root.clipboard_append(url); copy_btn.configure(text="Copied")
+        root.after(1500, lambda: copy_btn.configure(text="Copy address"))
+    copy_btn = ttk.Button(b1, text="Copy address", style="G.TButton", command=copy); copy_btn.pack(side="left")
+    ttk.Button(b1, text="Open Prints", style="A.TButton", command=lambda: webbrowser.open(f"http://localhost:{PORT}/")).pack(side="left", padx=6)
+    ttk.Button(b1, text="Settings", style="G.TButton", command=lambda: webbrowser.open(f"http://localhost:{PORT}/settings")).pack(side="left")
+
+    # printer summary
+    c2 = card(root)
+    printer = tk.Label(c2, text="", font=(F, 10), fg=INK, bg=PANEL, justify="left", anchor="w")
+    printer.pack(fill="x", padx=12, pady=10)
+    def refresh_printer():
+        s = load()
+        if s["printer_ip"] and s["access_code"]:
+            t = f"Printer: {s['printer_ip']}"
+            t += f"   ·   Serial: {s['serial'] or 'not set (needed for Print now)'}"
+        else:
+            t = "Printer not set up yet. Click Settings."
+        printer.configure(text=t, fg=INK if s["printer_ip"] else BAD)
+
+    # update
+    c3 = card(root)
+    up_row = tk.Frame(c3, bg=PANEL); up_row.pack(fill="x", padx=12, pady=10)
+    up_msg = tk.Label(up_row, text="Checking for updates…", font=(F, 10), fg=MUTED, bg=PANEL, anchor="w", justify="left", wraplength=300)
+    up_msg.pack(side="left", fill="x", expand=True)
+    up_btn = ttk.Button(up_row, text="Check for updates", style="G.TButton")
+    up_btn.pack(side="right")
+    state = {"info": None}
+
+    def check(quiet=False):
+        up_btn.state(["disabled"]); up_msg.configure(text="Checking for updates…", fg=MUTED)
+        def work():
+            info, msg = update_available()
+            def done():
+                state["info"] = info
+                up_btn.state(["!disabled"])
+                if info:
+                    notes = f"\n{info['notes']}" if info.get("notes") else ""
+                    up_msg.configure(text=msg + notes, fg=ACCENT)
+                    up_btn.configure(text=f"Update to {info['version']}", style="A.TButton")
+                else:
+                    up_msg.configure(text=msg, fg=MUTED)
+                    up_btn.configure(text="Check for updates", style="G.TButton")
+            root.after(0, done)
+        threading.Thread(target=work, daemon=True).start()
+
+    def do_update():
+        up_btn.state(["disabled"]); up_msg.configure(text="Updating…", fg=MUTED)
+        def work():
+            try:
+                apply_update()
+            except Exception as e:
+                log(f"Update failed: {e}")
+                root.after(0, lambda: (up_msg.configure(text=f"Update failed: {e}", fg=BAD), up_btn.state(["!disabled"])))
+        threading.Thread(target=work, daemon=True).start()
+
+    up_btn.configure(command=lambda: do_update() if state["info"] else check())
+
+    # activity
+    tk.Label(root, text="Activity", font=(F, 10, "bold"), fg=MUTED, bg=BG).pack(anchor="w", padx=18)
+    c4 = tk.Frame(root, bg=PANEL, highlightbackground=LINE, highlightthickness=1)
+    c4.pack(fill="both", expand=True, padx=16, pady=(2, 8))
+    act = tk.Text(c4, font=("Consolas" if os.name == "nt" else "Courier", 9), fg=INK, bg=PANEL, bd=0, wrap="word",
+                  height=8, padx=10, pady=8, state="disabled")
+    act.pack(fill="both", expand=True)
+    tk.Label(root, text="Leave this window open (you can minimize it). Closing it stops the helper.",
+             font=(F, 9), fg=MUTED, bg=BG).pack(pady=(0, 10))
+
+    shown = {"log": None}
+    def tick():
+        if RESTART.is_set():
+            status.configure(text="● Restarting with the new version…", fg=ACCENT)
+            root.update_idletasks()
+            server.shutdown(); server.server_close()
+            restart_self()
+            root.destroy(); os._exit(0)
+        cur = "\n".join(LOG) or "Nothing yet. Send a print from your iPhone and it shows up here."
+        if cur != shown["log"]:
+            shown["log"] = cur
+            act.configure(state="normal"); act.delete("1.0", "end"); act.insert("1.0", cur); act.configure(state="disabled")
+        refresh_printer()
+        root.after(800, tick)
+
+    def on_close():
+        if messagebox.askokcancel("Stop the Print Helper?", "Closing this window stops the Print Helper, so your iPhone can't send prints until you start it again."):
+            server.shutdown(); root.destroy()
+    root.protocol("WM_DELETE_WINDOW", on_close)
+    if "--after-update" in sys.argv:
+        log(f"Updated to version {VERSION}")
+    tick()
+    root.after(1200, lambda: check(quiet=True))
+    root.mainloop()
+
+
+def relaunch_without_console():
+    """Old shortcuts start python.exe (with a black console window). Re-open with pythonw.exe."""
+    if os.name != "nt" or "--console" in sys.argv or "--no-relaunch" in sys.argv:
+        return False
+    exe = sys.executable
+    if os.path.basename(exe).lower() != "python.exe":
+        return False
+    w = os.path.join(os.path.dirname(exe), "pythonw.exe")
+    if not os.path.exists(w):
+        return False
+    try:
+        import tkinter  # noqa: F401  (only switch if the window can open)
+    except Exception:
+        return False
+    subprocess.Popen([w, os.path.abspath(__file__), "--no-relaunch"] + [a for a in sys.argv[1:] if a != "--no-relaunch"],
+                     cwd=HERE, creationflags=0x00000008 | 0x00000200)
+    return True
+
+
+def main():
+    if relaunch_without_console():
+        return
     ip = lan_ip()
-    print(f"\nA1 mini Print Helper is running.\nOn your iPhone (same Wi-Fi) open:  http://{ip}:{PORT}\n"
+    try:
+        server = ThreadingHTTPServer(("0.0.0.0", PORT), H)
+    except OSError:
+        msg = f"The Print Helper is already running (port {PORT} is in use).\nOn your iPhone open http://{ip}:{PORT}"
+        try:
+            import tkinter as tk
+            from tkinter import messagebox
+            r = tk.Tk(); r.withdraw(); messagebox.showinfo("A1 mini Print Helper", msg); r.destroy()
+        except Exception:
+            print(msg)
+        return
+    log(f"Print Helper {VERSION} started. iPhone address: http://{ip}:{PORT}")
+    use_gui = "--console" not in sys.argv
+    if use_gui:
+        try:
+            import tkinter  # noqa: F401
+        except Exception:
+            use_gui = False
+    if use_gui:
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        run_gui(server, ip)
+        return
+    print(f"\nA1 mini Print Helper {VERSION} is running.\nOn your iPhone (same Wi-Fi) open:  http://{ip}:{PORT}\n"
           f"Leave this window open. Close it to stop the helper.\n", flush=True)
-    ThreadingHTTPServer(("0.0.0.0", PORT), H).serve_forever()
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    while not RESTART.wait(1):
+        pass
+    server.shutdown(); server.server_close()
+    restart_self()
+
+
+if __name__ == "__main__":
+    main()
