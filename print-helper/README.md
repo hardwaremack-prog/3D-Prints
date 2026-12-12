@@ -3,7 +3,11 @@
 Lets your iPhone send ready-to-print files from the 3D Prints page to the printer over Wi-Fi.
 
 ## Set up (once, on the Windows PC)
-1. Double-click **start-print-helper.bat**. If Python isn't installed it installs it; then run the .bat again.
+1. Open PowerShell and run:
+   ```
+   irm https://hardwaremack-prog.github.io/3D-Prints/install-print-helper.ps1 | iex
+   ```
+   It installs Python if needed, puts the helper in `%USERPROFILE%\PrintHelper`, adds a Desktop shortcut, and starts it. (Or unzip Print-Helper.zip and double-click **start-print-helper.bat**.)
 2. If Windows asks whether to allow Python on private networks, choose **Allow**.
 3. The window shows an address like `http://192.168.1.20:8800`. Open it on your iPhone.
 4. Tap **Settings** and enter the printer's IP address and access code (printer screen: Settings → WLAN). Tap **Test connection**.
