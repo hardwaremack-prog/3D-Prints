@@ -2,9 +2,13 @@
 
 Small snap-together case for the NodeMCU ESP32 and yellow/blue OLED, with flex buttons for EN and BOOT. Plus the plate scraper.
 
-**✓ Verified working on the A1 mini** (2026-12-11): Printed on the A1 mini: board fit, lid snapped, EN/BOOT buttons worked. v5.1 only lengthens the BOOT peg.
+**✓ Verified working on the A1 mini** (2026-12-11): v5/v5.1 printed on the A1 mini: board fit, lid snapped, EN/BOOT buttons worked. v5.2 only adds the ESP32 label.
 
 Page: https://hardwaremack-prog.github.io/3D-Prints/changelog.html?p=tidbit-snap-case
+
+## v5.2 (2026-12-12)
+
+"ESP32" engraved on the lid top. Same fit as the verified v5.1; PETG uses the same anti-stringing settings.
 
 ## v5.1+ (2026-12-12)
 

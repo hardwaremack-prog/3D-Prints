@@ -4,6 +4,10 @@ Snap-together case for the Heltec V3 with a 3000 mAh battery, screen window, PRG
 
 Page: https://hardwaremack-prog.github.io/3D-Prints/changelog.html?p=heltec-v3-case
 
+## v3.1 (2026-12-12)
+
+"V3" engraved on the lid top. PETG files now use the anti-stringing settings (255°C, longer retract, wipe, travel stays over the part).
+
 ## v3+ (2026-12-12)
 
 Added to the tracker; timelapse added, plus PLA versions.
