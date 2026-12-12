@@ -3,6 +3,75 @@
   "updated": "2026-12-12",
   "projects": [
     {
+      "id": "star-topper",
+      "name": "Star Tree Topper",
+      "tagline": "Big glowing 5-point star that slides onto the top of an artificial Christmas tree, with a light pocket in the back.",
+      "status": "New",
+      "folder": "star-topper",
+      "preview": "star-topper/images/preview.png",
+      "gallery": [],
+      "model": [
+        {
+          "file": "star-topper/stl/Star-Topper-star.stl",
+          "color": "#f4d35e",
+          "z": 0
+        }
+      ],
+      "size": "160 x 152 x 41 mm star, 80 mm sleeve",
+      "material": "Clear PLA or PETG so it glows",
+      "verified": null,
+      "plates": [
+        {
+          "label": "Star",
+          "path": "star-topper/plates/Star-Topper-Star.3mf",
+          "sd": {
+            "PLA": "star-topper/print-ready/Star-Topper-Star-PLA-A1mini.gcode.3mf",
+            "PETG": "star-topper/print-ready/Star-Topper-Star-PETG-A1mini.gcode.3mf"
+          },
+          "note": "~2 h 20 min, 68 g"
+        },
+        {
+          "label": "Tree sleeve + back cover",
+          "path": "star-topper/plates/Star-Topper-Sleeve-and-Cover.3mf",
+          "sd": {
+            "PLA": "star-topper/print-ready/Star-Topper-Sleeve-and-Cover-PLA-A1mini.gcode.3mf",
+            "PETG": "star-topper/print-ready/Star-Topper-Sleeve-and-Cover-PETG-A1mini.gcode.3mf"
+          },
+          "note": "~1 h 30 min, 37 g"
+        }
+      ],
+      "files": [
+        {
+          "label": "Star (STL)",
+          "path": "star-topper/stl/Star-Topper-star.stl"
+        },
+        {
+          "label": "Sleeve (STL)",
+          "path": "star-topper/stl/Star-Topper-sleeve.stl"
+        },
+        {
+          "label": "Cover (STL)",
+          "path": "star-topper/stl/Star-Topper-cover.stl"
+        },
+        {
+          "label": "How to fit it",
+          "path": "star-topper/README.md"
+        },
+        {
+          "label": "Design script",
+          "path": "star-topper/build.py",
+          "note": "Change sizes and rebuild"
+        }
+      ],
+      "changes": [
+        {
+          "date": "2026-12-12",
+          "version": "v1",
+          "text": "First version: 160 mm bevelled star with a 60 x 33 x 14 mm light pocket, snap-in back cover and cable groove; separate tapered sleeve (26 to 13 mm bore, flex slits) with a dovetail rail that slides up into the star."
+        }
+      ]
+    },
+    {
       "id": "lightshow16-case",
       "name": "LightShow16 Display Case",
       "tagline": "Snap case for the 38-pin ESP32 NodeMCU with the 16 rainbow LEDs in a ring on the lid, so the bare legs are covered and nothing can short.",
@@ -327,7 +396,7 @@
         {
           "date": "2026-12-12",
           "version": "v3.1",
-          "text": "\"V3\" engraved on the lid top. PETG files now use the anti-stringing settings (255\u00b0C, longer retract, wipe, travel stays over the part)."
+          "text": "\"V3\" engraved on the lid top. PETG files now use the anti-stringing settings (255°C, longer retract, wipe, travel stays over the part)."
         },
         {
           "date": "2026-12-12",
@@ -1003,7 +1072,7 @@
         {
           "date": "2026-12-12",
           "version": "v1",
-          "text": "Added the MakerWorld design (fits the BLB489, ~186 prints, 4.3 stars) with a stronger print profile: 5 walls instead of 2, 40% infill instead of 15%, PETG at 255 \u00b0C, tree supports. Run it briefly with the housing closed and safety glasses on before real use."
+          "text": "Added the MakerWorld design (fits the BLB489, ~186 prints, 4.3 stars) with a stronger print profile: 5 walls instead of 2, 40% infill instead of 15%, PETG at 255 °C, tree supports. Run it briefly with the housing closed and safety glasses on before real use."
         }
       ]
     }
