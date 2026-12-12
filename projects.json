@@ -865,6 +865,53 @@
           "text": "Custom bin: 3.6 cm tall against the printer, 7.5 cm on the far side, finger notch to lift it."
         }
       ]
+    },
+    {
+      "id": "greenworks-80v-fan",
+      "name": "Greenworks 80V Blower Fan (BLB489)",
+      "tagline": "Replacement impeller for the Greenworks 80V BLB489 leaf blower. Design by user_3363059686 on MakerWorld (CC BY-NC-SA 4.0); re-sliced stronger: 5 walls, 40% infill, PETG, tree supports.",
+      "status": "Testing",
+      "folder": "greenworks-80v-fan",
+      "preview": "greenworks-80v-fan/images/preview.png",
+      "model": [
+        {
+          "file": "greenworks-80v-fan/stl/Greenworks-80V-Fan.stl",
+          "color": "#4a4d55",
+          "z": 0
+        }
+      ],
+      "size": "98 x 98 x 39.4 mm",
+      "material": "PETG only (PLA can break apart at full speed)",
+      "verified": null,
+      "repo": "https://makerworld.com/en/models/1138268-replacement-blower-fan-for-greenworks-80v",
+      "plates": [
+        {
+          "label": "Fan (5 walls, 40% infill, tree supports)",
+          "path": "greenworks-80v-fan/plates/Greenworks-80V-Fan.3mf",
+          "sd": {
+            "PETG": "greenworks-80v-fan/print-ready/Greenworks-80V-Fan-5wall-PETG-A1mini.gcode.3mf"
+          },
+          "note": "~4.5 h, 74 g PETG"
+        }
+      ],
+      "files": [
+        {
+          "label": "Fan (STL, original design)",
+          "path": "greenworks-80v-fan/stl/Greenworks-80V-Fan.stl"
+        },
+        {
+          "label": "License and credit",
+          "path": "greenworks-80v-fan/LICENSE.md",
+          "note": "CC BY-NC-SA"
+        }
+      ],
+      "changes": [
+        {
+          "date": "2026-12-12",
+          "version": "v1",
+          "text": "Added the MakerWorld design (fits the BLB489, ~186 prints, 4.3 stars) with a stronger print profile: 5 walls instead of 2, 40% infill instead of 15%, PETG at 255 \u00b0C, tree supports. Run it briefly with the housing closed and safety glasses on before real use."
+        }
+      ]
     }
   ],
   "missing": [
