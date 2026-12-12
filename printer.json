@@ -1,0 +1,40 @@
+{
+  "name": "Bambu Lab A1 mini",
+  "checked": "2026-12-12",
+  "options": [
+    {
+      "label": "A1 mini",
+      "store": "Bambu Lab US Store",
+      "url": "https://us.store.bambulab.com/products/a1-mini?id=579551171554607120",
+      "source": "https://us.store.bambulab.com/products/a1-mini",
+      "match": "A1 mini$",
+      "price": 199,
+      "currency": "USD",
+      "in_stock": true,
+      "checked": "2026-12-12"
+    },
+    {
+      "label": "A1 mini Combo (with AMS lite)",
+      "store": "Bambu Lab US Store",
+      "url": "https://us.store.bambulab.com/products/a1-mini?id=579551171554607116",
+      "source": "https://us.store.bambulab.com/products/a1-mini",
+      "match": "Combo",
+      "price": 299,
+      "currency": "USD",
+      "in_stock": true,
+      "checked": "2026-12-12"
+    },
+    {
+      "label": "A1 mini Refurbished",
+      "store": "Micro Center",
+      "url": "https://www.microcenter.com/product/710616/bambu-lab-a1-mini-3d-printer-(refurbished)",
+      "source": "https://www.microcenter.com/product/710616/bambu-lab-a1-mini-3d-printer-(refurbished)",
+      "match": "",
+      "price": null,
+      "currency": "USD",
+      "in_stock": null,
+      "checked": null,
+      "note": "Bambu's own refurbished section is empty right now; Micro Center usually has refurbished units."
+    }
+  ]
+}
