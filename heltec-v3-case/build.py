@@ -6,7 +6,8 @@ BL, BW, BT = 50.6, 25.9, 1.0          # Heltec WiFi LoRa 32 V3: 50.2 x 25.5, PCB
 TOPCLR = 6.6                          # room above PCB (OLED, 2.4 GHz spring antenna, buttons)
 UNDERCLR = 3.2                        # room under PCB (battery connector) above the battery
 BATT_L, BATT_W, BATT_T = 68.0, 37.0, 12.0  # MakerFocus 3000 mAh (spec 67 x 36 x 12, +-2)
-PRG_SHIFT = 0.6                      # v3.2: BOOT/PRG peg moved 0.6 mm toward the USB-C port
+PRG_SHIFT = 0.2                      # v3.3: BOOT/PRG peg 0.2 mm toward USB-C from the original spot (v3.2 had 0.6: too far)
+RST_GAP, PRG_GAP = 1.1, 0.7          # v3.3: air between peg tip and button top; RST was 0.7 and pressed itself when closed
 BTN_X, BTN_DY, BTN_H = 3.0, 8.7, 2.0  # measured from photo: ~2-3 mm from USB edge, ~4 mm from each long edge  # PRG/RST: from USB edge, offset from centre, height
 WALL, FLOOR, TOP = 2.8, 1.6, 1.6    # v3.2: thicker walls so the deeper snap grooves stay strong
 TONGUE, GAP = 1.0, 0.2
@@ -81,7 +82,8 @@ for by in (BW/2-BTN_DY, BW/2+BTN_DY):
     hz0, hz1 = (h, h+3.0) if by < BW/2 else (h-3.0, h)
     lid = lid - box(fx0,fx1,hz0,hz1,z_ceil-0.1,z_ceil+0.6)
     px = BTN_X - (PRG_SHIFT if by > BW/2 else 0.0)   # PRG/BOOT is on the high-y side (antenna-strip side)
-    lid = lid + cyl(px,by,zb+BT+BTN_H+0.7,z_ceil+0.05,3.2)   # v3.2: pegs 0.3 mm shorter (gap 0.4 -> 0.7)
+    gap = PRG_GAP if by > BW/2 else RST_GAP
+    lid = lid + cyl(px,by,zb+BT+BTN_H+gap,z_ceil+0.05,3.2)
     lid = lid - Manifold.sphere(2.6,40).translate((px,by,z_top+2.6-0.5))
 assert wcx-wx/2-1.0 > BTN_X+3.0+0.6+1.0, "window too close to buttons"
 # board hold-down posts (press on the PCB edge strips, away from parts)
@@ -89,22 +91,26 @@ for px in (1.8, wcx-wx/2-2.0, BL-2.2):
     for py in (1.0, BW-1.0):
         if px < 6 and abs(py - (BW/2 + (BTN_DY if py>BW/2 else -BTN_DY))) < 3.5: continue
         lid = lid + cyl(px,py,zb+BT+0.05,z_ceil+0.05,1.8)
-# 915 MHz antenna cradles (v3.2): two small V-clips growing out of the BASE's long wall, above the battery.
-# The 45-degree arm prints without supports; the coil drops in between the wall and a short post.
+# v3.3 antenna holder + board stops, all built on the far-end rib (the battery already slides under it).
+# The v3.2 wall clips hung over the battery and snapped off; this is one solid block.
 COIL_R = 2.25                                    # coil antenna ~4.2-4.5 mm across
-CLIP_W, ARM_L, ARM_T = 3.0, 5.6, 1.8             # clip width (along the case), arm length, arm thickness (vertical)
-z0 = FLOOR + BATT_T + 0.5                        # arm starts just above the battery
-acy = Y1 - COIL_R - 0.05                         # coil centre: against the wall
-acz = z0 + ARM_T + (Y1 - acy) + COIL_R*math.sqrt(2)   # resting on the 45-degree arm
-post_y0 = acy - COIL_R - 0.25                    # post's inner face, just clear of the coil
-post_top = min(z_ceil - 0.6, acz + COIL_R + 0.6)
-assert post_top > acz + 0.8, "post too short to hold the coil"
-for cx in (14.0, 46.0):                          # clear of the button flaps and the SMA connector
-    arm = prism_yz([(Y1+0.01, z0), (Y1-ARM_L, z0+ARM_L), (Y1-ARM_L, z0+ARM_L+ARM_T), (Y1+0.01, z0+ARM_T)], cx-CLIP_W/2, cx+CLIP_W/2)
-    post = box(cx-CLIP_W/2, cx+CLIP_W/2, post_y0-1.2, post_y0, z0+ARM_L, post_top)
-    # the post sits on the arm's tip; trim anything that would poke into the coil
-    clip = (arm + post) - Manifold.cylinder(CLIP_W+2, COIL_R+0.15, COIL_R+0.15, 48).rotate((0,90,0)).translate((cx-CLIP_W/2-1, acy, acz))
-    bot = bot + clip
+bat_top = FLOOR + BATT_T
+acy = Y1 - COIL_R - 0.35                         # coil against the long wall
+acz = bat_top + COIL_R                           # coil lies on the battery
+rib_lo = zb - 1.6
+# (1) stiffer rib: deeper in x where the USB-C push lands (kept clear of the SMA connector on the high side)
+bot = bot + box(RIB1-0.01, RIB1+3.4, Y0-0.01, 24.0, rib_lo, zb)
+# (2) end stops: the board's far edge butts against these when a USB-C plug is pushed in
+STOP_H = BT + 0.9
+for y0_, y1_ in ((Y0-0.01, 12.0), (21.0, 26.2)):          # gap in the middle for the antenna lead from the IPEX plug
+    bot = bot + box(BL-0.15, RIB1+3.4 if y1_ < 24 else RIB1, y0_, y1_, zb-0.01, zb+STOP_H)
+# (3) side peg on the low-y edge so the board cannot shift sideways at the far end
+bot = bot + box(RIB0, BL+0.01, Y0-0.01, -0.15, zb-0.01, zb+STOP_H)
+# (4) antenna block: solid, from the board's high-y edge to the wall, coil snaps into a channel
+blk = box(BL-4.6, RIB1, 26.1, Y1+0.01, rib_lo, rib_lo+4.6)
+chan = Manifold.cylinder(30, COIL_R+0.15, COIL_R+0.15, 48).rotate((0,90,0)).translate((BL-10, acy, acz))
+mouth = box(BL-10, RIB1+5, acy-1.95, acy+1.95, acz, rib_lo+10)   # 3.9 mm mouth: the coil (4.2-4.5) clicks past it
+bot = bot + (blk - chan - mouth)
 # cable notch in the lid's antenna-strip so the IPEX lead can pass at the far end
 if EXT:
     # SMA bulkhead (IPEX->SMA pigtail) through the far-end wall, U-slot open to the seam so it drops in from above
@@ -122,7 +128,7 @@ top_parts = box(1,BL-1,1.5,BW-1.9,zb+BT,zb+BT+TOPCLR-1.0)   # envelope for OLED/
 under_parts = box(3,BL-3,3,BW-3,zb-3.0,zb)
 batt = box(X0+0.4,X0+0.4+BATT_L,Y0+0.4,Y0+0.4+BATT_W,FLOOR,FLOOR+BATT_T)
 btns = box(BTN_X-1.5,BTN_X+1.5,BW/2-BTN_DY-2,BW/2-BTN_DY+2,zb+BT,zb+BT+BTN_H) + box(BTN_X-PRG_SHIFT-1.5,BTN_X-PRG_SHIFT+1.5,BW/2+BTN_DY-2,BW/2+BTN_DY+2,zb+BT,zb+BT+BTN_H)
-ant = Manifold.cylinder(ANT_L-6, COIL_R-0.1, COIL_R-0.1, 32).rotate((0,90,0)).translate((BL/2-ANT_L/2+3,acy,acz))
+ant = Manifold.cylinder(ANT_L-2, COIL_R-0.1, COIL_R-0.1, 32).rotate((0,90,0)).translate((1.5,acy,acz+0.1))
 top_parts_free = top_parts - box(0,8,0,BW,0,99)   # button region checked separately
 if EXT:
     pass

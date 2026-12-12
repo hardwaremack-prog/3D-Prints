@@ -4,6 +4,10 @@ Snap-together case for the Heltec V3 with a 3000 mAh battery, screen window, PRG
 
 Page: https://hardwaremack-prog.github.io/3D-Prints/changelog.html?p=heltec-v3-case
 
+## v3.3 (2026-12-12)
+
+From the v3.2 test print: BOOT (PRG) peg moved 0.4 mm back toward the screen, RST peg 0.4 mm shorter so closing the lid no longer presses reset. The far-end board support is much stiffer (deeper rib) and now has end stops plus a side peg, so pushing in a USB-C plug can't shove the board around. The fragile wall clips are gone: the coil antenna snaps into one solid channel on that support and rests on the battery, and nothing hangs over the battery any more.
+
 ## v3.2 (2026-12-12)
 
 Lid holds on much tighter: snap bumps 0.75 mm tall (was 0.55) and 3 per side (was 2), walls 2.8 mm so the lid grooves stay strong. PRG/RST button pegs 0.3 mm shorter, and the BOOT (PRG) peg moved 0.6 mm closer to the USB-C port. The coil-antenna holders are now small V-clips on the base wall (were large C-clips under the lid): drop the coil in before closing. V3 still engraved on the lid. Outside grows 0.8 mm each way.
