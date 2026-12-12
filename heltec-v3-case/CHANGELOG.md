@@ -6,7 +6,7 @@ Page: https://hardwaremack-prog.github.io/3D-Prints/changelog.html?p=heltec-v3-c
 
 ## v3.2 (2026-12-12)
 
-Lid holds on much tighter: snap bumps 0.75 mm tall (was 0.55) and 3 per side (was 2), walls 2.8 mm so the lid grooves stay strong. PRG/RST button pegs 0.3 mm shorter. V3 still engraved on the lid. Outside grows 0.8 mm each way.
+Lid holds on much tighter: snap bumps 0.75 mm tall (was 0.55) and 3 per side (was 2), walls 2.8 mm so the lid grooves stay strong. PRG/RST button pegs 0.3 mm shorter, and the BOOT (PRG) peg moved 0.6 mm closer to the USB-C port. V3 still engraved on the lid. Outside grows 0.8 mm each way.
 
 ## v3.1 (2026-12-12)
 

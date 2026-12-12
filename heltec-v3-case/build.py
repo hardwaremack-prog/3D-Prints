@@ -6,6 +6,7 @@ BL, BW, BT = 50.6, 25.9, 1.0          # Heltec WiFi LoRa 32 V3: 50.2 x 25.5, PCB
 TOPCLR = 6.6                          # room above PCB (OLED, 2.4 GHz spring antenna, buttons)
 UNDERCLR = 3.2                        # room under PCB (battery connector) above the battery
 BATT_L, BATT_W, BATT_T = 68.0, 37.0, 12.0  # MakerFocus 3000 mAh (spec 67 x 36 x 12, +-2)
+PRG_SHIFT = 0.6                      # v3.2: BOOT/PRG peg moved 0.6 mm toward the USB-C port
 BTN_X, BTN_DY, BTN_H = 3.0, 8.7, 2.0  # measured from photo: ~2-3 mm from USB edge, ~4 mm from each long edge  # PRG/RST: from USB edge, offset from centre, height
 WALL, FLOOR, TOP = 2.8, 1.6, 1.6    # v3.2: thicker walls so the deeper snap grooves stay strong
 TONGUE, GAP = 1.0, 0.2
@@ -79,8 +80,9 @@ for by in (BW/2-BTN_DY, BW/2+BTN_DY):
     lid = lid - (box(fx0-s_,fx0,ylo,yhi,z_ceil-1,z_top+1) + box(fx1,fx1+s_,ylo,yhi,z_ceil-1,z_top+1) + box(fx0-s_,fx1+s_,fe0,fe1,z_ceil-1,z_top+1))
     hz0, hz1 = (h, h+3.0) if by < BW/2 else (h-3.0, h)
     lid = lid - box(fx0,fx1,hz0,hz1,z_ceil-0.1,z_ceil+0.6)
-    lid = lid + cyl(BTN_X,by,zb+BT+BTN_H+0.7,z_ceil+0.05,3.2)   # v3.2: pegs 0.3 mm shorter (gap 0.4 -> 0.7)
-    lid = lid - Manifold.sphere(2.6,40).translate((BTN_X,by,z_top+2.6-0.5))
+    px = BTN_X - (PRG_SHIFT if by > BW/2 else 0.0)   # PRG/BOOT is on the high-y side (antenna-strip side)
+    lid = lid + cyl(px,by,zb+BT+BTN_H+0.7,z_ceil+0.05,3.2)   # v3.2: pegs 0.3 mm shorter (gap 0.4 -> 0.7)
+    lid = lid - Manifold.sphere(2.6,40).translate((px,by,z_top+2.6-0.5))
 assert wcx-wx/2-1.0 > BTN_X+3.0+0.6+1.0, "window too close to buttons"
 # board hold-down posts (press on the PCB edge strips, away from parts)
 for px in (1.8, wcx-wx/2-2.0, BL-2.2):
@@ -111,7 +113,7 @@ under_parts_z = zb-STANDOFF+0.3
 top_parts = box(1,BL-1,1.5,BW-1.9,zb+BT,zb+BT+TOPCLR-1.0)   # envelope for OLED/components (keeps 1 mm under ceiling)
 under_parts = box(3,BL-3,3,BW-3,zb-3.0,zb)
 batt = box(X0+0.4,X0+0.4+BATT_L,Y0+0.4,Y0+0.4+BATT_W,FLOOR,FLOOR+BATT_T)
-btns = sum([box(BTN_X-1.5,BTN_X+1.5,by-2,by+2,zb+BT,zb+BT+BTN_H) for by in (BW/2-BTN_DY,BW/2+BTN_DY)], Manifold())
+btns = box(BTN_X-1.5,BTN_X+1.5,BW/2-BTN_DY-2,BW/2-BTN_DY+2,zb+BT,zb+BT+BTN_H) + box(BTN_X-PRG_SHIFT-1.5,BTN_X-PRG_SHIFT+1.5,BW/2+BTN_DY-2,BW/2+BTN_DY+2,zb+BT,zb+BT+BTN_H)
 ant = Manifold.cylinder(ANT_L-6, ANT_D/2-0.2, ANT_D/2-0.2, 32).rotate((0,90,0)).translate((BL/2-ANT_L/2+3,acy,acz))
 top_parts_free = top_parts - box(0,8,0,BW,0,99)   # button region checked separately
 if EXT:
