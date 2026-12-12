@@ -761,6 +761,73 @@
       ]
     },
     {
+      "id": "pi-mesh-case",
+      "name": "Pi Mesh Backplane Case (Pi 400/500)",
+      "tagline": "Stand-up case for the Pi Mesh backplane PCB behind a Raspberry Pi 400/500: Heltec V4 screen window, 40 mm speaker grille, power switch slot, SMA hole for an upright 915 MHz antenna, and a back cover with a battery pocket, ribbon-cable slot and vents.",
+      "status": "New",
+      "folder": "pi-mesh-case",
+      "preview": "pi-mesh-case/images/preview.png",
+      "gallery": [
+        "pi-mesh-case/images/parts.png"
+      ],
+      "model": [
+        {
+          "file": "pi-mesh-case/stl/Pi-Mesh-Case-Shell.stl",
+          "color": "#9fc3e8",
+          "z": 0
+        },
+        {
+          "file": "pi-mesh-case/stl/Pi-Mesh-Case-Back-Cover.stl",
+          "color": "#7fb0e0",
+          "z": 0
+        }
+      ],
+      "size": "114.4 x 86.8 x 45.8 mm (back cover 8.2 mm)",
+      "material": "PLA or PETG",
+      "verified": null,
+      "plates": [
+        {
+          "label": "Front shell (prints face-down, no supports)",
+          "path": "pi-mesh-case/plates/Pi-Mesh-Case-Shell.3mf",
+          "sd": {
+            "PLA": "pi-mesh-case/print-ready/Pi-Mesh-Case-Shell-PLA-A1mini.gcode.3mf",
+            "PETG": "pi-mesh-case/print-ready/Pi-Mesh-Case-Shell-PETG-A1mini.gcode.3mf"
+          },
+          "note": "~2.6-3.1 h, 70 g"
+        },
+        {
+          "label": "Back cover",
+          "path": "pi-mesh-case/plates/Pi-Mesh-Case-Back-Cover.3mf",
+          "sd": {
+            "PLA": "pi-mesh-case/print-ready/Pi-Mesh-Case-Back-Cover-PLA-A1mini.gcode.3mf",
+            "PETG": "pi-mesh-case/print-ready/Pi-Mesh-Case-Back-Cover-PETG-A1mini.gcode.3mf"
+          },
+          "note": "~47-56 min, 24 g"
+        }
+      ],
+      "files": [
+        {
+          "label": "Front shell (STL)",
+          "path": "pi-mesh-case/stl/Pi-Mesh-Case-Shell.stl"
+        },
+        {
+          "label": "Back cover (STL)",
+          "path": "pi-mesh-case/stl/Pi-Mesh-Case-Back-Cover.stl"
+        },
+        {
+          "label": "Design source (OpenSCAD)",
+          "path": "pi-mesh-case/pi_mesh_case.scad"
+        }
+      ],
+      "changes": [
+        {
+          "date": "2026-12-12",
+          "version": "v1",
+          "text": "Added from the \"RPi400 backplane PCB project\" chat: rebuilt from its OpenSCAD design with all its final fixes (mirrored front view, blind standoff holes, battery pocket and lead exit), then sliced for the A1 mini. Needs the Pi Mesh backplane PCB, 4 M2.5 self-tapping screws and 2 M2.5 screws for the back cover."
+        }
+      ]
+    },
+    {
       "id": "plate-scraper",
       "name": "Plate Scraper",
       "tagline": "Plastic scraper with a thin tapered blade for popping prints off the plate without scratching it, grip ridges and a hanging hole.",
@@ -922,11 +989,5 @@
       ]
     }
   ],
-  "missing": [
-    {
-      "name": "Pi Mesh backplane case (Pi 400/500)",
-      "where": "\"RPi400 backplane PCB project\" chat",
-      "verified": null
-    }
-  ]
+  "missing": []
 }
