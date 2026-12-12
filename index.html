@@ -104,6 +104,9 @@ footer{margin-top:40px;color:var(--muted);font-size:13px}
 .how h4 em{font-style:normal;font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
 .how ol{margin:0;padding-left:18px;color:var(--muted)}
 .how li{margin:3px 0}
+.helper{display:block;margin-top:10px;font-size:13px;color:var(--muted)}
+.helper input{display:block;width:100%;margin-top:4px;font:inherit;font-size:14px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.btn.phone{background:#1f6fd1;color:#fff}
 footer a{color:inherit}
 @media (max-width:520px){ .feed-row{grid-template-columns:1fr;gap:0} .grid{grid-template-columns:1fr} }
 </style>
@@ -129,8 +132,10 @@ footer a{color:inherit}
       <li>Copy it to the top level of the printer's microSD card.</li>
       <li>On the printer screen, open the SD card files and start it.</li></ol></div>
     <div class="how" data-dev="phone"><h4>From your iPhone</h4><ol>
-      <li>Bambu Handy can't open files from websites, so send it once from the PC with <b>Send</b> instead of Print, or put the SD card file on the card.</li>
-      <li>After that, in Bambu Handy open the printer's <b>storage / SD card</b> and tap the file to print it again any time.</li></ol></div>
+      <li>Start the <b>Print Helper</b> on your PC (double-click <span class="mono">start-print-helper.bat</span>).</li>
+      <li>Tap <b>iPhone → printer</b> on a part. The file goes onto the printer's SD card over Wi-Fi.</li>
+      <li>Start it on the printer screen, or in Bambu Handy under the printer's storage.</li></ol>
+      <label class="helper">Print Helper address <input id="helper" type="text" inputmode="url" placeholder="http://192.168.1.20:8800"></label></div>
   </div>
 
   <h2 class="section">Latest changes</h2>
@@ -171,6 +176,8 @@ const isMac = /Mac/.test(navigator.platform) && !/iPhone|iPad/.test(navigator.us
 const isPhone = /iPhone|iPad|Android/.test(navigator.userAgent);
 const absUrl = p => new URL(p, location.href).href;
 const studioLink = p => isMac ? "bambustudioopen://" + encodeURIComponent(absUrl(p)) : "bambustudio://open?file=" + encodeURIComponent(absUrl(p));
+let helperUrl = ""; try { helperUrl = localStorage.getItem("helperUrl") || ""; } catch(e) {}
+const helperLink = (path) => (helperUrl ? helperUrl.replace(/\/+$/,"") : "#helper") + "/send?" + new URLSearchParams({url: absUrl(path), name: path.split("/").pop()});
 const fmtDate = d => new Date(d + "T12:00:00").toLocaleDateString(undefined, {month:"short", day:"numeric", year:"numeric"});
 
 const data = await (await fetch("projects.json", {cache:"no-store"})).json();
@@ -210,6 +217,7 @@ document.getElementById("grid").innerHTML = projects.map(p => {
         <span class="pl">${esc(pl.label)}${pl.note ? `<small>${esc(pl.note)}</small>` : ""}</span>
         <a class="btn sm studio" href="${studioLink(pl.path)}">Open in Bambu Studio</a>
         ${pl.sd ? Object.entries(pl.sd).map(([k,v]) => `<a class="btn sm ghost" href="${v}" download>SD card · ${esc(k)}</a>`).join("") : `<a class="btn sm ghost" href="${pl.path}" download>Download</a>`}
+        ${pl.sd ? Object.entries(pl.sd).map(([k,v]) => `<a class="btn sm phone" data-helper="${v}" href="${helperLink(v)}">iPhone → printer · ${esc(k)}</a>`).join("") : ""}
       </div>`).join("")}</div>` : ""}
       <details><summary>Files (${p.files.length})</summary>
         <ul class="files">${p.files.map(f => `<li><a href="${href(f.path)}" ${f.path.endsWith("/")?'target="_blank"':"download"}>
@@ -240,6 +248,16 @@ document.querySelectorAll("#vfilter button").forEach(b => b.onclick = () => {
   document.querySelectorAll(".card").forEach(c => c.style.display = (b.dataset.f === "all" || c.dataset.v === b.dataset.f) ? "" : "none");
 });
 
+const hIn = document.getElementById("helper");
+hIn.value = helperUrl;
+hIn.addEventListener("change", () => {
+  let v = hIn.value.trim(); if (v && !/^https?:\/\//.test(v)) v = "http://" + v; hIn.value = v; helperUrl = v;
+  try { localStorage.setItem("helperUrl", v); } catch(e) {}
+  document.querySelectorAll("[data-helper]").forEach(a => a.href = helperLink(a.dataset.helper));
+});
+document.querySelectorAll("[data-helper]").forEach(a => a.addEventListener("click", e => {
+  if (!helperUrl) { e.preventDefault(); hIn.scrollIntoView({behavior:"smooth", block:"center"}); hIn.focus(); }
+}));
 document.querySelector(`.how[data-dev="${isPhone ? "phone" : "pc"}"]`)?.classList.add("mine");
 
 // ---------- 3D viewer ----------

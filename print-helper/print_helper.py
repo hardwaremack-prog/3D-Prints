@@ -1,0 +1,273 @@
+"""
+A1 mini Print Helper
+--------------------
+Runs on your Windows PC. Open it from your iPhone (same Wi-Fi) and tap
+"Send to printer": the helper downloads the ready-to-print file from your
+3D-Prints page and copies it onto the printer's SD card over Wi-Fi.
+
+Normal mode (Bambu Handy keeps working): the file lands on the SD card,
+then you start it on the printer screen or in Handy (printer storage).
+
+One-tap mode (only if the printer is in LAN Only + Developer Mode): the
+helper also tells the printer to start the print.
+
+Start it with start-print-helper.bat. Settings are saved in settings.json
+next to this file.
+"""
+import html, io, json, os, socket, ssl, ftplib, sys, threading, time, urllib.parse, urllib.request
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+PORT = 8800
+SITE = "https://hardwaremack-prog.github.io/3D-Prints/"
+HERE = os.path.dirname(os.path.abspath(__file__))
+SETTINGS = os.path.join(HERE, "settings.json")
+DEFAULTS = {"printer_ip": "", "access_code": "", "serial": "", "one_tap": False}
+LOG = []
+
+
+def load():
+    try:
+        with open(SETTINGS) as f:
+            return {**DEFAULTS, **json.load(f)}
+    except Exception:
+        return dict(DEFAULTS)
+
+
+def save(s):
+    with open(SETTINGS, "w") as f:
+        json.dump(s, f, indent=2)
+
+
+def log(msg):
+    LOG.insert(0, time.strftime("%H:%M:%S ") + msg)
+    del LOG[30:]
+    print(msg, flush=True)
+
+
+# ---------- printer: FTPS (implicit TLS on port 990) ----------
+class ImplicitFTP_TLS(ftplib.FTP_TLS):
+    """Bambu printers use implicit FTPS: TLS starts as soon as you connect."""
+    def __init__(self, *a, **k):
+        super().__init__(*a, **k)
+        self._sock = None
+
+    @property
+    def sock(self):
+        return self._sock
+
+    @sock.setter
+    def sock(self, value):
+        if value is not None and not isinstance(value, ssl.SSLSocket):
+            value = self.context.wrap_socket(value)
+        self._sock = value
+
+    def ntransfercmd(self, cmd, rest=None):
+        conn, size = ftplib.FTP.ntransfercmd(self, cmd, rest)
+        if self._prot_p:
+            conn = self.context.wrap_socket(conn, server_hostname=self.host, session=self.sock.session)
+        return conn, size
+
+
+def printer_ctx():
+    # The printer uses its own self-signed certificate, so it can't be verified.
+    ctx = ssl.create_default_context()
+    ctx.check_hostname = False
+    ctx.verify_mode = ssl.CERT_NONE
+    return ctx
+
+
+def upload(s, name, data):
+    ftp = ImplicitFTP_TLS(context=printer_ctx())
+    ftp.connect(s["printer_ip"], 990, timeout=30)
+    ftp.login("bblp", s["access_code"])
+    ftp.prot_p()
+    ftp.storbinary(f"STOR {name}", io.BytesIO(data))
+    try:
+        ftp.quit()
+    except Exception:
+        pass
+
+
+def start_print(s, name):
+    import paho.mqtt.client as mqtt          # only needed for one-tap mode
+    payload = {"print": {
+        "sequence_id": "0", "command": "project_file", "param": "Metadata/plate_1.gcode",
+        "project_id": "0", "profile_id": "0", "task_id": "0", "subtask_id": "0",
+        "subtask_name": name.replace(".gcode.3mf", ""), "url": f"ftp:///{name}",
+        "md5": "", "timelapse": True, "bed_type": "auto", "bed_levelling": True,
+        "flow_cali": False, "vibration_cali": True, "layer_inspect": False, "use_ams": False}}
+    c = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
+    c.username_pw_set("bblp", s["access_code"])
+    c.tls_set_context(printer_ctx())
+    c.connect(s["printer_ip"], 8883, 30)
+    c.loop_start()
+    info = c.publish(f"device/{s['serial']}/request", json.dumps(payload), qos=1)
+    info.wait_for_publish(10)
+    time.sleep(1)
+    c.loop_stop()
+    c.disconnect()
+
+
+def send(url, name):
+    s = load()
+    if not s["printer_ip"] or not s["access_code"]:
+        raise RuntimeError("Set the printer's IP address and access code on the Settings page first.")
+    if not name.endswith(".gcode.3mf"):
+        raise RuntimeError("Only ready-to-print .gcode.3mf files can go straight to the printer.")
+    log(f"Downloading {name}")
+    with urllib.request.urlopen(url, timeout=120) as r:
+        data = r.read()
+    log(f"Copying {name} to the printer ({len(data)//1024} KB)")
+    upload(s, name, data)
+    if s["one_tap"]:
+        if not s["serial"]:
+            raise RuntimeError("One-tap mode needs the printer's serial number in Settings.")
+        log(f"Starting {name}")
+        start_print(s, name)
+        return "started"
+    return "copied"
+
+
+# ---------- pages ----------
+CSS = """
+:root{--bg:#f4f1ea;--panel:#fffdf8;--ink:#1f1d1a;--muted:#6b665d;--line:#e2dccf;--accent:#e2572b;--good:#2f8f5b;--bad:#c0392b}
+@media (prefers-color-scheme:dark){:root{--bg:#16150f;--panel:#201e18;--ink:#f1ede4;--muted:#a49d8f;--line:#34312a;--accent:#ff7a4a;--good:#5fca8c;--bad:#ff7b6b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 -apple-system,system-ui,sans-serif}
+.w{max-width:560px;margin:0 auto;padding:20px 16px 48px}h1{font-size:26px;margin:0 0 4px}h1 span{color:var(--accent)}
+.sub{color:var(--muted);margin:0 0 18px;font-size:15px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px}
+.card h3{margin:0 0 2px;font-size:18px}.card small{color:var(--muted)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px dashed var(--line)}
+.row:first-of-type{border-top:0}
+a.btn,button{display:inline-block;border:0;border-radius:10px;padding:11px 14px;font:inherit;font-size:15px;font-weight:600;text-decoration:none;background:var(--accent);color:#fff;cursor:pointer;white-space:nowrap}
+a.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+label{display:block;font-size:14px;color:var(--muted);margin:12px 0 4px}
+input[type=text],input[type=password]{width:100%;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.ok{color:var(--good);font-weight:600}.err{color:var(--bad);font-weight:600}
+.log{font:12px/1.5 ui-monospace,monospace;color:var(--muted);white-space:pre-wrap}
+nav{display:flex;gap:8px;margin:0 0 16px}
+"""
+
+
+def page(title, body):
+    return f"""<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{html.escape(title)}</title><style>{CSS}</style></head><body><div class="w">
+<h1>A1 mini <span>Print Helper</span></h1><p class="sub">Sends files from your 3D Prints page to the printer over Wi-Fi.</p>
+<nav><a class="btn ghost" href="/">Prints</a><a class="btn ghost" href="/settings">Settings</a><a class="btn ghost" href="{SITE}">3D Prints page</a></nav>
+{body}</div></body></html>"""
+
+
+def home():
+    s = load()
+    warn = "" if s["printer_ip"] and s["access_code"] else '<div class="card"><span class="err">Set up the printer first:</span> open <a href="/settings">Settings</a>.</div>'
+    try:
+        with urllib.request.urlopen(SITE + "projects.json", timeout=20) as r:
+            data = json.load(r)
+    except Exception as e:
+        return page("Prints", warn + f'<div class="card err">Couldn\'t load your 3D Prints list: {html.escape(str(e))}</div>')
+    mode = "starts printing right away" if s["one_tap"] else "goes onto the SD card; start it on the printer screen or in Bambu Handy"
+    out = [warn, f'<div class="card"><small>Tap <b>Send to printer</b>. The file {mode}.</small></div>']
+    for p in data["projects"]:
+        rows = []
+        for pl in p.get("plates", []):
+            for kind, path in (pl.get("sd") or {}).items():
+                name = path.split("/")[-1]
+                q = urllib.parse.urlencode({"url": SITE + path, "name": name})
+                rows.append(f'<div class="row"><span>{html.escape(pl["label"])} <small>· {html.escape(kind)}</small></span>'
+                            f'<a class="btn" href="/send?{q}">Send to printer</a></div>')
+        if rows:
+            out.append(f'<div class="card"><h3>{html.escape(p["name"])}</h3>{"".join(rows)}</div>')
+    out.append('<div class="card"><small>Parts without a Send button need slicing in Bambu Studio first.</small></div>')
+    return page("Prints", "".join(out))
+
+
+def settings_page(msg=""):
+    s = load()
+    chk = "checked" if s["one_tap"] else ""
+    return page("Settings", f"""{msg}<form class="card" method="post" action="/settings">
+<label>Printer IP address <small>(printer screen: Settings → WLAN)</small></label>
+<input type="text" name="printer_ip" value="{html.escape(s['printer_ip'])}" placeholder="192.168.1.50" inputmode="decimal">
+<label>Access code <small>(printer screen: Settings → WLAN, 8 characters)</small></label>
+<input type="password" name="access_code" value="{html.escape(s['access_code'])}" autocomplete="off">
+<label>Serial number <small>(only needed for one-tap mode; Settings → Device)</small></label>
+<input type="text" name="serial" value="{html.escape(s['serial'])}">
+<label><input type="checkbox" name="one_tap" {chk}> One-tap mode: also start the print.
+<small>Only works with the printer in LAN Only + Developer Mode, which turns off Bambu Handy.</small></label>
+<p><button type="submit">Save</button> <a class="btn ghost" href="/test">Test connection</a></p></form>
+<div class="card"><small>Settings are saved only on this PC, in settings.json.</small></div>""")
+
+
+class H(BaseHTTPRequestHandler):
+    def _send(self, body, code=200):
+        b = body.encode()
+        self.send_response(code)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(b)))
+        self.end_headers()
+        self.wfile.write(b)
+
+    def log_message(self, *a):
+        pass
+
+    def do_GET(self):
+        u = urllib.parse.urlparse(self.path)
+        q = dict(urllib.parse.parse_qsl(u.query))
+        if u.path == "/":
+            return self._send(home())
+        if u.path == "/settings":
+            return self._send(settings_page())
+        if u.path == "/test":
+            s = load()
+            try:
+                ftp = ImplicitFTP_TLS(context=printer_ctx())
+                ftp.connect(s["printer_ip"], 990, timeout=15)
+                ftp.login("bblp", s["access_code"])
+                ftp.prot_p()
+                n = len(ftp.nlst())
+                ftp.quit()
+                msg = f'<div class="card ok">Connected to the printer. Its SD card has {n} items.</div>'
+            except Exception as e:
+                msg = f'<div class="card"><span class="err">Couldn\'t reach the printer:</span> {html.escape(str(e))}</div>'
+            return self._send(settings_page(msg))
+        if u.path == "/send":
+            url, name = q.get("url", ""), q.get("name", "")
+            if not url.startswith(SITE) or "/" in name or "\\" in name:
+                return self._send(page("Send", '<div class="card err">That file isn\'t from your 3D Prints page.</div>'), 400)
+            try:
+                result = send(url, name)
+                txt = ("Printing has started." if result == "started" else
+                       "It's on the printer's SD card. Start it on the printer screen (SD card files) or in Bambu Handy under the printer's storage.")
+                body = f'<div class="card"><h3 class="ok">Sent {html.escape(name)}</h3><p>{txt}</p></div>'
+            except Exception as e:
+                log(f"Failed: {e}")
+                body = f'<div class="card"><h3 class="err">Didn\'t send</h3><p>{html.escape(str(e))}</p></div>'
+            body += '<div class="card"><div class="log">' + html.escape("\n".join(LOG[:8])) + "</div></div>"
+            return self._send(page("Send", body))
+        self._send(page("Not found", '<div class="card">Not found.</div>'), 404)
+
+    def do_POST(self):
+        if self.path != "/settings":
+            return self._send("", 404)
+        n = int(self.headers.get("Content-Length", 0))
+        f = dict(urllib.parse.parse_qsl(self.rfile.read(n).decode()))
+        s = load()
+        s.update(printer_ip=f.get("printer_ip", "").strip(), access_code=f.get("access_code", "").strip(),
+                 serial=f.get("serial", "").strip(), one_tap=("one_tap" in f))
+        save(s)
+        self._send(settings_page('<div class="card ok">Saved.</div>'))
+
+
+def lan_ip():
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as so:
+            so.connect(("8.8.8.8", 80))
+            return so.getsockname()[0]
+    except Exception:
+        return "this-pc"
+
+
+if __name__ == "__main__":
+    ip = lan_ip()
+    print(f"\nA1 mini Print Helper is running.\nOn your iPhone (same Wi-Fi) open:  http://{ip}:{PORT}\n"
+          f"Leave this window open. Close it to stop the helper.\n", flush=True)
+    ThreadingHTTPServer(("0.0.0.0", PORT), H).serve_forever()
