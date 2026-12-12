@@ -315,9 +315,11 @@ document.querySelectorAll(".thumbs img").forEach(t => t.onclick = () => {
   card.querySelectorAll(".thumbs img").forEach(x => x.classList.toggle("on", x === t));
 });
 
+if (data.missing.length) {
 document.getElementById("missing").innerHTML =
   `These were made in other chats and haven't been added here yet. Ask in that chat to "add it to my 3D-Prints repo".
    <ul>${data.missing.map(m => `<li>${esc(m.name)} <span>(${esc(m.where)})</span>${m.verified ? "<br>" + vBadge(m.verified) : ""}</li>`).join("")}</ul>`;
+} else { document.getElementById("missing").hidden = true; }
 
 document.querySelectorAll("#vfilter button").forEach(b => b.onclick = () => {
   document.querySelectorAll("#vfilter button").forEach(x => x.classList.toggle("on", x === b));
