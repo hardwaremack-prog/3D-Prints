@@ -1,4 +1,4 @@
-import sys, numpy as np, trimesh
+import sys, math, numpy as np, trimesh
 EXT = '--ext' in sys.argv          # external SMA antenna version
 from manifold3d import Manifold, CrossSection, JoinType
 # ---------------- PARAMETERS (mm) ----------------
@@ -89,14 +89,22 @@ for px in (1.8, wcx-wx/2-2.0, BL-2.2):
     for py in (1.0, BW-1.0):
         if px < 6 and abs(py - (BW/2 + (BTN_DY if py>BW/2 else -BTN_DY))) < 3.5: continue
         lid = lid + cyl(px,py,zb+BT+0.05,z_ceil+0.05,1.8)
-# 915 MHz antenna cradle: two C-clips hanging from the lid ceiling in the side strip
-acy = (BW + Y1)/2 - 0.05; acz = z_ceil - ANT_D/2 - 1.6
-for cx in (14.0, 46.0):               # clear of the button flaps
-    ring = Manifold.cylinder(5.0, ANT_D/2+1.2, ANT_D/2+1.2, 48).rotate((0,90,0)).translate((cx-2.5,acy,acz)) \
-         - Manifold.cylinder(7.0, ANT_D/2, ANT_D/2, 48).rotate((0,90,0)).translate((cx-3.5,acy,acz))
-    ring = ring - box(cx-4,cx+4,acy-2.3,acy+2.3,acz-ANT_D,acz-ANT_D/2+0.9)   # snap-in opening (faces down)
-    hanger = box(cx-2.5,cx+2.5,acy-1.5,acy+1.5,acz,z_ceil+0.05)
-    lid = lid + ((ring + hanger) - Manifold.cylinder(7.0, ANT_D/2, ANT_D/2, 48).rotate((0,90,0)).translate((cx-3.5,acy,acz)))
+# 915 MHz antenna cradles (v3.2): two small V-clips growing out of the BASE's long wall, above the battery.
+# The 45-degree arm prints without supports; the coil drops in between the wall and a short post.
+COIL_R = 2.25                                    # coil antenna ~4.2-4.5 mm across
+CLIP_W, ARM_L, ARM_T = 3.0, 5.6, 1.8             # clip width (along the case), arm length, arm thickness (vertical)
+z0 = FLOOR + BATT_T + 0.5                        # arm starts just above the battery
+acy = Y1 - COIL_R - 0.05                         # coil centre: against the wall
+acz = z0 + ARM_T + (Y1 - acy) + COIL_R*math.sqrt(2)   # resting on the 45-degree arm
+post_y0 = acy - COIL_R - 0.25                    # post's inner face, just clear of the coil
+post_top = min(z_ceil - 0.6, acz + COIL_R + 0.6)
+assert post_top > acz + 0.8, "post too short to hold the coil"
+for cx in (14.0, 46.0):                          # clear of the button flaps and the SMA connector
+    arm = prism_yz([(Y1+0.01, z0), (Y1-ARM_L, z0+ARM_L), (Y1-ARM_L, z0+ARM_L+ARM_T), (Y1+0.01, z0+ARM_T)], cx-CLIP_W/2, cx+CLIP_W/2)
+    post = box(cx-CLIP_W/2, cx+CLIP_W/2, post_y0-1.2, post_y0, z0+ARM_L, post_top)
+    # the post sits on the arm's tip; trim anything that would poke into the coil
+    clip = (arm + post) - Manifold.cylinder(CLIP_W+2, COIL_R+0.15, COIL_R+0.15, 48).rotate((0,90,0)).translate((cx-CLIP_W/2-1, acy, acz))
+    bot = bot + clip
 # cable notch in the lid's antenna-strip so the IPEX lead can pass at the far end
 if EXT:
     # SMA bulkhead (IPEX->SMA pigtail) through the far-end wall, U-slot open to the seam so it drops in from above
@@ -114,14 +122,14 @@ top_parts = box(1,BL-1,1.5,BW-1.9,zb+BT,zb+BT+TOPCLR-1.0)   # envelope for OLED/
 under_parts = box(3,BL-3,3,BW-3,zb-3.0,zb)
 batt = box(X0+0.4,X0+0.4+BATT_L,Y0+0.4,Y0+0.4+BATT_W,FLOOR,FLOOR+BATT_T)
 btns = box(BTN_X-1.5,BTN_X+1.5,BW/2-BTN_DY-2,BW/2-BTN_DY+2,zb+BT,zb+BT+BTN_H) + box(BTN_X-PRG_SHIFT-1.5,BTN_X-PRG_SHIFT+1.5,BW/2+BTN_DY-2,BW/2+BTN_DY+2,zb+BT,zb+BT+BTN_H)
-ant = Manifold.cylinder(ANT_L-6, ANT_D/2-0.2, ANT_D/2-0.2, 32).rotate((0,90,0)).translate((BL/2-ANT_L/2+3,acy,acz))
+ant = Manifold.cylinder(ANT_L-6, COIL_R-0.1, COIL_R-0.1, 32).rotate((0,90,0)).translate((BL/2-ANT_L/2+3,acy,acz))
 top_parts_free = top_parts - box(0,8,0,BW,0,99)   # button region checked separately
 if EXT:
     pass
 checks = {"base vs board":bot^board, "base vs battery":bot^batt, "lid vs board":lid^board,
   "lid vs top parts":lid^top_parts_free, "lid vs battery":lid^batt, "base vs under parts":bot^under_parts,
   "lid vs base":lid^bot, "plungers vs buttons":lid^btns, "antenna vs board":ant^board, "antenna vs battery":ant^batt,
-  "antenna vs base":ant^bot, "battery vs board":batt^board, "battery vs under parts":batt^under_parts}
+  "antenna vs base":ant^bot, "antenna vs lid":ant^lid, "battery vs board":batt^board, "battery vs under parts":batt^under_parts}
 if EXT: checks.update({"SMA body vs battery": sma_dummy^batt, "SMA body vs base": sma_dummy^bot, "SMA body vs board": sma_dummy^board, "SMA body vs lid": sma_dummy^lid, "SMA body vs antenna clips": sma_dummy^lid})
 for k,v in checks.items(): print(f"{k:24s} {vol(v):8.3f} mm3")
 print(f"outer: {X1-X0+2*WALL:.1f} x {Y1-Y0+2*WALL:.1f} x {z_top:.1f} mm")
