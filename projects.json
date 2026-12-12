@@ -101,6 +101,70 @@
       ]
     },
     {
+      "id": "shelf-case",
+      "name": "The Shelf Case",
+      "tagline": "Snap-together case for the NodeMCU-32S + yellow/blue OLED + microSD module, with a pop-on cap that shields the SD card, EN/BOOT flex buttons and SHELF on the lid.",
+      "status": "Testing",
+      "folder": "shelf-case",
+      "preview": "shelf-case/images/preview.png",
+      "model": [
+        {
+          "file": "shelf-case/stl/Shelf-Case-base.stl",
+          "color": "#9fc3e8",
+          "z": 0
+        },
+        {
+          "file": "shelf-case/stl/Shelf-Case-lid.stl",
+          "color": "#9fc3e8",
+          "z": 0
+        },
+        {
+          "file": "shelf-case/stl/Shelf-Case-SD-cap.stl",
+          "color": "#7fb0e0",
+          "z": 0
+        }
+      ],
+      "size": "56.6 x 51.1 x 22 mm (cap adds ~9 mm on the SD side)",
+      "material": "Clear PETG, or PLA",
+      "verified": null,
+      "plates": [
+        {
+          "label": "Case (base + lid + SD cap)",
+          "path": "shelf-case/plates/Shelf-Case.3mf",
+          "sd": {
+            "PLA": "shelf-case/print-ready/Shelf-Case-PLA-A1mini.gcode.3mf",
+            "PETG": "shelf-case/print-ready/Shelf-Case-PETG-A1mini.gcode.3mf"
+          },
+          "note": "~55 min-1 h 5 min, 24 g"
+        }
+      ],
+      "files": [
+        {
+          "label": "Base (STL)",
+          "path": "shelf-case/stl/Shelf-Case-base.stl"
+        },
+        {
+          "label": "Lid (STL)",
+          "path": "shelf-case/stl/Shelf-Case-lid.stl"
+        },
+        {
+          "label": "SD cap (STL)",
+          "path": "shelf-case/stl/Shelf-Case-SD-cap.stl"
+        },
+        {
+          "label": "Design source (Python)",
+          "path": "shelf-case/build.py"
+        }
+      ],
+      "changes": [
+        {
+          "date": "2026-12-12",
+          "version": "v1",
+          "text": "First version, based on the verified Tidbit case v5.1: 14 mm wider on the SD module side, a 15 x 9 mm card slot with a collar, and a pop-on cap (two click bumps, pull ridge) that covers the card. SHELF engraved on the lid."
+        }
+      ]
+    },
+    {
       "id": "heltec-v3-case",
       "name": "Heltec V3 Battery Snap Case",
       "tagline": "Snap-together case for the Heltec V3 with a 3000 mAh battery, screen window, PRG/RST buttons and either the coil antenna or an external SMA antenna.",
