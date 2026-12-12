@@ -25,6 +25,18 @@
       "checked": "2026-12-12"
     },
     {
+      "label": "AMS lite (add-on, 4 colors)",
+      "store": "Bambu Lab US Store",
+      "url": "https://us.store.bambulab.com/products/ams-lite?id=577083743931502593",
+      "source": "https://us.store.bambulab.com/products/ams-lite",
+      "match": "AMS lite",
+      "price": 159,
+      "currency": "USD",
+      "in_stock": true,
+      "checked": "2026-12-12",
+      "note": "The filament unit from the Combo, sold on its own; fits the A1 mini."
+    },
+    {
       "label": "A1 mini Refurbished",
       "store": "Micro Center",
       "url": "https://www.microcenter.com/product/710616/bambu-lab-a1-mini-3d-printer-(refurbished)",
