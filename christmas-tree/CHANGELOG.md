@@ -2,7 +2,13 @@
 
 7-inch hollow clear tree that snaps onto a base holding the ESP32 LED board and WLED controllers.
 
+**✓ Verified working on the A1 mini** (2026-12-12): Printed on the A1 mini and confirmed working: the tree snaps onto the base and lights up.
+
 Page: https://hardwaremack-prog.github.io/3D-Prints/changelog.html?p=christmas-tree
+
+## v4.1 (2026-12-12)
+
+Verified working on the A1 mini.
 
 ## v4.1 (2026-12-12)
 

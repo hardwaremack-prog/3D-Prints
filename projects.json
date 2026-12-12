@@ -435,7 +435,7 @@
       "id": "christmas-tree",
       "name": "Light-Up Christmas Tree",
       "tagline": "7-inch hollow clear tree that snaps onto a base holding the ESP32 LED board and WLED controllers.",
-      "status": "Printing",
+      "status": "Done",
       "folder": "christmas-tree",
       "preview": "christmas-tree/images/preview.png",
       "model": [
@@ -479,6 +479,11 @@
         {
           "date": "2026-12-12",
           "version": "v4.1",
+          "text": "Verified working on the A1 mini."
+        },
+        {
+          "date": "2026-12-12",
+          "version": "v4.1",
           "text": "Print-ready files now include timelapse camera steps, so the printer can record a timelapse."
         },
         {
@@ -502,7 +507,10 @@
           "text": "First version: 178 mm twisted-star hollow tree on a round base with a pocket for the ESP32 LED fan."
         }
       ],
-      "verified": null,
+      "verified": {
+        "date": "2026-12-12",
+        "note": "Printed on the A1 mini and confirmed working: the tree snaps onto the base and lights up."
+      },
       "plates": [
         {
           "label": "Tree",
