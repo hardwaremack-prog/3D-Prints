@@ -245,7 +245,7 @@
           "z": 0
         }
       ],
-      "size": "73.6 x 42.6 x 30 mm",
+      "size": "74.4 x 43.4 x 26.5 mm",
       "material": "Clear PETG, or PLA",
       "verified": null,
       "plates": [
@@ -256,7 +256,7 @@
             "PLA": "heltec-v3-case/print-ready/Heltec-V3-Case-PLA-A1mini.gcode.3mf",
             "PETG": "heltec-v3-case/print-ready/Heltec-V3-Case-PETG-A1mini.gcode.3mf"
           },
-          "note": "~1 h"
+          "note": "~56 min PLA / 1 h 7 min PETG, 28 g"
         },
         {
           "label": "External SMA antenna version",
@@ -265,7 +265,7 @@
             "PLA": "heltec-v3-case/print-ready/Heltec-V3-Case-ExtAntenna-PLA-A1mini.gcode.3mf",
             "PETG": "heltec-v3-case/print-ready/Heltec-V3-Case-ExtAntenna-PETG-A1mini.gcode.3mf"
           },
-          "note": "~1 h"
+          "note": "~56 min PLA / 1 h 7 min PETG, 28 g"
         },
         {
           "label": "3 cases on one plate (coil antenna)",
@@ -274,7 +274,7 @@
             "PLA": "heltec-v3-case/print-ready/Heltec-V3-Case-x3-PLA-A1mini.gcode.3mf",
             "PETG": "heltec-v3-case/print-ready/Heltec-V3-Case-x3-PETG-A1mini.gcode.3mf"
           },
-          "note": "Most that fit the bed, ~2.5-3 h"
+          "note": "3 cases, ~2.7 h PLA / 3.3 h PETG, 83 g"
         },
         {
           "label": "3 cases on one plate (SMA antenna)",
@@ -283,7 +283,7 @@
             "PLA": "heltec-v3-case/print-ready/Heltec-V3-Case-ExtAntenna-x3-PLA-A1mini.gcode.3mf",
             "PETG": "heltec-v3-case/print-ready/Heltec-V3-Case-ExtAntenna-x3-PETG-A1mini.gcode.3mf"
           },
-          "note": "~2.5-3 h"
+          "note": "3 cases, ~2.7 h PLA / 3.3 h PETG, 83 g"
         }
       ],
       "files": [
@@ -302,9 +302,18 @@
         {
           "label": "Lid, SMA (STL)",
           "path": "heltec-v3-case/stl/Heltec-V3-Case-lid-ext.stl"
+        },
+        {
+          "label": "Design source (Python)",
+          "path": "heltec-v3-case/build.py"
         }
       ],
       "changes": [
+        {
+          "date": "2026-12-12",
+          "version": "v3.2",
+          "text": "Lid holds on much tighter: snap bumps 0.75 mm tall (was 0.55) and 3 per side (was 2), walls 2.8 mm so the lid grooves stay strong. PRG/RST button pegs 0.3 mm shorter. V3 still engraved on the lid. Outside grows 0.8 mm each way."
+        },
         {
           "date": "2026-12-12",
           "version": "v3.1",
