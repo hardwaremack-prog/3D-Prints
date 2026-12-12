@@ -2,6 +2,8 @@
 
 Snap-together case for the Heltec V3 with a 3000 mAh battery, screen window, PRG/RST buttons and either the coil antenna or an external SMA antenna.
 
+**✓ Verified working on the A1 mini** (2026-12-12): Printed on the A1 mini and confirmed working: the board, 3000 mAh battery and coil antenna fit, and the lid snaps shut.
+
 Page: https://hardwaremack-prog.github.io/3D-Prints/changelog.html?p=heltec-v3-case
 
 ## v3.4 (2026-12-12 16:16 ET)
