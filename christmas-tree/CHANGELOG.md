@@ -6,6 +6,10 @@
 
 Page: https://hardwaremack-prog.github.io/3D-Prints/changelog.html?p=christmas-tree
 
+## v4.2 (2026-12-12)
+
+Gentler snap pins on the base: the catch is 0.2 mm instead of 0.35 mm with a sloped ramp, and the slot is wider so the prongs flex more. The tree comes off with a firm pull. Only the base changed; your printed tree still fits.
+
 ## v4.1 (2026-12-12)
 
 Verified working on the A1 mini.

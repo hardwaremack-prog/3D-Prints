@@ -33,16 +33,16 @@ ROOT = HB - 6
 for x, y in pins:
     base -= M.cylinder(7, 4.6, 4.6, 48).translate([x, y, ROOT])
     pin = M.cylinder(HB+PH+0.25-ROOT, 3.0, 3.0, 48).translate([0, 0, ROOT]) \
-        + M.cylinder(0.45, 3.0, 3.6, 48).translate([0, 0, HB+PH+0.25]) \
-        + M.cylinder(2.6, 3.6, 2.3, 48).translate([0, 0, HB+PH+0.7])
+        + M.cylinder(0.8, 3.0, 3.45, 48).translate([0, 0, HB+PH+0.25]) \
+        + M.cylinder(2.3, 3.45, 2.3, 48).translate([0, 0, HB+PH+1.05])        # v4.2: gentle 0.2 mm catch ramp, releases with a firm pull
     pin += M.cylinder(1.2, 4.0, 3.0, 48).translate([0, 0, ROOT])           # root fillet
-    pin -= M.cube([1.6, 10, 12.5], center=False).translate([-0.8, -5, HB+PH+3.4-12.5])
+    pin -= M.cube([2.2, 10, 12.5], center=False).translate([-1.1, -5, HB+PH+3.4-12.5])   # wider slot = softer prongs
     a = np.degrees(np.arctan2(y, x))
     base += pin.rotate([0, 0, a]).translate([x, y, 0])                      # slot runs radially
 
 def out(m, name):
     mm = m.to_mesh(); t = trimesh.Trimesh(mm.vert_properties[:, :3], mm.tri_verts)
-    t.export(f"/home/claude/{name}.stl"); t.export(f"/home/claude/{name}.3mf")
+    t.export(f"{name}.stl"); t.export(f"{name}.3mf")
     print(name, t.bounds.round(1).tolist(), "watertight", t.is_watertight, round(t.volume/1000, 1), "cm3")
     return t
 tt = out(tree, "Christmas_Tree_Snap"); bb = out(base, "Tree_Base_Snap")

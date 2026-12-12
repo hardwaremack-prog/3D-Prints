@@ -487,6 +487,11 @@
       "changes": [
         {
           "date": "2026-12-12",
+          "version": "v4.2",
+          "text": "Gentler snap pins on the base: the catch is 0.2 mm instead of 0.35 mm with a sloped ramp, and the slot is wider so the prongs flex more. The tree comes off with a firm pull. Only the base changed; your printed tree still fits."
+        },
+        {
+          "date": "2026-12-12",
           "version": "v4.1",
           "text": "Verified working on the A1 mini."
         },
@@ -537,7 +542,7 @@
             "PLA": "christmas-tree/print-ready/Tree-Base-PLA-A1mini.gcode.3mf",
             "PETG": "christmas-tree/print-ready/Tree-Base-PETG-A1mini.gcode.3mf"
           },
-          "note": "Any color, ~5.7 h"
+          "note": "Any color, ~5.7 h. v4.2: easier to take apart"
         }
       ]
     },
