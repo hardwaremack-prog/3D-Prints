@@ -16,7 +16,7 @@ The page shows a preview of every project, its latest change and full history, d
 | Light-Up Christmas Tree | [`christmas-tree`](christmas-tree) | Not yet |
 | Heltec Car Mounts | [`heltec-car-mounts`](heltec-car-mounts) | Not yet |
 | Tidbit Computer 512K case, keyboard, mouse | [`tidbit-computer`](tidbit-computer) | Not yet |
-| A1 mini Poop Bin | [`poop-bin`](poop-bin) | Not yet |
+| A1 mini Poop Bin | [`poop-bin`](poop-bin) | ✓ Yes |
 
 Each folder has a `CHANGELOG.md`, and the page has a **Change log** button per project.
 

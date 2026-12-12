@@ -768,7 +768,10 @@
       ],
       "size": "105 x 125 x 75 mm",
       "material": "PLA",
-      "verified": null,
+      "verified": {
+        "date": "2026-12-12",
+        "note": "Printed on the A1 mini and confirmed working: fits beside the printer and catches the purge."
+      },
       "plates": [
         {
           "label": "Poop bin",
@@ -787,6 +790,11 @@
         }
       ],
       "changes": [
+        {
+          "date": "2026-12-12",
+          "version": "v1+",
+          "text": "Verified working on the A1 mini."
+        },
         {
           "date": "2026-12-12",
           "version": "v1+",
