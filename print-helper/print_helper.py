@@ -150,15 +150,29 @@ def start_print(s, name):
         "subtask_name": name.replace(".gcode.3mf", ""), "url": f"ftp:///{name}",
         "md5": "", "timelapse": True, "bed_type": "auto", "bed_levelling": True,
         "flow_cali": False, "vibration_cali": True, "layer_inspect": False, "use_ams": False}}
-    if not s["serial"]:
+    serial = s["serial"].strip().upper()           # topics are case-sensitive; iPhones often type lowercase
+    if not serial:
         raise RuntimeError("Print now needs the printer's serial number. Add it in Settings (printer screen: Settings > Device).")
     c = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
     c.username_pw_set("bblp", s["access_code"])
     c.tls_set_context(printer_ctx())
-    ready, result = threading.Event(), {}
+    ready, heard, result = threading.Event(), threading.Event(), {}
     def on_connect(client, userdata, flags, reason, props=None):
-        result["rc"] = reason; ready.set()
+        result["rc"] = reason
+        if not getattr(reason, "is_failure", False):
+            client.subscribe(f"device/{serial}/report", qos=0)
+        ready.set()
+    def on_message(client, userdata, msg):
+        try:
+            pr = json.loads(msg.payload).get("print", {})
+        except Exception:
+            pr = {}
+        result["heard"] = True
+        if pr.get("command") == "project_file" and pr.get("result"):
+            result["answer"] = pr
+            heard.set()
     c.on_connect = on_connect
+    c.on_message = on_message
     try:
         c.connect(s["printer_ip"], 8883, 30)
     except OSError as e:
@@ -169,11 +183,20 @@ def start_print(s, name):
             raise RuntimeError("The printer didn't answer the print command. Is Developer Mode on (Settings > LAN Only Mode)?")
         if getattr(result["rc"], "is_failure", False) or result["rc"] != 0:
             raise RuntimeError(f"The printer refused the print command ({result['rc']}). Check the access code and that Developer Mode is on.")
-        info = c.publish(f"device/{s['serial']}/request", json.dumps(payload), qos=1)
+        time.sleep(0.5)
+        c.publish(f"device/{serial}/request", json.dumps({"pushing": {"sequence_id": "0", "command": "pushall"}}), qos=0)
+        info = c.publish(f"device/{serial}/request", json.dumps(payload), qos=1)
         info.wait_for_publish(10)
         if not info.is_published():
             raise RuntimeError("The print command didn't go through. Check the serial number in Settings.")
-        time.sleep(1)
+        heard.wait(15)
+        ans = result.get("answer")
+        if ans and str(ans.get("result")).lower() not in ("success", "ok"):
+            why = ans.get("reason") or ans.get("result")
+            raise RuntimeError(f"The printer said no to the print ({why}). Check the plate is clear and the printer is idle.")
+        if not result.get("heard"):
+            raise RuntimeError(f"The printer never answered on serial {serial}. Check the serial number in Settings "
+                               "(printer screen: Settings > Device > Printer SN) and that Developer Mode is on.")
     finally:
         c.loop_stop()
         c.disconnect()
@@ -261,7 +284,7 @@ def settings_page(msg=""):
 <label>Access code <small>(printer screen: Settings → WLAN, 8 characters)</small></label>
 <input type="password" name="access_code" value="{html.escape(s['access_code'])}" autocomplete="off">
 <label>Serial number <small>(needed for Print now; printer screen: Settings → Device)</small></label>
-<input type="text" name="serial" value="{html.escape(s['serial'])}">
+<input type="text" name="serial" value="{html.escape(s['serial'])}" autocapitalize="characters" autocorrect="off" spellcheck="false" style="text-transform:uppercase">
 <label><input type="checkbox" name="one_tap" {chk}> Always print: make every Send start printing too.</label>
 <div class="card"><small>Print now needs the printer in LAN Only + Developer Mode (Settings → LAN Only Mode), which turns off Bambu Handy.</small></div>
 <p><button type="submit">Save</button> <a class="btn ghost" href="/test">Test connection</a></p></form>
@@ -337,7 +360,7 @@ class H(BaseHTTPRequestHandler):
         f = dict(urllib.parse.parse_qsl(self.rfile.read(n).decode()))
         s = load()
         s.update(printer_ip=f.get("printer_ip", "").strip(), access_code=f.get("access_code", "").strip(),
-                 serial=f.get("serial", "").strip(), one_tap=("one_tap" in f))
+                 serial=f.get("serial", "").strip().upper(), one_tap=("one_tap" in f))
         save(s)
         self._send(settings_page('<div class="card ok">Saved.</div>'))
 
