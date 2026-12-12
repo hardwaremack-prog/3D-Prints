@@ -150,19 +150,36 @@ def start_print(s, name):
         "subtask_name": name.replace(".gcode.3mf", ""), "url": f"ftp:///{name}",
         "md5": "", "timelapse": True, "bed_type": "auto", "bed_levelling": True,
         "flow_cali": False, "vibration_cali": True, "layer_inspect": False, "use_ams": False}}
+    if not s["serial"]:
+        raise RuntimeError("Print now needs the printer's serial number. Add it in Settings (printer screen: Settings > Device).")
     c = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
     c.username_pw_set("bblp", s["access_code"])
     c.tls_set_context(printer_ctx())
-    c.connect(s["printer_ip"], 8883, 30)
+    ready, result = threading.Event(), {}
+    def on_connect(client, userdata, flags, reason, props=None):
+        result["rc"] = reason; ready.set()
+    c.on_connect = on_connect
+    try:
+        c.connect(s["printer_ip"], 8883, 30)
+    except OSError as e:
+        raise RuntimeError(f"Couldn't reach the printer to start the print ({e}). Check that LAN Only Mode and Developer Mode are on.")
     c.loop_start()
-    info = c.publish(f"device/{s['serial']}/request", json.dumps(payload), qos=1)
-    info.wait_for_publish(10)
-    time.sleep(1)
-    c.loop_stop()
-    c.disconnect()
+    try:
+        if not ready.wait(15):
+            raise RuntimeError("The printer didn't answer the print command. Is Developer Mode on (Settings > LAN Only Mode)?")
+        if getattr(result["rc"], "is_failure", False) or result["rc"] != 0:
+            raise RuntimeError(f"The printer refused the print command ({result['rc']}). Check the access code and that Developer Mode is on.")
+        info = c.publish(f"device/{s['serial']}/request", json.dumps(payload), qos=1)
+        info.wait_for_publish(10)
+        if not info.is_published():
+            raise RuntimeError("The print command didn't go through. Check the serial number in Settings.")
+        time.sleep(1)
+    finally:
+        c.loop_stop()
+        c.disconnect()
 
 
-def send(url, name):
+def send(url, name, print_now=False):
     s = load()
     if not s["printer_ip"] or not s["access_code"]:
         raise RuntimeError("Set the printer's IP address and access code on the Settings page first.")
@@ -173,9 +190,7 @@ def send(url, name):
         data = r.read()
     log(f"Copying {name} to the printer ({len(data)//1024} KB)")
     upload(s, name, data)
-    if s["one_tap"]:
-        if not s["serial"]:
-            raise RuntimeError("One-tap mode needs the printer's serial number in Settings.")
+    if print_now or s["one_tap"]:
         log(f"Starting {name}")
         start_print(s, name)
         return "started"
@@ -193,6 +208,7 @@ CSS = """
 .card h3{margin:0 0 2px;font-size:18px}.card small{color:var(--muted)}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px dashed var(--line)}
 .row:first-of-type{border-top:0}
+.row>span:last-child{display:flex;gap:6px;flex-shrink:0}
 a.btn,button{display:inline-block;border:0;border-radius:10px;padding:11px 14px;font:inherit;font-size:15px;font-weight:600;text-decoration:none;background:var(--accent);color:#fff;cursor:pointer;white-space:nowrap}
 a.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 label{display:block;font-size:14px;color:var(--muted);margin:12px 0 4px}
@@ -219,8 +235,8 @@ def home():
             data = json.load(r)
     except Exception as e:
         return page("Prints", warn + f'<div class="card err">Couldn\'t load your 3D Prints list: {html.escape(str(e))}</div>')
-    mode = "starts printing right away" if s["one_tap"] else "goes onto the SD card; start it on the printer screen or in Bambu Handy"
-    out = [warn, f'<div class="card"><small>Tap <b>Send to printer</b>. The file {mode}.</small></div>']
+    out = [warn, '<div class="card"><small><b>Print now</b> copies the file and starts printing. '
+           '<b>Send</b> only puts it on the SD card. Make sure the plate is clear first.</small></div>']
     for p in data["projects"]:
         rows = []
         for pl in p.get("plates", []):
@@ -228,7 +244,8 @@ def home():
                 name = path.split("/")[-1]
                 q = urllib.parse.urlencode({"url": SITE + path, "name": name})
                 rows.append(f'<div class="row"><span>{html.escape(pl["label"])} <small>· {html.escape(kind)}</small></span>'
-                            f'<a class="btn" href="/send?{q}">Send to printer</a></div>')
+                            f'<span><a class="btn ghost" href="/send?{q}">Send</a> '
+                            f'<a class="btn" href="/send?{q}&amp;print=1">Print now</a></span></div>')
         if rows:
             out.append(f'<div class="card"><h3>{html.escape(p["name"])}</h3>{"".join(rows)}</div>')
     out.append('<div class="card"><small>Parts without a Send button need slicing in Bambu Studio first.</small></div>')
@@ -243,10 +260,10 @@ def settings_page(msg=""):
 <input type="text" name="printer_ip" value="{html.escape(s['printer_ip'])}" placeholder="192.168.1.50" inputmode="decimal">
 <label>Access code <small>(printer screen: Settings → WLAN, 8 characters)</small></label>
 <input type="password" name="access_code" value="{html.escape(s['access_code'])}" autocomplete="off">
-<label>Serial number <small>(only needed for one-tap mode; Settings → Device)</small></label>
+<label>Serial number <small>(needed for Print now; printer screen: Settings → Device)</small></label>
 <input type="text" name="serial" value="{html.escape(s['serial'])}">
-<label><input type="checkbox" name="one_tap" {chk}> One-tap mode: also start the print.
-<small>Only works with the printer in LAN Only + Developer Mode, which turns off Bambu Handy.</small></label>
+<label><input type="checkbox" name="one_tap" {chk}> Always print: make every Send start printing too.</label>
+<div class="card"><small>Print now needs the printer in LAN Only + Developer Mode (Settings → LAN Only Mode), which turns off Bambu Handy.</small></div>
 <p><button type="submit">Save</button> <a class="btn ghost" href="/test">Test connection</a></p></form>
 <div class="card"><small>Settings are saved only on this PC, in settings.json.</small></div>""")
 
@@ -285,15 +302,32 @@ class H(BaseHTTPRequestHandler):
             if not url.startswith(SITE) or "/" in name or "\\" in name:
                 return self._send(page("Send", '<div class="card err">That file isn\'t from your 3D Prints page.</div>'), 400)
             try:
-                result = send(url, name)
-                txt = ("Printing has started." if result == "started" else
-                       "It's on the printer's SD card. Start it on the printer screen (SD card files) or in Bambu Handy under the printer's storage.")
-                body = f'<div class="card"><h3 class="ok">Sent {html.escape(name)}</h3><p>{txt}</p></div>'
+                result = send(url, name, q.get("print") == "1")
+                if result == "started":
+                    body = f'<div class="card"><h3 class="ok">Printing {html.escape(name)}</h3><p>Printing has started. Watch the printer screen.</p></div>'
+                else:
+                    pq = urllib.parse.urlencode({"name": name})
+                    body = (f'<div class="card"><h3 class="ok">Sent {html.escape(name)}</h3><p>It\'s on the printer\'s SD card.</p>'
+                            f'<p><a class="btn" href="/print?{pq}">Print now</a></p>'
+                            '<small>Or start it on the printer screen (SD card files).</small></div>')
             except Exception as e:
                 log(f"Failed: {e}")
                 body = f'<div class="card"><h3 class="err">Didn\'t send</h3><p>{html.escape(str(e))}</p></div>'
             body += '<div class="card"><div class="log">' + html.escape("\n".join(LOG[:8])) + "</div></div>"
             return self._send(page("Send", body))
+        if u.path == "/print":
+            name = q.get("name", "")
+            if not name.endswith(".gcode.3mf") or "/" in name or "\\" in name:
+                return self._send(page("Print", '<div class="card err">That isn\'t a ready-to-print file.</div>'), 400)
+            try:
+                log(f"Starting {name}")
+                start_print(load(), name)
+                body = f'<div class="card"><h3 class="ok">Printing {html.escape(name)}</h3><p>Printing has started. Watch the printer screen.</p></div>'
+            except Exception as e:
+                log(f"Failed: {e}")
+                body = f'<div class="card"><h3 class="err">Didn\'t start</h3><p>{html.escape(str(e))}</p></div>'
+            body += '<div class="card"><div class="log">' + html.escape("\n".join(LOG[:8])) + "</div></div>"
+            return self._send(page("Print", body))
         self._send(page("Not found", '<div class="card">Not found.</div>'), 404)
 
     def do_POST(self):
