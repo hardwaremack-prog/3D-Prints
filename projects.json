@@ -44,16 +44,6 @@
           "label": "Base, print-ready (PETG)",
           "path": "christmas-tree/print-ready/Tree-Base-PETG-A1mini.gcode.3mf",
           "note": "SD card, ~6.4 h"
-        },
-        {
-          "label": "Tree model (3MF)",
-          "path": "christmas-tree/stl/Christmas_Tree_Snap.3mf",
-          "note": "Open in Bambu Studio"
-        },
-        {
-          "label": "Base model (3MF)",
-          "path": "christmas-tree/stl/Tree_Base_Snap.3mf",
-          "note": "Open in Bambu Studio"
         }
       ],
       "changes": [
@@ -83,7 +73,27 @@
           "text": "First version: 178 mm twisted-star hollow tree on a round base with a pocket for the ESP32 LED fan."
         }
       ],
-      "verified": null
+      "verified": null,
+      "plates": [
+        {
+          "label": "Tree",
+          "path": "christmas-tree/plates/Tree.3mf",
+          "sd": {
+            "PLA": "christmas-tree/print-ready/Christmas-Tree-PLA-A1mini.gcode.3mf",
+            "PETG": "christmas-tree/print-ready/Christmas-Tree-PETG-A1mini.gcode.3mf"
+          },
+          "note": "Clear filament, ~3.5 h"
+        },
+        {
+          "label": "Base",
+          "path": "christmas-tree/plates/Tree-Base.3mf",
+          "sd": {
+            "PLA": "christmas-tree/print-ready/Tree-Base-PLA-A1mini.gcode.3mf",
+            "PETG": "christmas-tree/print-ready/Tree-Base-PETG-A1mini.gcode.3mf"
+          },
+          "note": "Any color, ~5.7 h"
+        }
+      ]
     },
     {
       "id": "heltec-car-mounts",
@@ -139,7 +149,19 @@
           "text": "Dash Node (USB-C pass-through, SMA antenna tower, magnet pockets) and Shelf Brick (LiPo bay, microSD tray, slide switch, lanyard loop)."
         }
       ],
-      "verified": null
+      "verified": null,
+      "plates": [
+        {
+          "label": "Dash Node (body + lid)",
+          "path": "heltec-car-mounts/plates/Dash-Node.3mf",
+          "note": "PETG or ASA"
+        },
+        {
+          "label": "Shelf Brick (body + lid + SD tray)",
+          "path": "heltec-car-mounts/plates/Shelf-Brick.3mf",
+          "note": "PETG"
+        }
+      ]
     },
     {
       "id": "tidbit-computer",
@@ -206,7 +228,46 @@
           "text": "Macintosh 128K-style case with stepped base, side vents, microSD 'floppy' slot and 'Tidbit Computer 512K' on the back."
         }
       ],
-      "verified": null
+      "verified": null,
+      "plates": [
+        {
+          "label": "Case (front + back + button bar)",
+          "path": "tidbit-computer/plates/Case.3mf"
+        },
+        {
+          "label": "Mouse (base + top)",
+          "path": "tidbit-computer/plates/Mouse.3mf"
+        },
+        {
+          "label": "Keyboard top, left",
+          "path": "tidbit-computer/plates/Keyboard-Top-Left.3mf"
+        },
+        {
+          "label": "Keyboard top, right",
+          "path": "tidbit-computer/plates/Keyboard-Top-Right.3mf"
+        },
+        {
+          "label": "Keyboard bottom, left",
+          "path": "tidbit-computer/plates/Keyboard-Bottom-Left.3mf"
+        },
+        {
+          "label": "Keyboard bottom, right",
+          "path": "tidbit-computer/plates/Keyboard-Bottom-Right.3mf"
+        },
+        {
+          "label": "Keyboard bezel, left",
+          "path": "tidbit-computer/plates/Keyboard-Bezel-Left.3mf"
+        },
+        {
+          "label": "Keyboard bezel, right",
+          "path": "tidbit-computer/plates/Keyboard-Bezel-Right.3mf"
+        },
+        {
+          "label": "Keycaps + feet",
+          "path": "tidbit-computer/plates/Keyboard-Keycaps-and-Feet.3mf",
+          "note": "One of each; set how many in Bambu Studio"
+        }
+      ]
     }
   ],
   "missing": [

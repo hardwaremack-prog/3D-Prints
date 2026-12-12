@@ -89,6 +89,21 @@ footer{margin-top:40px;color:var(--muted);font-size:13px}
 .vfilter{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}
 .vfilter button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:99px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
 .vfilter button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.print{background:var(--chip);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.print>b{font-size:14px}
+.plate{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;border-top:1px dashed var(--line);padding-top:8px}
+.plate:first-of-type{border-top:0;padding-top:0}
+.plate .pl{flex:1 1 140px;font-size:14px;line-height:1.3}
+.plate .pl small{display:block;color:var(--muted);font-size:12px}
+.btn.sm{padding:6px 10px;font-size:13px;border-radius:8px}
+.btn.studio{background:#0d8f4f;color:#fff}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.how{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px;box-shadow:var(--shadow)}
+.how.mine{outline:2px solid var(--accent)}
+.how h4{margin:0 0 6px;font-size:15px;display:flex;justify-content:space-between;gap:8px}
+.how h4 em{font-style:normal;font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
+.how ol{margin:0;padding-left:18px;color:var(--muted)}
+.how li{margin:3px 0}
 footer a{color:inherit}
 @media (max-width:520px){ .feed-row{grid-template-columns:1fr;gap:0} .grid{grid-template-columns:1fr} }
 </style>
@@ -102,6 +117,21 @@ footer a{color:inherit}
     </div>
     <div class="stats" id="stats"></div>
   </header>
+
+  <h2 class="section">How to get it printing</h2>
+  <div class="howto">
+    <div class="how" data-dev="pc"><h4>From your PC <em>easiest</em></h4><ol>
+      <li>Tap <b>Open in Bambu Studio</b> on any part below.</li>
+      <li>Bambu Studio asks "not from a trusted site, open anyway?" Tap <b>Yes</b>.</li>
+      <li>Pick your filament, tap <b>Slice plate</b>, then <b>Print plate</b>. It goes to the A1 mini over Wi-Fi.</li></ol></div>
+    <div class="how" data-dev="sd"><h4>With the SD card</h4><ol>
+      <li>Tap <b>SD card</b> to download the ready-to-print file.</li>
+      <li>Copy it to the top level of the printer's microSD card.</li>
+      <li>On the printer screen, open the SD card files and start it.</li></ol></div>
+    <div class="how" data-dev="phone"><h4>From your iPhone</h4><ol>
+      <li>Bambu Handy can't open files from websites, so send it once from the PC with <b>Send</b> instead of Print, or put the SD card file on the card.</li>
+      <li>After that, in Bambu Handy open the printer's <b>storage / SD card</b> and tap the file to print it again any time.</li></ol></div>
+  </div>
 
   <h2 class="section">Latest changes</h2>
   <div class="feed" id="feed"></div>
@@ -137,6 +167,10 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 const href = p => p.endsWith("/") ? `${REPO}/tree/main/${p}` : p;
 const CHECK = `<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="3" fill="currentColor"/><path d="M4.2 8.3l2.4 2.4 5.2-5.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const vBadge = v => v ? `<span class="vbadge" title="${esc(v.note||"")}">${CHECK} Verified working with my 3D printer <small>${esc(fmtDate(v.date))}</small></span>` : "";
+const isMac = /Mac/.test(navigator.platform) && !/iPhone|iPad/.test(navigator.userAgent);
+const isPhone = /iPhone|iPad|Android/.test(navigator.userAgent);
+const absUrl = p => new URL(p, location.href).href;
+const studioLink = p => isMac ? "bambustudioopen://" + encodeURIComponent(absUrl(p)) : "bambustudio://open?file=" + encodeURIComponent(absUrl(p));
 const fmtDate = d => new Date(d + "T12:00:00").toLocaleDateString(undefined, {month:"short", day:"numeric", year:"numeric"});
 
 const data = await (await fetch("projects.json", {cache:"no-store"})).json();
@@ -172,6 +206,11 @@ document.getElementById("grid").innerHTML = projects.map(p => {
       <div class="latest"><span class="mono">${esc(latest.version)} · ${esc(fmtDate(latest.date))}</span><br>${esc(latest.text)}</div>
       ${p.verified ? vBadge(p.verified) : `<span class="unv">Not verified on the printer yet</span>`}
       <div class="meta"><span>Size</span><b>${esc(p.size)}</b><span>Material</span><b>${esc(p.material)}</b></div>
+      ${p.plates ? `<div class="print"><b>Print it</b>${p.plates.map(pl => `<div class="plate">
+        <span class="pl">${esc(pl.label)}${pl.note ? `<small>${esc(pl.note)}</small>` : ""}</span>
+        <a class="btn sm studio" href="${studioLink(pl.path)}">Open in Bambu Studio</a>
+        ${pl.sd ? Object.entries(pl.sd).map(([k,v]) => `<a class="btn sm ghost" href="${v}" download>SD card · ${esc(k)}</a>`).join("") : `<a class="btn sm ghost" href="${pl.path}" download>Download</a>`}
+      </div>`).join("")}</div>` : ""}
       <details><summary>Files (${p.files.length})</summary>
         <ul class="files">${p.files.map(f => `<li><a href="${href(f.path)}" ${f.path.endsWith("/")?'target="_blank"':"download"}>
           <span>${esc(f.label)}</span><small>${esc(f.note || f.path.split(".").pop().toUpperCase())}</small></a></li>`).join("")}</ul>
@@ -200,6 +239,8 @@ document.querySelectorAll("#vfilter button").forEach(b => b.onclick = () => {
   document.querySelectorAll("#vfilter button").forEach(x => x.classList.toggle("on", x === b));
   document.querySelectorAll(".card").forEach(c => c.style.display = (b.dataset.f === "all" || c.dataset.v === b.dataset.f) ? "" : "none");
 });
+
+document.querySelector(`.how[data-dev="${isPhone ? "phone" : "pc"}"]`)?.classList.add("mine");
 
 // ---------- 3D viewer ----------
 let three = null;
