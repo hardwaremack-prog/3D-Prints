@@ -91,12 +91,12 @@ L = tm2mf(lid_old)
 # lid print frame -> closed position in base frame: rotate 180 about X, then move
 L = L.rotate([180,0,0]).translate([0,36.6,22.0])
 L = L - box(2.45, 54.15, 2.45, 34.15, 13.0, 20.4)             # drop old screen clips, lugs, pegs
-D = 1.6
+D = 2.6                                                    # v3.3: +1 mm taller so it closes and stays shut
 lower = L ^ box(-1,60,-1,40,0,19.5)
 upper = (L ^ box(-1,60,-1,40,19.5,30)).translate([0,0,D])
-fill  = (L ^ box(-1,60,-1,40,18.0,19.6)).translate([0,0,1.5])
+fill  = U([(L ^ box(-1,60,-1,40,18.0,19.6)).translate([0,0,dz]) for dz in (1.0, D-0.1)])   # wall band to bridge the lift
 lid = lower + upper + fill
-CE = 20.4 + D                                               # new ceiling (22.0)
+CE = 20.4 + D                                               # new ceiling (23.0)
 TOP = CE + 1.6
 lid = lid + box(2.4, 44.0, 2.4, 34.2, CE, TOP)              # close old window + old flaps
 # window over the glass, chamfered on top
@@ -111,9 +111,9 @@ lid = lid - box(OL_X0-1.2, OL_X1+1.2, 1.2, 2.46, 18.3, CE)
 OT = ZB + H + T_OL
 for x0 in (OL_X0+0.8, OL_X1-3.2):
     for (y0,y1) in ((OL_Y0+0.3, OL_Y0+2.4), (OL_Y1-3.1, OL_Y1-0.3)):
-        lid = lid + box(x0, x0+2.4, y0, y1, OT+0.15, CE+0.01)
+        lid = lid + box(x0, x0+2.4, y0, y1, OT+0.8, CE+0.01)   # v3.3: 0.8 mm above the screen (was 0.15)
 # flex buttons, hinged at the side walls, with pegs down to the jig's levers
-TIP = ZB + zb + LEV + 0.15
+TIP = ZB + zb + LEV + 0.6                                   # v3.3: 0.6 mm above the lever (was 0.15)
 flaps = {'BOOT':(2.4, 12.0, 'lo'), 'EN':(20.6, 34.2, 'hi')}
 fx0, fx1, sl = 2.9, 6.6, 0.45
 for nm,(y0,y1,side) in flaps.items():

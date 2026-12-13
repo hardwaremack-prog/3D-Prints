@@ -4,6 +4,10 @@ Full Tidbit case for the stacked screen: the v5 snap base, a matching lid, and a
 
 Page: https://hardwaremack-prog.github.io/3D-Prints/changelog.html?p=tidbit-stacked-screen
 
+## v3.3 (2026-12-12 22:57 ET)
+
+Lid 1 mm taller so it closes and stays snapped shut. Inside clearances opened up: screen pads 0.8 mm above the screen (was 0.15), button rods 0.6 mm above the jig levers (was 0.15). Added a lid-only print. Buttons confirmed working on v3.2.
+
 ## v3.2 (2026-12-12 21:20 ET)
 
 Lid button rods made stronger after the reset (EN) rod snapped: 2.2 mm thick instead of 1.6, with a brace that widens to 6 mm where the rod meets the button flap. Lid only; base and jig unchanged.
