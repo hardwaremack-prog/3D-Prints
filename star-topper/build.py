@@ -66,7 +66,7 @@ cover -= box(CH_X - CH_W / 2, -ch / 2 - 1, -1, CH_X + CH_W / 2, -POCKET[1] / 2 +
 
 # ---------------- sleeve ----------------
 zc = -NECK - TUBE_OD / 2                                     # tube centre behind the star
-ybot = DT_TOP_Y - TUBE_L
+ybot = DT_TOP_Y - 0.4 - TUBE_L          # tube top end flush with the rail end, so the rail starts ON the bed when printed
 tube = M.cylinder(TUBE_L, TUBE_OD / 2, TUBE_OD / 2, 64)
 bore = M.cylinder(TUBE_L + 0.02, BORE_BOT / 2, BORE_TOP / 2, 64).translate([0, 0, -0.01])
 grip = M()

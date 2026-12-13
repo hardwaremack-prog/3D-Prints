@@ -57,12 +57,12 @@
    ],
    "infill": 20,
    "minutes": {
-    "PLA": 91,
-    "PETG": 115
+    "PLA": 92,
+    "PETG": 116
    },
    "grams": {
-    "PLA": 37.4,
-    "PETG": 37.1
+    "PLA": 37.7,
+    "PETG": 37.5
    },
    "verified": false
   },

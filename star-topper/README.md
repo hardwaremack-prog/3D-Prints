@@ -6,7 +6,7 @@ A big 5-point star (160 x 152 x 41 mm) that slides onto the top of an artificial
 | Part | Print | Notes |
 |---|---|---|
 | Star | back face down, 12% gyroid | about 2 h 20 min, 68 g PLA |
-| Sleeve + cover | as placed on the plate | about 1 h 30 min, 37 g PLA. The sleeve stands on its open end |
+| Sleeve + cover | as placed on the plate, with a brim | about 1 h 32 min, 38 g PLA. The sleeve stands on its narrow end with the rail flat on the bed |
 
 ## Putting it on the tree
 1. Push the sleeve's dovetail rail up into the slot on the back of the star, from the bottom notch. It stops at the top of the slot, and the star's weight keeps it seated.

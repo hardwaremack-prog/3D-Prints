@@ -37,7 +37,7 @@
             "PLA": "star-topper/print-ready/Star-Topper-Sleeve-and-Cover-PLA-A1mini.gcode.3mf",
             "PETG": "star-topper/print-ready/Star-Topper-Sleeve-and-Cover-PETG-A1mini.gcode.3mf"
           },
-          "note": "~1 h 30 min, 37 g"
+          "note": "~1 h 32 min, 38 g"
         },
         {
           "label": "Fill the plate: 5 \u00d7 Tree sleeve + back cover",
@@ -46,7 +46,7 @@
             "PLA": "star-topper/print-ready/Star-Topper-Sleeve-and-Cover-x5-PLA-A1mini.gcode.3mf",
             "PETG": "star-topper/print-ready/Star-Topper-Sleeve-and-Cover-x5-PETG-A1mini.gcode.3mf"
           },
-          "note": "5 at once, one job: ~7 h 18 min, 187 g"
+          "note": "5 at once, one job: ~7 h 23 min, 188 g"
         }
       ],
       "files": [
@@ -78,6 +78,12 @@
           "version": "v1",
           "text": "First version: 160 mm bevelled star with a 60 x 33 x 14 mm light pocket, snap-in back cover and cable groove; separate tapered sleeve (26 to 13 mm bore, flex slits) with a dovetail rail that slides up into the star.",
           "time": "2026-12-12T11:57-05:00"
+        },
+        {
+          "date": "2026-12-13",
+          "version": "v2",
+          "text": "Fixed the sleeve print going wild: the dovetail rail used to start 0.4 mm above the bed, so its first layers were printed in mid-air, curled up and got hit by the nozzle, knocking the tall 80 mm sleeve loose. The rail now sits flat on the bed, and the sleeve plates print with a brim so the tall tube stays stuck down.",
+          "time": "2026-12-13T15:30-05:00"
         }
       ]
     },
@@ -1550,5 +1556,5 @@
     }
   ],
   "missing": [],
-  "updated_time": "2026-12-12T23:49-05:00"
+  "updated_time": "2026-12-13T15:30-05:00"
 }
