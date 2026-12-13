@@ -259,8 +259,8 @@
     },
     {
       "id": "tidbit-stacked-screen",
-      "name": "Tidbit Stacked Screen Jig + Lid",
-      "tagline": "Spacer jig that sits on the NodeMCU ESP32 so the OLED solders straight onto its pins at a fixed 6 mm height, plus a matching lid for the Tidbit snap case base.",
+      "name": "Tidbit Stacked Screen Case + Jig",
+      "tagline": "Full Tidbit case for the stacked screen: the v5 snap base, a matching lid, and a jig that sits on the NodeMCU ESP32 so the OLED solders straight onto its pins at a fixed 6 mm height.",
       "status": "New",
       "folder": "tidbit-stacked-screen",
       "preview": "tidbit-stacked-screen/images/preview.png",
@@ -285,25 +285,38 @@
       "material": "Clear PETG (like the snap case), or PLA",
       "plates": [
         {
-          "label": "Kit: new lid + jig + pin-trim gauge",
-          "path": "tidbit-stacked-screen/plates/Tidbit-Stacked-Screen-Kit-v3.3mf",
+          "label": "Full case: base + lid + jig",
+          "path": "tidbit-stacked-screen/plates/Tidbit-Stacked-Case-Full-v3.1.3mf",
           "sd": {
-            "PLA": "tidbit-stacked-screen/print-ready/Tidbit-Stacked-Screen-Kit-v3-PLA-A1mini.gcode.3mf",
-            "PETG": "tidbit-stacked-screen/print-ready/Tidbit-Stacked-Screen-Kit-v3-PETG-A1mini.gcode.3mf"
+            "PLA": "tidbit-stacked-screen/print-ready/Tidbit-Stacked-Case-Full-v3.1-PLA-A1mini.gcode.3mf",
+            "PETG": "tidbit-stacked-screen/print-ready/Tidbit-Stacked-Case-Full-v3.1-PETG-A1mini.gcode.3mf"
+          },
+          "note": "~47-56 min, 21 g"
+        },
+        {
+          "label": "Kit: lid + jig + pin-trim gauge (keep your base)",
+          "path": "tidbit-stacked-screen/plates/Tidbit-Stacked-Screen-Kit-v3.1.3mf",
+          "sd": {
+            "PLA": "tidbit-stacked-screen/print-ready/Tidbit-Stacked-Screen-Kit-v3.1-PLA-A1mini.gcode.3mf",
+            "PETG": "tidbit-stacked-screen/print-ready/Tidbit-Stacked-Screen-Kit-v3.1-PETG-A1mini.gcode.3mf"
           },
           "note": "~24-29 min, 9 g"
         },
         {
-          "label": "Jig only (test fit first)",
-          "path": "tidbit-stacked-screen/plates/Stack-Jig-v3-only.3mf",
+          "label": "Jig only",
+          "path": "tidbit-stacked-screen/plates/Stack-Jig-v3.1-only.3mf",
           "sd": {
-            "PLA": "tidbit-stacked-screen/print-ready/Stack-Jig-v3-only-PLA-A1mini.gcode.3mf",
-            "PETG": "tidbit-stacked-screen/print-ready/Stack-Jig-v3-only-PETG-A1mini.gcode.3mf"
+            "PLA": "tidbit-stacked-screen/print-ready/Stack-Jig-v3.1-only-PLA-A1mini.gcode.3mf",
+            "PETG": "tidbit-stacked-screen/print-ready/Stack-Jig-v3.1-only-PETG-A1mini.gcode.3mf"
           },
           "note": "~7-8 min, 2.4 g"
         }
       ],
       "files": [
+        {
+          "label": "Base (STL, same as Tidbit Snap Case v5)",
+          "path": "tidbit-snap-case/stl/Tidbit-Case-slim-bottom.stl"
+        },
         {
           "label": "Jig (STL)",
           "path": "tidbit-stacked-screen/stl/Stack-Jig.stl"
@@ -334,6 +347,12 @@
         }
       ],
       "changes": [
+        {
+          "date": "2026-12-12",
+          "time": "2026-12-12T21:12-05:00",
+          "version": "v3.1",
+          "text": "Added a full-case plate (base + lid + jig). Button levers are thicker (1.0 mm, was 0.8) with a tapered 2 mm root after the EN lever snapped; gap over the buttons unchanged. Jig fit confirmed OK on the board."
+        },
         {
           "date": "2026-12-12",
           "time": "2026-12-12T19:58-05:00",
@@ -1390,5 +1409,5 @@
     }
   ],
   "missing": [],
-  "updated_time": "2026-12-12T19:58-05:00"
+  "updated_time": "2026-12-12T21:12-05:00"
 }

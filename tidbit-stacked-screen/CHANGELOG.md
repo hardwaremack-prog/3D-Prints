@@ -1,8 +1,12 @@
-# Tidbit Stacked Screen Jig + Lid: change log
+# Tidbit Stacked Screen Case + Jig: change log
 
-Spacer jig that sits on the NodeMCU ESP32 so the OLED solders straight onto its pins at a fixed 6 mm height, plus a matching lid for the Tidbit snap case base.
+Full Tidbit case for the stacked screen: the v5 snap base, a matching lid, and a jig that sits on the NodeMCU ESP32 so the OLED solders straight onto its pins at a fixed 6 mm height.
 
 Page: https://hardwaremack-prog.github.io/3D-Prints/changelog.html?p=tidbit-stacked-screen
+
+## v3.1 (2026-12-12 21:12 ET)
+
+Added a full-case plate (base + lid + jig). Button levers are thicker (1.0 mm, was 0.8) with a tapered 2 mm root after the EN lever snapped; gap over the buttons unchanged. Jig fit confirmed OK on the board.
 
 ## v3 (2026-12-12 19:58 ET)
 

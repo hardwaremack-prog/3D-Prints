@@ -33,7 +33,7 @@ zs  = 3.15           # pocket ceiling over the ESP32 module can (what the jig si
 zu  = 3.30           # pocket ceiling over the USB-C shell
 zp  = 2.75           # pocket ceiling over pin solder joints and the chip area
 zf  = H - 1.8        # floor under the screen: 1.8 mm room for the parts on its back
-LEV = 0.8            # lever thickness
+LEV = 1.0            # lever thickness (v3.1: was 0.8, EN lever snapped)
 CAN = (28.0, 46.3, YC-8.7, YC+8.6)          # module shield can, measured from your photo
 JX0, JX1, JY0, JY1 = 6.4, CAN[1]+1.4, 2.65, OL_Y1+0.95
 ZH  = H + T_OL + 0.1                        # underside of the screen hooks
@@ -74,6 +74,8 @@ ROOT = {'BOOT':19.0, 'EN':14.5}
 for nm,(bx,by) in BTN.items():
     jig = jig - box(3.0, ROOT[nm], by-2.1, by+2.1, zb-1, H+3)
     jig = jig + box(4.6, ROOT[nm]+0.6, by-1.5, by+1.5, zb, zb+LEV)
+    # tapered root: 2 mm thick where it joins the jig, easing to the lever over 4 mm
+    jig = jig + prism_xz([(ROOT[nm]-4.0, zb+LEV-0.01), (ROOT[nm]+0.6, zb+LEV-0.01), (ROOT[nm]+0.6, zf), (ROOT[nm], zf)], by-1.5, by+1.5)
 jig = jig - box(OL_X0-1.06, OL_X0-0.5, 15.4, 16.7, H+0.4, H+1.0)   # notch marks the USB end
 jig_base = jig.translate([0,0,ZB])                     # in case coordinates
 
