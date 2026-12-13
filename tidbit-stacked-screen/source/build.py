@@ -91,7 +91,7 @@ L = tm2mf(lid_old)
 # lid print frame -> closed position in base frame: rotate 180 about X, then move
 L = L.rotate([180,0,0]).translate([0,36.6,22.0])
 L = L - box(2.45, 54.15, 2.45, 34.15, 13.0, 20.4)             # drop old screen clips, lugs, pegs
-D = 2.6                                                    # v3.3: +1 mm taller so it closes and stays shut
+D = 2.1                                                    # v3.4: +0.5 mm over v3.2 (v3.3 was +1 mm)
 lower = L ^ box(-1,60,-1,40,0,19.5)
 upper = (L ^ box(-1,60,-1,40,19.5,30)).translate([0,0,D])
 fill  = U([(L ^ box(-1,60,-1,40,18.0,19.6)).translate([0,0,dz]) for dz in (1.0, D-0.1)])   # wall band to bridge the lift
