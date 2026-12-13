@@ -18,7 +18,7 @@ settings.json next to this file and are kept when it updates itself.
 import html, io, json, os, socket, ssl, ftplib, subprocess, sys, threading, time, urllib.parse, urllib.request, zipfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-VERSION = "2.2.1"
+VERSION = "2.3.0"
 PORT = 8800
 SITE = "https://hardwaremack-prog.github.io/3D-Prints/"
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -850,6 +850,47 @@ def lan_ip():
         return "this-pc"
 
 
+# ---------- Windows Firewall: let the iPhone reach the helper ----------
+FW_RULE = "A1 mini Print Helper"
+NO_WINDOW = 0x08000000
+
+
+def _run(args, timeout=15):
+    try:
+        r = subprocess.run(args, capture_output=True, text=True, timeout=timeout,
+                           creationflags=NO_WINDOW if os.name == "nt" else 0)
+        return r.returncode, (r.stdout or "") + (r.stderr or "")
+    except Exception as e:
+        return 1, str(e)
+
+
+def iphone_access():
+    """(ok, text) - whether other devices can reach port 8800 through Windows Firewall."""
+    if os.name != "nt":
+        return True, "iPhone access: OK"
+    code, out = _run(["netsh", "advfirewall", "firewall", "show", "rule", f"name={FW_RULE}"])
+    has_rule = code == 0 and str(PORT) in out
+    _, prof = _run(["powershell", "-NoProfile", "-Command",
+                    "(Get-NetConnectionProfile | Select-Object -ExpandProperty NetworkCategory) -join ','"])
+    prof = prof.strip() or "unknown"
+    if has_rule:
+        return True, f"iPhone access: allowed through Windows Firewall (network: {prof})"
+    return False, (f"iPhone access may be blocked by Windows Firewall (network: {prof}). "
+                   "Click Fix iPhone access, then Yes on the Windows prompt.")
+
+
+def fix_iphone_access():
+    """Add an inbound rule for port 8800 (asks Windows for admin rights once)."""
+    import ctypes
+    args = (f'advfirewall firewall add rule name="{FW_RULE}" dir=in action=allow protocol=TCP '
+            f'localport={PORT} profile=any')
+    _run(["netsh", "advfirewall", "firewall", "delete", "rule", f"name={FW_RULE}"])   # no duplicates (works only as admin)
+    rc = ctypes.windll.shell32.ShellExecuteW(None, "runas", "netsh.exe", args, None, 0)
+    if rc <= 32:
+        raise RuntimeError("Windows didn't allow the change (the prompt was declined or closed).")
+    log("Asked Windows to allow iPhone access (port 8800)")
+
+
 # ---------- the app window ----------
 def run_gui(server, ip):
     import tkinter as tk
@@ -861,7 +902,7 @@ def run_gui(server, ip):
     root = tk.Tk()
     root.title(f"A1 mini Print Helper {VERSION}")
     root.configure(bg=BG)
-    root.geometry("520x600")
+    root.geometry("520x680")
     root.minsize(440, 480)
     F = "Segoe UI" if os.name == "nt" else "Helvetica"
     st = ttk.Style(root)
@@ -920,6 +961,37 @@ def run_gui(server, ip):
         else:
             t = "Printer not set up yet. Click Settings."
         printer.configure(text=t, fg=INK if s["printer_ip"] else BAD)
+
+    # iPhone access (Windows Firewall)
+    cfw = card(root)
+    fw_row = tk.Frame(cfw, bg=PANEL); fw_row.pack(fill="x", padx=12, pady=10)
+    fw_msg = tk.Label(fw_row, text="Checking iPhone access…", font=(F, 10), fg=MUTED, bg=PANEL, anchor="w", justify="left", wraplength=300)
+    fw_msg.pack(side="left", fill="x", expand=True)
+    fw_btn = ttk.Button(fw_row, text="Fix iPhone access", style="A.TButton")
+    def check_fw():
+        def work():
+            ok, txt = iphone_access()
+            def done():
+                fw_msg.configure(text=txt, fg=GOOD if ok else ACCENT)
+                if ok: fw_btn.pack_forget()
+                else: fw_btn.pack(side="right")
+            root.after(0, done)
+        threading.Thread(target=work, daemon=True).start()
+    def do_fix():
+        fw_msg.configure(text="Waiting for you to click Yes on the Windows prompt…", fg=MUTED)
+        def work():
+            try:
+                fix_iphone_access()
+                time.sleep(3)
+            except Exception as e:
+                root.after(0, lambda: fw_msg.configure(text=str(e), fg=BAD)); return
+            root.after(0, check_fw)
+        threading.Thread(target=work, daemon=True).start()
+    fw_btn.configure(command=do_fix)
+    if os.name == "nt":
+        check_fw()
+    else:
+        cfw.pack_forget()
 
     # update
     c3 = card(root)

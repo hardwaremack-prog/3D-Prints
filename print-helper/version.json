@@ -1,4 +1,4 @@
 {
-  "version": "2.2.1",
-  "notes": "Long status lines wrap inside the card; easier-to-read links."
+  "version": "2.3.0",
+  "notes": "Fix iPhone access button: lets the iPhone through Windows Firewall."
 }
