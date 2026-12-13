@@ -201,10 +201,11 @@ footer a{color:inherit}
       </ul>
       <div class="upd">
         <p><b>Update:</b> the app checks by itself when it opens. Click <b>Update</b> in the app window, or tap <b>Check for updates</b> at the bottom of the helper page on your iPhone. Your printer settings are kept. Update between prints: updating mid-print splits that print's timelapse.</p>
-        <p>Still on a version before 2.0 (a black window with no Update button)? Run this once in PowerShell:</p>
+        <p><b>Install:</b> on the Windows PC, tap <b>Install on this PC</b>, then open the downloaded <b>Install-Print-Helper</b> file. If Chrome says the file type can be harmful, choose <b>Keep</b>. If Windows says "Windows protected your PC", click <b>More info</b>, then <b>Run anyway</b>. Use it again to repair or reinstall (settings are kept). Or paste this into PowerShell:</p>
         <code>irm https://hardwaremack-prog.github.io/3D-Prints/install-print-helper.ps1 | iex</code>
         <div class="acts">
-          <a class="btn primary sm" id="ph-open" href="#helper">Open my Print Helper</a>
+          <a class="btn primary sm" href="Install-Print-Helper.cmd" download>Install on this PC (Windows)</a>
+          <a class="btn ghost sm" id="ph-open" href="#helper">Open my Print Helper</a>
           <a class="btn ghost sm" href="install.html">Set up on a new PC</a>
           <a class="btn ghost sm" href="Print-Helper.zip" download>Download (.zip)</a>
         </div>
