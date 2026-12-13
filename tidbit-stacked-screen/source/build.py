@@ -99,6 +99,13 @@ lid = lower + upper + fill
 CE = 20.4 + D                                               # new ceiling (23.0)
 TOP = CE + 1.6
 lid = lid + box(2.4, 44.0, 2.4, 34.2, CE, TOP)              # close old window + old flaps
+# v3.5: stiffening bands inside the top of both long walls. The taller lid made the walls springier
+# than the snap case's, so the snap let go too easily; these bring the free wall height back to the
+# snap case's (~6.6 mm). They stay clear of the screen, jig hooks and button flaps.
+RB = 20.3
+lid = lid + box(OL_X0+0.8, OL_X1-0.4, 2.46, 3.65, RB, CE+0.01)    # far wall, between the screen hooks
+lid = lid + box(OL_X1+1.6, 54.2, 2.4, 3.65, RB, CE+0.01)          # far wall, module end
+lid = lid + box(7.2, 54.2, 32.95, 34.2, RB, CE+0.01)              # screen-pin wall
 # window over the glass, chamfered on top
 wx0,wx1,wy0,wy1 = HDR_C-13.4, HDR_C+12.6, 9.5, 24.5
 win = mf.Manifold.extrude(mf.CrossSection([[ [wx0,wy0],[wx1,wy0],[wx1,wy1],[wx0,wy1] ]]), TOP-CE+0.2).translate([0,0,CE-0.1])

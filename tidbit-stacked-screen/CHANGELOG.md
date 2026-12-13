@@ -2,9 +2,13 @@
 
 Full Tidbit case for the stacked screen: the v5 snap base, a matching lid, and a jig that sits on the NodeMCU ESP32 so the OLED solders straight onto its pins at a fixed 6 mm height.
 
-**✓ Verified working on the A1 mini** (2026-12-12): Printed on the A1 mini and confirmed working (v3.3): jig fits the ESP32, screen holds, lid closes and EN/BOOT buttons work. v3.4 only trims the lid height by 0.5 mm.
+**✓ Verified working on the A1 mini** (2026-12-12): Printed on the A1 mini and confirmed working (v3.3): jig fits the ESP32, screen holds, lid closes and EN/BOOT buttons work. v3.4 trims the lid height by 0.5 mm; v3.5 stiffens the lid walls so it snaps like the Tidbit Snap Case.
 
 Page: https://hardwaremack-prog.github.io/3D-Prints/changelog.html?p=tidbit-stacked-screen
+
+## v3.5 (2026-12-12 23:49 ET)
+
+Lid stays on better, like the Tidbit Snap Case: same snap rim, but the taller lid's long walls were springier and let the snap go too easily. Added stiffening bands inside the top of both long walls so the flexing part of the wall is back to the snap case's height. Clear of the screen, jig hooks and button flaps.
 
 ## v3.4 (2026-12-12 23:45 ET)
 
