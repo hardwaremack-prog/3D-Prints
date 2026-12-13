@@ -17,6 +17,34 @@
           "z": 0
         }
       ],
+      "views": [
+        {
+          "label": "Star",
+          "model": true
+        },
+        {
+          "label": "Sleeve + back cover",
+          "parts": [
+            {
+              "file": "star-topper/stl/Star-Topper-sleeve.stl",
+              "color": "#f4d35e"
+            },
+            {
+              "file": "star-topper/stl/Star-Topper-cover.stl",
+              "color": "#f4d35e"
+            }
+          ]
+        },
+        {
+          "label": "Assembled (sleeve in the star)",
+          "parts": [
+            {
+              "file": "star-topper/stl/Star-Topper-assembled-preview.stl",
+              "color": "#f4d35e"
+            }
+          ]
+        }
+      ],
       "size": "160 x 152 x 41 mm star, 80 mm sleeve",
       "material": "Clear PLA or PETG so it glows",
       "verified": null,
