@@ -4,7 +4,7 @@ Spacer jig that sits on the NodeMCU ESP32 so the OLED solders straight onto its 
 
 Page: https://hardwaremack-prog.github.io/3D-Prints/changelog.html?p=tidbit-stacked-screen
 
-## v2 (2026-12-12)
+## v2 (2026-12-12 19:19 ET)
 
 Jig now covers the whole screen (26.5 mm wide) and holds it on 4 corner pads, with a 1.8 mm open pocket under the middle for the parts and flex cable on the screen's back. Button levers sit flat 0.3 mm above EN and BOOT instead of ~1 mm, end at the board edge instead of sticking out, and are longer so they flex easier. Lid button pegs moved to match. Thin edge rims so the pin-row pockets print as clean bridges.
 
