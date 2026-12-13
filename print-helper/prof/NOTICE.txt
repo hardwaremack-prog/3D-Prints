@@ -1,0 +1,3 @@
+machine_start_gcode.gcode and machine_end_gcode.gcode are the "Bambu Lab A1 mini 0.4 nozzle" start and end
+G-code templates from Bambu Studio (https://github.com/bambulab/BambuStudio, resources/profiles/BBL/machine),
+licensed under the GNU Affero General Public License v3.0. They are used unchanged by slice_a1mini.py.
