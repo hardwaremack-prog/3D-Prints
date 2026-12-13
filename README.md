@@ -31,6 +31,27 @@ Each folder has a `CHANGELOG.md`, and the page has a **Change log** button per p
 - **`.py` / `.scad`**: the design source, for changing sizes.
 - `tools_label_lid.py` engraves a label (like V3, V4, ESP32) into a lid's top.
 
+## A1 mini Print Helper (Windows app)
+
+<img src="print-helper/images/app-window.png" alt="The A1 mini Print Helper window" width="300" align="right">
+
+A small app for the Windows PC that lets your iPhone (or the PC) send parts from the 3D Prints page straight to the A1 mini over Wi-Fi.
+
+- **Print now** starts the print and confirms the printer really started.
+- Live **Status** (% done, time left, layer, temperatures) and **Camera**.
+- **Timelapses** of every print, one picture per layer, to play on your iPhone.
+- Shows its version and updates itself: click **Update** in its window.
+
+**Install:** [download Install-Print-Helper.cmd](https://hardwaremack-prog.github.io/3D-Prints/Install-Print-Helper.cmd) and open it on the Windows PC. If Chrome says the file type can be harmful, choose **Keep**; if Windows says "Windows protected your PC", click **More info**, then **Run anyway**. Or paste this into PowerShell:
+
+```
+irm https://hardwaremack-prog.github.io/3D-Prints/install-print-helper.ps1 | iex
+```
+
+Newest version: see [`print-helper/version.json`](print-helper/version.json). The app's code is in [`print-helper`](print-helper).
+
+<br clear="right">
+
 ## Setting up printing
 
 See the setup page: https://hardwaremack-prog.github.io/3D-Prints/install.html
