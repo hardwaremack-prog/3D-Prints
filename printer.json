@@ -1,6 +1,6 @@
 {
   "name": "Bambu Lab A1 mini",
-  "checked": "2026-12-12",
+  "checked": "2026-12-13",
   "options": [
     {
       "label": "A1 mini",
@@ -11,7 +11,7 @@
       "price": 199,
       "currency": "USD",
       "in_stock": true,
-      "checked": "2026-12-12"
+      "checked": "2026-12-13"
     },
     {
       "label": "A1 mini Combo (with AMS lite)",
@@ -22,7 +22,7 @@
       "price": 299,
       "currency": "USD",
       "in_stock": true,
-      "checked": "2026-12-12"
+      "checked": "2026-12-13"
     },
     {
       "label": "AMS lite (add-on, 4 colors)",
@@ -33,7 +33,7 @@
       "price": 159,
       "currency": "USD",
       "in_stock": true,
-      "checked": "2026-12-12",
+      "checked": "2026-12-13",
       "note": "The filament unit from the Combo, sold on its own; fits the A1 mini."
     },
     {
