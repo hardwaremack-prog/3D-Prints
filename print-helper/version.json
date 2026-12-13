@@ -1,4 +1,4 @@
 {
-  "version": "2.2.0",
-  "notes": "Print now confirms the printer really started. New Status, live Camera and Timelapses pages; the window shows live printer status."
+  "version": "2.2.1",
+  "notes": "Long status lines wrap inside the card; easier-to-read links."
 }

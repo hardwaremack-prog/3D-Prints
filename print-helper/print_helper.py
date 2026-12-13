@@ -18,7 +18,7 @@ settings.json next to this file and are kept when it updates itself.
 import html, io, json, os, socket, ssl, ftplib, subprocess, sys, threading, time, urllib.parse, urllib.request, zipfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-VERSION = "2.2.0"
+VERSION = "2.2.1"
 PORT = 8800
 SITE = "https://hardwaremack-prog.github.io/3D-Prints/"
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -581,6 +581,9 @@ a.tl img{width:110px;height:72px;object-fit:cover;border-radius:8px;background:#
 .bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:10px 0 4px}.bar i{display:block;height:100%;background:var(--accent)}
 nav{flex-wrap:wrap}
 .foot{color:var(--muted);font-size:13px;text-align:center;margin-top:24px}.foot a{color:inherit}
+.kv>span:first-child{flex:none;color:var(--muted)}
+.kv>span:last-child{display:block;flex:1 1 auto;min-width:0;text-align:right;overflow-wrap:anywhere}
+.card small a{color:var(--accent);font-weight:600}
 """
 
 
@@ -765,7 +768,7 @@ class H(BaseHTTPRequestHandler):
                         rows.append((label, f"{round(float(st[key]))}{unit}"))
                 if st.get("print_error"):
                     rows.append(("Error code", str(st["print_error"])))
-                table = "".join(f'<div class="row"><span>{html.escape(k)}</span><span>{html.escape(v)}</span></div>' for k, v in rows)
+                table = "".join(f'<div class="row kv"><span>{html.escape(k)}</span><span>{html.escape(v)}</span></div>' for k, v in rows)
                 pct = st.get("mc_percent") if state in ("RUNNING", "PAUSE") else None
                 bar = (f'<div class="bar"><i style="width:{int(pct)}%"></i></div>' if pct not in (None, "") else "")
                 body = (f'<div class="card"><h3 class="{cls}">{html.escape(STATE_TEXT.get(state, state.title()))}</h3>{bar}{table}'
