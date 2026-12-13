@@ -1,4 +1,4 @@
 {
-  "version": "2.3.3",
-  "notes": "Smoother prints: Print now turns on flow calibration and turns off the printer's own timelapse (its head parking left blobs). The helper still records its timelapse."
+  "version": "2.4.0",
+  "notes": "Print queue: tap Queue on parts to line them up; when a print finishes, clear the plate and tap Plate cleared, start next (on the iPhone or in the app window)."
 }

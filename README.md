@@ -38,6 +38,7 @@ Each folder has a `CHANGELOG.md`, and the page has a **Change log** button per p
 A small app for the Windows PC that lets your iPhone (or the PC) send parts from the 3D Prints page straight to the A1 mini over Wi-Fi.
 
 - **Print now** starts the print and confirms the printer really started.
+- **Print queue**: line parts up; when one finishes, clear the plate and tap **Plate cleared, start next**.
 - Live **Status** (% done, time left, layer, temperatures) and **Camera**.
 - **Timelapses** of every print, one picture per layer, to play on your iPhone.
 - Shows its version and updates itself: click **Update** in its window.

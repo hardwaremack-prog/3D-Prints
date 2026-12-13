@@ -18,7 +18,7 @@ settings.json next to this file and are kept when it updates itself.
 import html, io, json, os, socket, ssl, ftplib, subprocess, sys, threading, time, urllib.parse, urllib.request, zipfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-VERSION = "2.3.3"
+VERSION = "2.4.0"
 PORT = 8800
 SITE = "https://hardwaremack-prog.github.io/3D-Prints/"
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -379,6 +379,150 @@ def send(url, name, print_now=False):
     return "copied"
 
 
+# ---------- print queue ----------
+QUEUE_FILE = os.path.join(HERE, "queue.json")
+QLOCK = threading.RLock()
+
+
+def _qload():
+    try:
+        with open(QUEUE_FILE) as f:
+            q = json.load(f)
+        for it in q:          # a copy interrupted by a restart can't be trusted
+            if it.get("state") == "copying":
+                it["state"], it["error"] = "failed", "The helper restarted while copying. Tap Retry."
+        return q
+    except Exception:
+        return []
+
+
+QUEUE = _qload()
+
+
+def _qsave():
+    tmp = QUEUE_FILE + ".new"
+    with open(tmp, "w") as f:
+        json.dump(QUEUE, f, indent=1)
+    os.replace(tmp, QUEUE_FILE)
+
+
+def _nice(name):
+    return name.replace(".gcode.3mf", "")
+
+
+def _qcopy(item):
+    try:
+        s = load()
+        if not s["printer_ip"] or not s["access_code"]:
+            raise RuntimeError("Set the printer's IP address and access code on the Settings page first.")
+        with urllib.request.urlopen(item["url"], timeout=120) as r:
+            data = r.read()
+        log(f"Queue: copying {item['name']} to the printer ({len(data)//1024} KB)")
+        upload(s, item["name"], data)
+        with QLOCK:
+            item["state"], item["error"] = "ready", ""
+            _qsave()
+        log(f"Queue: {_nice(item['name'])} is on the SD card and waiting")
+    except Exception as e:
+        with QLOCK:
+            item["state"], item["error"] = "failed", str(e)
+            _qsave()
+        log(f"Queue: couldn't copy {item['name']} ({e})")
+
+
+def queue_add(name, label="", url=None):
+    """Add a part. With a url it is copied to the SD card in the background; without, it is already there."""
+    if not name.endswith(".gcode.3mf") or "/" in name or "\\" in name:
+        raise RuntimeError("Only ready-to-print .gcode.3mf files can be queued.")
+    if url and not url.startswith(SITE):
+        raise RuntimeError("That file isn't from your 3D Prints page.")
+    with QLOCK:
+        for it in QUEUE:      # a double tap or a reload must not queue it twice
+            if it["name"] == name and time.time() - it["added"] < 60:
+                return it
+        it = {"id": os.urandom(4).hex(), "name": name, "label": label or _nice(name), "url": url or "",
+              "state": "copying" if url else "ready", "error": "", "added": time.time()}
+        QUEUE.append(it)
+        _qsave()
+    log(f"Queue: added {it['label']} (#{len(QUEUE)})")
+    if url:
+        threading.Thread(target=_qcopy, args=(it,), daemon=True).start()
+    return it
+
+
+def queue_find(qid):
+    return next((it for it in QUEUE if it["id"] == qid), None)
+
+
+def queue_remove(qid):
+    with QLOCK:
+        it = queue_find(qid)
+        if it:
+            QUEUE.remove(it); _qsave()
+
+
+def queue_move(qid, step):
+    with QLOCK:
+        it = queue_find(qid)
+        if not it:
+            return
+        i = QUEUE.index(it); j = max(0, min(len(QUEUE) - 1, i + step))
+        QUEUE.insert(j, QUEUE.pop(i)); _qsave()
+
+
+def queue_retry(qid):
+    with QLOCK:
+        it = queue_find(qid)
+        if not it or it["state"] != "failed":
+            return
+        if it["url"]:
+            it["state"], it["error"] = "copying", ""
+            _qsave()
+            threading.Thread(target=_qcopy, args=(it,), daemon=True).start()
+        else:
+            it["state"], it["error"] = "ready", ""
+            _qsave()
+
+
+def queue_next_ready():
+    with QLOCK:
+        return next((it for it in QUEUE if it["state"] == "ready"), None)
+
+
+def printer_busy():
+    return STATUS.get("ok") and STATUS.get("state") in ("RUNNING", "PREPARE", "PAUSE", "SLICING")
+
+
+_starting = threading.Lock()
+
+
+def queue_start_next():
+    """The plate is clear: start the next ready part. Returns (item, status)."""
+    if not _starting.acquire(blocking=False):
+        raise RuntimeError("Already starting the next print.")
+    try:
+        it = queue_next_ready()
+        if not it:
+            raise RuntimeError("Nothing in the queue is ready to print.")
+        if printer_busy():
+            raise RuntimeError(f"The printer is still busy: {STATUS.get('text')}.")
+        log(f"Queue: starting {it['label']}")
+        try:
+            st = start_print(load(), it["name"])
+        except Exception as e:
+            with QLOCK:
+                it["error"] = str(e); _qsave()
+            log(f"Queue: didn't start ({e})")
+            raise
+        with QLOCK:
+            if it in QUEUE:
+                QUEUE.remove(it)
+            _qsave()
+        return it, st
+    finally:
+        _starting.release()
+
+
 # ---------- pages ----------
 # ---------- camera (A1 / A1 mini / P1: JPEG stream on port 6000) ----------
 def camera_frame(s, timeout=10):
@@ -582,6 +726,12 @@ a.tl{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px
 a.tl img{width:110px;height:72px;object-fit:cover;border-radius:8px;background:#000}a.tl span{display:flex;flex-direction:column}a.tl small{color:var(--muted)}
 .bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:10px 0 4px}.bar i{display:block;height:100%;background:var(--accent)}
 nav{flex-wrap:wrap}
+@media (max-width:520px){.row.pr{flex-wrap:wrap}.row.pr>span:first-child{flex:1 1 100%}.row.pr>span:last-child{flex:1 1 100%;justify-content:flex-end}}
+.qnext{border-color:var(--accent)}button.big{width:100%;font-size:17px;padding:14px;margin-top:6px}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;background:var(--line);margin-left:4px}
+.pill.ok{background:#2f8f5b22;color:var(--good)}.pill.err{background:#c0392b22}
+.row.q>span:first-child{min-width:0;overflow-wrap:anywhere}.qa{display:flex;gap:4px;flex-shrink:0}.qa form{margin:0}
+button.sm{padding:6px 10px;font-size:14px;min-width:36px}button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .foot{color:var(--muted);font-size:13px;text-align:center;margin-top:24px}.foot a{color:inherit}
 .kv>span:first-child{flex:none;color:var(--muted)}
 .kv>span:last-child{display:block;flex:1 1 auto;min-width:0;text-align:right;overflow-wrap:anywhere}
@@ -590,10 +740,11 @@ nav{flex-wrap:wrap}
 
 
 def page(title, body):
+    qn = f" ({len(QUEUE)})" if QUEUE else ""
     return f"""<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)}</title><style>{CSS}</style></head><body><div class="w">
 <h1>A1 mini <span>Print Helper</span></h1><p class="sub">Sends files from your 3D Prints page to the printer over Wi-Fi.</p>
-<nav><a class="btn ghost" href="/">Prints</a><a class="btn ghost" href="/status">Status</a><a class="btn ghost" href="/camera">Camera</a><a class="btn ghost" href="/timelapse">Timelapses</a><a class="btn ghost" href="/settings">Settings</a><a class="btn ghost" href="{SITE}" target="_blank">3D Prints page</a></nav>
+<nav><a class="btn ghost" href="/">Prints</a><a class="btn ghost" href="/queue">Queue{qn}</a><a class="btn ghost" href="/status">Status</a><a class="btn ghost" href="/camera">Camera</a><a class="btn ghost" href="/timelapse">Timelapses</a><a class="btn ghost" href="/settings">Settings</a><a class="btn ghost" href="{SITE}" target="_blank">3D Prints page</a></nav>
 {body}<p class="foot">Print Helper {VERSION} · <a href="/update">Check for updates</a></p></div></body></html>"""
 
 
@@ -609,6 +760,10 @@ def started_card(name, st):
             'reported printing yet. Check the printer screen.</p><p><a class="btn" href="/status">Check status</a></p></div>')
 
 
+def page_nav(html_text):
+    return html_text  # page() already fills in the queue count
+
+
 def home():
     s = load()
     warn = "" if s["printer_ip"] and s["access_code"] else '<div class="card"><span class="err">Set up the printer first:</span> open <a href="/settings">Settings</a>.</div>'
@@ -618,6 +773,7 @@ def home():
     except Exception as e:
         return page("Prints", warn + f'<div class="card err">Couldn\'t load your 3D Prints list: {html.escape(str(e))}</div>')
     out = [warn, '<div class="card"><small><b>Print now</b> copies the file and starts printing. '
+           '<b>Queue</b> lines it up to print after the current one. '
            '<b>Send</b> only puts it on the SD card. Make sure the plate is clear first.</small></div>']
     for p in data["projects"]:
         rows = []
@@ -625,13 +781,46 @@ def home():
             for kind, path in (pl.get("sd") or {}).items():
                 name = path.split("/")[-1]
                 q = urllib.parse.urlencode({"url": SITE + path, "name": name})
-                rows.append(f'<div class="row"><span>{html.escape(pl["label"])} <small>· {html.escape(kind)}</small></span>'
+                rows.append(f'<div class="row pr"><span>{html.escape(pl["label"])} <small>· {html.escape(kind)}</small></span>'
                             f'<span><a class="btn ghost" href="/send?{q}">Send</a> '
+                            f'<a class="btn ghost" href="/queue/add?{q}&amp;{urllib.parse.urlencode({"label": pl["label"] + " · " + kind})}">Queue</a> '
                             f'<a class="btn" href="/send?{q}&amp;print=1">Print now</a></span></div>')
         if rows:
             out.append(f'<div class="card"><h3>{html.escape(p["name"])}</h3>{"".join(rows)}</div>')
     out.append('<div class="card"><small>Parts without a Send button need slicing in Bambu Studio first.</small></div>')
     return page("Prints", "".join(out))
+
+
+def queue_page(msg=""):
+    st = STATUS
+    nxt = queue_next_ready()
+    if not QUEUE:
+        head = '<div class="card"><h3>Queue is empty</h3><small>Tap <b>Queue</b> on a part on the Prints page (or after a Send) to line it up.</small></div>'
+    elif printer_busy():
+        head = (f'<div class="card"><h3>Printing now</h3><p>{html.escape(st.get("text", ""))}</p>'
+                + (f'<p>Next up: <b>{html.escape(nxt["label"])}</b>. When this print finishes, take it off the plate and tap '
+                   '<b>Plate cleared, start next</b>.</p>' if nxt else "<p>Nothing is ready yet.</p>") + '</div>')
+    elif nxt:
+        done = st.get("state") == "FINISH"
+        head = ('<div class="card qnext">'
+                + (f'<p class="ok">{html.escape(st.get("text", ""))}. Take it off the plate first.</p>' if done else
+                   '<p>The printer is free. Make sure the plate is clear.</p>')
+                + f'<form method="post" action="/queue/next"><button class="big" type="submit">Plate cleared, start next: {html.escape(nxt["label"])}</button></form></div>')
+    else:
+        head = '<div class="card"><h3>Waiting for files</h3><small>Queued parts are still copying to the SD card.</small></div>'
+    rows = []
+    for i, it in enumerate(QUEUE):
+        pill = {"ready": '<span class="pill ok">Ready</span>', "copying": '<span class="pill">Copying…</span>',
+                "failed": '<span class="pill err">Problem</span>'}[it["state"]]
+        err = f'<br><small class="err">{html.escape(it["error"])}</small>' if it.get("error") else ""
+        f = lambda act, txt, cls="ghost": (f'<form method="post" action="/queue/{act}"><input type="hidden" name="id" value="{it["id"]}">'
+                                           f'<button class="{cls} sm" type="submit" aria-label="{txt}">{txt}</button></form>')
+        acts = (f("up", "↑") if i else "") + (f("down", "↓") if i < len(QUEUE) - 1 else "") \
+            + (f("retry", "Retry") if it["state"] == "failed" else "") + f("remove", "✕")
+        rows.append(f'<div class="row q"><span><b>{i + 1}.</b> {html.escape(it["label"])} {pill}{err}</span><span class="qa">{acts}</span></div>')
+    lst = f'<div class="card"><h3>In the queue ({len(QUEUE)})</h3>{"".join(rows)}</div>' if rows else ""
+    auto = '<script>setTimeout(()=>location.replace("/queue"),8000)</script>' if any(it["state"] == "copying" for it in QUEUE) or printer_busy() else ""
+    return page("Queue", msg + head + lst + auto)
 
 
 def settings_page(msg=""):
@@ -810,13 +999,24 @@ class H(BaseHTTPRequestHandler):
                 else:
                     pq = urllib.parse.urlencode({"name": name})
                     body = (f'<div class="card"><h3 class="ok">Sent {html.escape(name)}</h3><p>It\'s on the printer\'s SD card.</p>'
-                            f'<p><a class="btn" href="/print?{pq}">Print now</a></p>'
+                            f'<p><a class="btn" href="/print?{pq}">Print now</a> '
+                            f'<form method="post" action="/queue/add" style="display:inline"><input type="hidden" name="name" value="{html.escape(name)}">'
+                            '<button class="ghost" type="submit">Add to queue</button></form></p>'
                             '<small>Or start it on the printer screen (SD card files).</small></div>')
             except Exception as e:
                 log(f"Failed: {e}")
                 body = f'<div class="card"><h3 class="err">Didn\'t send</h3><p>{html.escape(str(e))}</p></div>'
             body += '<div class="card"><div class="log">' + html.escape("\n".join(LOG[:8])) + "</div></div>"
             return self._send(page("Send", body + NO_REPEAT))
+        if u.path == "/queue":
+            return self._send(page_nav(queue_page()))
+        if u.path == "/queue/add":
+            try:
+                it = queue_add(q.get("name", ""), q.get("label", ""), q.get("url") or None)
+                msg = f'<div class="card ok">Added <b>{html.escape(it["label"])}</b> to the queue.</div>'
+            except Exception as e:
+                msg = f'<div class="card err">{html.escape(str(e))}</div>'
+            return self._send(page_nav(queue_page(msg)).replace("</body>", '<script>history.replaceState(null,"","/queue")</script></body>'))
         if u.path == "/print":
             name = q.get("name", "")
             if not name.endswith(".gcode.3mf") or "/" in name or "\\" in name:
@@ -841,10 +1041,29 @@ class H(BaseHTTPRequestHandler):
                 log(f"Update failed: {e}")
                 body = f'<div class="card"><h3 class="err">Update failed</h3><p>{html.escape(str(e))}</p></div>'
             return self._send(page("Update", body))
-        if self.path != "/settings":
-            return self._send("", 404)
         n = int(self.headers.get("Content-Length", 0))
         f = dict(urllib.parse.parse_qsl(self.rfile.read(n).decode()))
+        if self.path.startswith("/queue/"):
+            act, msg = self.path[len("/queue/"):], ""
+            try:
+                if act == "add":
+                    it = queue_add(f.get("name", ""), f.get("label", ""), f.get("url") or None)
+                    msg = f'<div class="card ok">Added <b>{html.escape(it["label"])}</b> to the queue.</div>'
+                elif act == "remove": queue_remove(f.get("id", ""))
+                elif act == "up": queue_move(f.get("id", ""), -1)
+                elif act == "down": queue_move(f.get("id", ""), 1)
+                elif act == "retry": queue_retry(f.get("id", ""))
+                elif act == "next":
+                    it, st = queue_start_next()
+                    msg = started_card(it["name"], st)
+                else:
+                    return self._send("", 404)
+            except Exception as e:
+                msg = f'<div class="card err">{html.escape(str(e))}</div>'
+            # Post/Redirect/Get would lose the message; replace the URL so a reload can't repeat the action
+            return self._send(page_nav(queue_page(msg)).replace("</body>", '<script>history.replaceState(null,"","/queue")</script></body>'))
+        if self.path != "/settings":
+            return self._send("", 404)
         s = load()
         s.update(printer_ip=f.get("printer_ip", "").strip(), access_code=f.get("access_code", "").strip(),
                  serial=f.get("serial", "").strip().upper(), one_tap=("one_tap" in f))
@@ -916,7 +1135,7 @@ def run_gui(server, ip):
     root = tk.Tk()
     root.title(f"A1 mini Print Helper {VERSION}")
     root.configure(bg=BG)
-    root.geometry("520x680")
+    root.geometry("540x760")
     root.minsize(440, 480)
     F = "Segoe UI" if os.name == "nt" else "Helvetica"
     st = ttk.Style(root)
@@ -975,6 +1194,57 @@ def run_gui(server, ip):
         else:
             t = "Printer not set up yet. Click Settings."
         printer.configure(text=t, fg=INK if s["printer_ip"] else BAD)
+
+    # print queue
+    cq = card(root)
+    q_top = tk.Frame(cq, bg=PANEL); q_top.pack(fill="x", padx=12, pady=(10, 4))
+    q_msg = tk.Label(q_top, text="", font=(F, 10), fg=INK, bg=PANEL, anchor="w", justify="left", wraplength=360)
+    q_msg.pack(side="left", fill="x", expand=True)
+    q_view = ttk.Button(q_top, text="Queue", style="G.TButton",
+                        command=lambda: webbrowser.open(f"http://localhost:{PORT}/queue"))
+    q_view.pack(side="right")
+    q_row = tk.Frame(cq, bg=PANEL); q_row.pack(fill="x", padx=12, pady=(0, 8))
+    q_btn = ttk.Button(q_row, text="Plate cleared, start next", style="A.TButton")
+    qstate = {"note": "", "until": 0, "busy": False}
+    def start_next():
+        qstate["busy"] = True; q_btn.state(["disabled"])
+        qstate["note"], qstate["until"] = "Starting the next print…", time.time() + 120
+        def work():
+            try:
+                it, st = queue_start_next()
+                note = (f"✓ Confirmed: printing {it['label']}" if st.get("confirmed")
+                        else f"Sent the start command for {it['label']}. Check the printer screen.")
+            except Exception as e:
+                note = f"Didn't start: {e}"
+            def done():
+                qstate.update(note=note, until=time.time() + 30, busy=False); q_btn.state(["!disabled"])
+            root.after(0, done)
+        threading.Thread(target=work, daemon=True).start()
+    q_btn.configure(command=start_next)
+    def show_queue():
+        nxt = queue_next_ready()
+        n = len(QUEUE)
+        if qstate["note"] and time.time() < qstate["until"]:
+            txt, col = qstate["note"], INK
+        elif not n:
+            txt, col = "Queue: empty. Tap Queue on a part to line it up.", MUTED
+        elif printer_busy():
+            txt, col = f"Queue: {n} waiting." + (f" Next: {nxt['label']}" if nxt else ""), INK
+        elif nxt:
+            done = STATUS.get("state") == "FINISH"
+            txt = (f"Print finished. Take it off the plate, then start: {nxt['label']}" if done
+                   else f"Queue: {n} waiting. Plate clear? Next: {nxt['label']}")
+            col = ACCENT
+        else:
+            txt, col = f"Queue: {n} waiting (copying to the SD card…)", MUTED
+        q_msg.configure(text=txt, fg=col)
+        show_btn = bool(nxt) and not printer_busy() and STATUS.get("ok") and not qstate["busy"]
+        if show_btn and not q_btn.winfo_ismapped():
+            q_btn.pack(fill="x")
+        elif not show_btn and q_btn.winfo_ismapped() and not qstate["busy"]:
+            q_btn.pack_forget()
+        root.after(1000, show_queue)
+    show_queue()
 
     # iPhone access (Windows Firewall)
     cfw = card(root)

@@ -30,3 +30,9 @@ The **Print Helper window** shows its version, the address to open on your iPhon
 
 These need the printer in LAN Only + Developer Mode and the serial number in Settings.
 
+## Print queue
+- Tap **Queue** on parts (on the Prints page, or **Add to queue** after a Send) to line them up. Each one is copied to the SD card right away.
+- The **Queue** page shows the order: move parts up or down, remove them, or retry one that didn't copy.
+- When a print finishes, take it off the plate, then tap **Plate cleared, start next** on the iPhone page or in the app window. The next print starts with the same ✓ confirmation as Print now.
+- The helper never starts the next print by itself: the A1 mini can't clear its own plate. The queue is saved in `queue.json`, so it survives restarts and updates.
+
