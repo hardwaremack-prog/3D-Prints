@@ -286,19 +286,19 @@
       "plates": [
         {
           "label": "Full case: base + lid + jig",
-          "path": "tidbit-stacked-screen/plates/Tidbit-Stacked-Case-Full-v3.1.3mf",
+          "path": "tidbit-stacked-screen/plates/Tidbit-Stacked-Case-Full-v3.2.3mf",
           "sd": {
-            "PLA": "tidbit-stacked-screen/print-ready/Tidbit-Stacked-Case-Full-v3.1-PLA-A1mini.gcode.3mf",
-            "PETG": "tidbit-stacked-screen/print-ready/Tidbit-Stacked-Case-Full-v3.1-PETG-A1mini.gcode.3mf"
+            "PLA": "tidbit-stacked-screen/print-ready/Tidbit-Stacked-Case-Full-v3.2-PLA-A1mini.gcode.3mf",
+            "PETG": "tidbit-stacked-screen/print-ready/Tidbit-Stacked-Case-Full-v3.2-PETG-A1mini.gcode.3mf"
           },
-          "note": "~47-56 min, 21 g"
+          "note": "~47-57 min, 21 g"
         },
         {
           "label": "Kit: lid + jig + pin-trim gauge (keep your base)",
-          "path": "tidbit-stacked-screen/plates/Tidbit-Stacked-Screen-Kit-v3.1.3mf",
+          "path": "tidbit-stacked-screen/plates/Tidbit-Stacked-Screen-Kit-v3.2.3mf",
           "sd": {
-            "PLA": "tidbit-stacked-screen/print-ready/Tidbit-Stacked-Screen-Kit-v3.1-PLA-A1mini.gcode.3mf",
-            "PETG": "tidbit-stacked-screen/print-ready/Tidbit-Stacked-Screen-Kit-v3.1-PETG-A1mini.gcode.3mf"
+            "PLA": "tidbit-stacked-screen/print-ready/Tidbit-Stacked-Screen-Kit-v3.2-PLA-A1mini.gcode.3mf",
+            "PETG": "tidbit-stacked-screen/print-ready/Tidbit-Stacked-Screen-Kit-v3.2-PETG-A1mini.gcode.3mf"
           },
           "note": "~24-29 min, 9 g"
         },
@@ -344,14 +344,24 @@
         {
           "label": "Cutaway: can pocket (PNG)",
           "path": "tidbit-stacked-screen/images/section-can-pocket.png"
+        },
+        {
+          "label": "Cutaway: lid button rods (PNG)",
+          "path": "tidbit-stacked-screen/images/section-button-rods.png"
         }
       ],
       "changes": [
         {
           "date": "2026-12-12",
+          "time": "2026-12-12T21:20-05:00",
+          "version": "v3.2",
+          "text": "Lid button rods made stronger after the reset (EN) rod snapped: 2.2 mm thick instead of 1.6, with a brace that widens to 6 mm where the rod meets the button flap. Lid only; base and jig unchanged."
+        },
+        {
+          "date": "2026-12-12",
           "time": "2026-12-12T21:12-05:00",
           "version": "v3.1",
-          "text": "Added a full-case plate (base + lid + jig). Button levers are thicker (1.0 mm, was 0.8) with a tapered 2 mm root after the EN lever snapped; gap over the buttons unchanged. Jig fit confirmed OK on the board."
+          "text": "Added a full-case plate (base + lid + jig). Jig button levers made thicker (1.0 mm, was 0.8) with a tapered 2 mm root; gap over the buttons unchanged. Jig fit confirmed OK on the board."
         },
         {
           "date": "2026-12-12",
@@ -1409,5 +1419,5 @@
     }
   ],
   "missing": [],
-  "updated_time": "2026-12-12T21:12-05:00"
+  "updated_time": "2026-12-12T21:20-05:00"
 }

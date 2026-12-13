@@ -33,7 +33,7 @@ zs  = 3.15           # pocket ceiling over the ESP32 module can (what the jig si
 zu  = 3.30           # pocket ceiling over the USB-C shell
 zp  = 2.75           # pocket ceiling over pin solder joints and the chip area
 zf  = H - 1.8        # floor under the screen: 1.8 mm room for the parts on its back
-LEV = 1.0            # lever thickness (v3.1: was 0.8, EN lever snapped)
+LEV = 1.0            # lever thickness (v3.1: was 0.8)
 CAN = (28.0, 46.3, YC-8.7, YC+8.6)          # module shield can, measured from your photo
 JX0, JX1, JY0, JY1 = 6.4, CAN[1]+1.4, 2.65, OL_Y1+0.95
 ZH  = H + T_OL + 0.1                        # underside of the screen hooks
@@ -124,8 +124,12 @@ for nm,(y0,y1,side) in flaps.items():
         cuts=[box(fx0-sl,fx0,y0-sl,y1,CE-0.1,TOP+0.1), box(fx1,fx1+sl,y0-sl,y1,CE-0.1,TOP+0.1), box(fx0-sl,fx1+sl,y0-sl,y0,CE-0.1,TOP+0.1)]
     for c in cuts: lid = lid - c
     lid = lid - box(fx0, fx1, y0 if side=='lo' else y0, y1, CE-0.1, CE+0.6)   # thin the flap to 1.0 mm
-    px = 5.6                     # just outside the screen edge, over the lever tip
-    lid = lid + cyl(px, by, TIP, CE+0.7, 1.6)
+    px = 5.4                     # just outside the screen edge, over the lever tip
+    # v3.2: rod was 1.6 mm and snapped at a layer line; now 2.2 mm with a cone flaring to 3.4 mm at the button
+    lid = lid + cyl(px, by, TIP, CE+0.7, 2.2)
+    # gusset along the flap (the flap is long in y but only 3.7 mm wide in x): 6 mm wide at the root, 3 mm tall
+    gus = prism_xz([(by-3.0, CE+0.01), (by, CE-3.0), (by+3.0, CE+0.01)], -(px+1.1), -(px-1.1)).rotate([0,0,90])
+    lid = lid + gus
     # finger dimple
     lid = lid - mf.Manifold.sphere(2.2, 40).translate([px, by, TOP+1.85])
 lid_base = lid
