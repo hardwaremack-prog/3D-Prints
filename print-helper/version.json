@@ -1,4 +1,4 @@
 {
-  "version": "2.3.0",
-  "notes": "Fix iPhone access button: lets the iPhone through Windows Firewall."
+  "version": "2.3.1",
+  "notes": "Activity shows when a copy finishes. iPhone access check notices when your phone is already getting through."
 }

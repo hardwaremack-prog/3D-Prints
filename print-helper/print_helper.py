@@ -18,7 +18,7 @@ settings.json next to this file and are kept when it updates itself.
 import html, io, json, os, socket, ssl, ftplib, subprocess, sys, threading, time, urllib.parse, urllib.request, zipfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-VERSION = "2.3.0"
+VERSION = "2.3.1"
 PORT = 8800
 SITE = "https://hardwaremack-prog.github.io/3D-Prints/"
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -370,7 +370,9 @@ def send(url, name, print_now=False):
     with urllib.request.urlopen(url, timeout=120) as r:
         data = r.read()
     log(f"Copying {name} to the printer ({len(data)//1024} KB)")
+    t0 = time.time()
     upload(s, name, data)
+    log(f"Copied {name} to the SD card ({time.time() - t0:.0f} s)")
     if print_now or s["one_tap"]:
         log(f"Starting {name}")
         return start_print(s, name)
@@ -657,7 +659,13 @@ class H(BaseHTTPRequestHandler):
     def log_message(self, *a):
         pass
 
+    def _note_visitor(self):
+        ip = self.client_address[0]
+        if not ip.startswith("127.") and ip not in ("::1", lan_ip()):
+            LAST_REMOTE.update(ip=ip, time=time.time())
+
     def do_GET(self):
+        self._note_visitor()
         u = urllib.parse.urlparse(self.path)
         q = dict(urllib.parse.parse_qsl(u.query))
         if u.path == "/":
@@ -852,6 +860,7 @@ def lan_ip():
 
 # ---------- Windows Firewall: let the iPhone reach the helper ----------
 FW_RULE = "A1 mini Print Helper"
+LAST_REMOTE = {}          # {"ip", "time"}: last visit from another device (proves the firewall lets it in)
 NO_WINDOW = 0x08000000
 
 
@@ -866,6 +875,8 @@ def _run(args, timeout=15):
 
 def iphone_access():
     """(ok, text) - whether other devices can reach port 8800 through Windows Firewall."""
+    if LAST_REMOTE:
+        return True, f"iPhone access: working (last visit from {LAST_REMOTE['ip']} at {time.strftime('%H:%M', time.localtime(LAST_REMOTE['time']))})"
     if os.name != "nt":
         return True, "iPhone access: OK"
     code, out = _run(["netsh", "advfirewall", "firewall", "show", "rule", f"name={FW_RULE}"])
@@ -974,7 +985,9 @@ def run_gui(server, ip):
             def done():
                 fw_msg.configure(text=txt, fg=GOOD if ok else ACCENT)
                 if ok: fw_btn.pack_forget()
-                else: fw_btn.pack(side="right")
+                else:
+                    fw_btn.pack(side="right")
+                    root.after(30000, check_fw)
             root.after(0, done)
         threading.Thread(target=work, daemon=True).start()
     def do_fix():
