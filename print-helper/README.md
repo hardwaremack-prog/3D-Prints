@@ -21,3 +21,12 @@ The helper must be running (leave its window open) and the iPhone must be on you
 The **Print Helper window** shows its version, the address to open on your iPhone, recent activity and an **Update** button (also on the iPhone page: "Check for updates" at the bottom). Updates keep your printer settings.
 
 **Print now** copies the file and starts printing in one tap. It needs the serial number in Settings and the printer in LAN Only + Developer Mode, which turns off Bambu Handy and the cloud.
+
+## Status, camera and timelapses
+- **Print now** waits until the printer itself reports it's getting ready or printing, then shows **✓ Confirmed**.
+- **Status** shows what the printer is doing, % done, time left, layer and temperatures (refreshes every 10 s).
+- **Camera** shows the printer camera live.
+- **Timelapses**: while the helper is running it saves one camera picture per layer of every print and plays them back as a timelapse on your iPhone. They're kept in the `timelapses` folder next to the helper (the newest 30). The printer's own timelapse videos (.avi) can be downloaded from the same page.
+
+These need the printer in LAN Only + Developer Mode and the serial number in Settings.
+

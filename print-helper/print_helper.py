@@ -18,7 +18,7 @@ settings.json next to this file and are kept when it updates itself.
 import html, io, json, os, socket, ssl, ftplib, subprocess, sys, threading, time, urllib.parse, urllib.request, zipfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-VERSION = "2.0.0"
+VERSION = "2.2.0"
 PORT = 8800
 SITE = "https://hardwaremack-prog.github.io/3D-Prints/"
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -214,64 +214,150 @@ def upload(s, name, data):
         raise RuntimeError(f"The printer stopped answering and only has {got or 0} of {len(data)} bytes. Try again.")
 
 
+STATE_TEXT = {"IDLE": "Idle", "PREPARE": "Getting ready (heating and leveling)", "SLICING": "Getting the file ready",
+              "RUNNING": "Printing", "PAUSE": "Paused", "FINISH": "Finished", "FAILED": "Failed"}
+
+
+class PrinterLink:
+    """MQTT connection to the printer (needs LAN Only + Developer Mode). Keeps the latest printer status."""
+    def __init__(self, s):
+        import paho.mqtt.client as mqtt
+        self.serial = s["serial"].strip().upper()           # topics are case-sensitive; iPhones often type lowercase
+        if not self.serial:
+            raise RuntimeError("This needs the printer's serial number. Add it in Settings (printer screen: Settings > Device).")
+        self.state, self.answer = {}, None
+        self.ready, self.heard, self.answered, self.changed = (threading.Event() for _ in range(4))
+        c = self.c = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
+        c.username_pw_set("bblp", s["access_code"])
+        c.tls_set_context(printer_ctx())
+        def on_connect(client, userdata, flags, reason, props=None):
+            self.rc = reason
+            if not getattr(reason, "is_failure", False):
+                client.subscribe(f"device/{self.serial}/report", qos=0)
+            self.ready.set()
+        def on_message(client, userdata, msg):
+            try:
+                pr = json.loads(msg.payload).get("print", {})
+            except Exception:
+                pr = {}
+            self.heard.set()
+            if pr.get("command") == "project_file" and pr.get("result"):
+                self.answer = pr; self.answered.set()
+            elif pr.get("command") in ("push_status", None):
+                self.state.update({k: v for k, v in pr.items() if k != "command"})
+                self.changed.set()
+        c.on_connect, c.on_message = on_connect, on_message
+        try:
+            c.connect(s["printer_ip"], 8883, 30)
+        except OSError as e:
+            raise RuntimeError(f"Couldn't reach the printer ({e}). Check that LAN Only Mode and Developer Mode are on.")
+        c.loop_start()
+        if not self.ready.wait(15):
+            self.close()
+            raise RuntimeError("The printer didn't answer. Is Developer Mode on (Settings > LAN Only Mode)?")
+        if getattr(self.rc, "is_failure", False) or self.rc != 0:
+            self.close()
+            raise RuntimeError(f"The printer refused the connection ({self.rc}). Check the access code and that Developer Mode is on.")
+        time.sleep(0.3)
+
+    def request(self, obj, qos=0):
+        return self.c.publish(f"device/{self.serial}/request", json.dumps(obj), qos=qos)
+
+    def pushall(self):
+        self.request({"pushing": {"sequence_id": "0", "command": "pushall"}})
+
+    def wait_state(self, timeout):
+        end = time.time() + timeout
+        while "gcode_state" not in self.state and time.time() < end:
+            self.changed.wait(0.5); self.changed.clear()
+        return dict(self.state)
+
+    def close(self):
+        try: self.c.loop_stop(); self.c.disconnect()
+        except Exception: pass
+
+    def never_heard(self):
+        return RuntimeError(f"The printer never answered on serial {self.serial}. Check the serial number in Settings "
+                            "(printer screen: Settings > Device > Printer SN) and that Developer Mode is on.")
+
+
+def printer_status(s, timeout=8):
+    if STATUS.get("ok") and time.time() - STATUS.get("time", 0) < 20:
+        return dict(STATUS["raw"])                  # the monitor is connected: use its fresh status
+    link = PrinterLink(s)
+    try:
+        link.pushall()
+        st = link.wait_state(timeout)
+        if not link.heard.is_set():
+            raise link.never_heard()
+        return st
+    finally:
+        link.close()
+
+
+def describe(st):
+    """One line like: Printing Star-Topper · 34% · 52 min left · layer 40 of 210"""
+    state = st.get("gcode_state", "")
+    parts = [STATE_TEXT.get(state, state.title() or "Unknown")]
+    name = st.get("subtask_name")
+    if name and state not in ("IDLE", ""):
+        parts[0] += f" {name}"
+    if state in ("RUNNING", "PAUSE", "PREPARE"):
+        if st.get("mc_percent") not in (None, ""):
+            parts.append(f"{st['mc_percent']}%")
+        rem = st.get("mc_remaining_time")
+        if rem not in (None, "", 0):
+            h, m = divmod(int(rem), 60)
+            parts.append((f"{h} h {m} min" if h else f"{m} min") + " left")
+        if st.get("total_layer_num"):
+            parts.append(f"layer {st.get('layer_num', 0)} of {st['total_layer_num']}")
+    return " · ".join(parts)
+
+
 def start_print(s, name):
-    import paho.mqtt.client as mqtt          # only needed for one-tap mode
+    """Start a file that is on the SD card, then wait until the printer reports it is really printing.
+    Returns the printer status, with "confirmed" True/False."""
+    task = name.replace(".gcode.3mf", "")
     payload = {"print": {
         "sequence_id": "0", "command": "project_file", "param": "Metadata/plate_1.gcode",
         "project_id": "0", "profile_id": "0", "task_id": "0", "subtask_id": "0",
-        "subtask_name": name.replace(".gcode.3mf", ""), "url": f"ftp:///{name}",
+        "subtask_name": task, "url": f"ftp:///{name}",
         "md5": "", "timelapse": True, "bed_type": "auto", "bed_levelling": True,
         "flow_cali": False, "vibration_cali": True, "layer_inspect": False, "use_ams": False}}
-    serial = s["serial"].strip().upper()           # topics are case-sensitive; iPhones often type lowercase
-    if not serial:
-        raise RuntimeError("Print now needs the printer's serial number. Add it in Settings (printer screen: Settings > Device).")
-    c = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
-    c.username_pw_set("bblp", s["access_code"])
-    c.tls_set_context(printer_ctx())
-    ready, heard, result = threading.Event(), threading.Event(), {}
-    def on_connect(client, userdata, flags, reason, props=None):
-        result["rc"] = reason
-        if not getattr(reason, "is_failure", False):
-            client.subscribe(f"device/{serial}/report", qos=0)
-        ready.set()
-    def on_message(client, userdata, msg):
-        try:
-            pr = json.loads(msg.payload).get("print", {})
-        except Exception:
-            pr = {}
-        result["heard"] = True
-        if pr.get("command") == "project_file" and pr.get("result"):
-            result["answer"] = pr
-            heard.set()
-    c.on_connect = on_connect
-    c.on_message = on_message
+    link = PrinterLink(s)
     try:
-        c.connect(s["printer_ip"], 8883, 30)
-    except OSError as e:
-        raise RuntimeError(f"Couldn't reach the printer to start the print ({e}). Check that LAN Only Mode and Developer Mode are on.")
-    c.loop_start()
-    try:
-        if not ready.wait(15):
-            raise RuntimeError("The printer didn't answer the print command. Is Developer Mode on (Settings > LAN Only Mode)?")
-        if getattr(result["rc"], "is_failure", False) or result["rc"] != 0:
-            raise RuntimeError(f"The printer refused the print command ({result['rc']}). Check the access code and that Developer Mode is on.")
-        time.sleep(0.5)
-        c.publish(f"device/{serial}/request", json.dumps({"pushing": {"sequence_id": "0", "command": "pushall"}}), qos=0)
-        info = c.publish(f"device/{serial}/request", json.dumps(payload), qos=1)
+        link.pushall()
+        before = link.wait_state(5)
+        if before.get("gcode_state") in ("RUNNING", "PREPARE", "PAUSE"):
+            raise RuntimeError(f"The printer is busy: {describe(before)}. Wait for it to finish first.")
+        info = link.request(payload, qos=1)
         info.wait_for_publish(10)
         if not info.is_published():
             raise RuntimeError("The print command didn't go through. Check the serial number in Settings.")
-        heard.wait(15)
-        ans = result.get("answer")
+        link.answered.wait(15)
+        ans = link.answer
         if ans and str(ans.get("result")).lower() not in ("success", "ok"):
             why = ans.get("reason") or ans.get("result")
             raise RuntimeError(f"The printer said no to the print ({why}). Check the plate is clear and the printer is idle.")
-        if not result.get("heard"):
-            raise RuntimeError(f"The printer never answered on serial {serial}. Check the serial number in Settings "
-                               "(printer screen: Settings > Device > Printer SN) and that Developer Mode is on.")
+        if not link.heard.is_set():
+            raise link.never_heard()
+        # verification: the printer itself must report this job getting ready or printing
+        log(f"Waiting for the printer to confirm {task}")
+        end = time.time() + 60
+        while time.time() < end:
+            st = link.state
+            if st.get("gcode_state") in ("PREPARE", "RUNNING", "SLICING") and st.get("subtask_name", task) == task:
+                log(f"Confirmed: {describe(st)}")
+                return {**st, "confirmed": True}
+            if st.get("gcode_state") == "FAILED" and st.get("subtask_name") == task:
+                raise RuntimeError(f"The printer started and then stopped with an error (code {st.get('print_error', '?')}). Check the printer screen.")
+            link.changed.wait(2); link.changed.clear()
+            if int(end - time.time()) % 10 == 0:
+                link.pushall()
+        log("The printer accepted the job but hasn't reported printing yet")
+        return {**link.state, "confirmed": False}
     finally:
-        c.loop_stop()
-        c.disconnect()
+        link.close()
 
 
 def send(url, name, print_now=False):
@@ -287,12 +373,189 @@ def send(url, name, print_now=False):
     upload(s, name, data)
     if print_now or s["one_tap"]:
         log(f"Starting {name}")
-        start_print(s, name)
-        return "started"
+        return start_print(s, name)
     return "copied"
 
 
 # ---------- pages ----------
+# ---------- camera (A1 / A1 mini / P1: JPEG stream on port 6000) ----------
+def camera_frame(s, timeout=10):
+    """One JPEG from the printer's camera."""
+    import struct
+    raw = socket.create_connection((s["printer_ip"], 6000), timeout=timeout)
+    try:
+        so = printer_ctx().wrap_socket(raw, server_hostname=s["printer_ip"])
+        auth = struct.pack("<IIII", 0x40, 0x3000, 0, 0) + b"bblp".ljust(32, b"\0") + s["access_code"].encode().ljust(32, b"\0")
+        so.sendall(auth)
+        def read(n):
+            buf = b""
+            while len(buf) < n:
+                chunk = so.recv(n - len(buf))
+                if not chunk:
+                    raise RuntimeError("The camera closed the connection. Is LAN Only Mode on?")
+                buf += chunk
+            return buf
+        for _ in range(5):
+            size = struct.unpack("<I", read(16)[:4])[0]
+            if not 0 < size < 5_000_000:
+                raise RuntimeError("The camera sent something unexpected.")
+            img = read(size)
+            if img[:2] == b"\xff\xd8":
+                return img
+        raise RuntimeError("The camera didn't send a picture.")
+    finally:
+        try: raw.close()
+        except Exception: pass
+
+
+# ---------- printer monitor: keeps the latest status, records timelapses ----------
+TL_DIR = os.path.join(HERE, "timelapses")
+STATUS = {"text": "", "state": "", "raw": {}, "ok": False, "time": 0}
+
+
+def safe_id(t):
+    return "".join(ch if ch.isalnum() or ch in "-_." else "-" for ch in t)[:80].strip(".-") or "print"
+
+
+def monitor():
+    """Stays connected to the printer: keeps STATUS fresh and saves a camera frame at every layer change."""
+    rec = None
+    link, link_key, last_push = None, None, 0
+
+    def grab():
+        try:
+            img = camera_frame(s)
+            rec["n"] += 1
+            with open(os.path.join(rec["dir"], f"{rec['n']:05d}.jpg"), "wb") as f:
+                f.write(img)
+            rec["last"] = time.time()
+        except Exception as e:
+            if rec["n"] == 0 and not rec.get("warned"):
+                log(f"Timelapse: couldn't get a camera picture ({e})"); rec["warned"] = True
+
+    while True:
+        s = load()
+        key = (s["printer_ip"], s["access_code"], s["serial"].upper())
+        if not all(key):
+            if link: link.close(); link = None
+            STATUS.update(text="add the serial number in Settings to see it here", state="", ok=False, time=time.time())
+            time.sleep(5); continue
+        try:
+            if link is None or key != link_key or not link.c.is_connected():
+                if link: link.close()
+                link, link_key = PrinterLink(s), key
+                link.pushall(); last_push = time.time()
+                link.wait_state(8)
+                if not link.heard.is_set():
+                    raise link.never_heard()
+            link.changed.wait(3); link.changed.clear()
+            if time.time() - last_push > 60:
+                link.pushall(); last_push = time.time()
+            st = dict(link.state)
+            if "gcode_state" not in st:
+                continue
+            state = st["gcode_state"]
+            STATUS.update(text=describe(st), state=state, raw=st, ok=True, time=time.time())
+            if state == "RUNNING":
+                task = st.get("subtask_name") or "print"
+                if rec is None or rec["task"] != task:
+                    d = os.path.join(TL_DIR, time.strftime("%Y-%m-%d_%H%M_") + safe_id(task))
+                    os.makedirs(d, exist_ok=True)
+                    with open(os.path.join(d, "info.json"), "w") as f:
+                        json.dump({"task": task, "started": time.strftime("%Y-%m-%d %H:%M")}, f)
+                    rec = {"dir": d, "task": task, "layer": None, "last": 0, "n": 0}
+                    log(f"Recording timelapse for {task}")
+                layer = st.get("layer_num")
+                if (layer is not None and layer != rec["layer"]) or (layer is None and time.time() - rec["last"] > 30):
+                    rec["layer"] = layer
+                    grab()
+            elif rec is not None and state in ("FINISH", "FAILED", "IDLE"):
+                if state == "FINISH":
+                    time.sleep(3); grab()          # the finished part
+                log(f"Timelapse saved: {rec['task']} ({rec['n']} frames)")
+                rec = None
+                prune_timelapses()
+        except Exception as e:
+            if link: link.close()
+            link = None
+            STATUS.update(text="can't reach the printer right now", state="", ok=False, time=time.time())
+            time.sleep(15)
+
+
+def prune_timelapses(keep=30):
+    try:
+        ds = sorted(d for d in os.listdir(TL_DIR) if os.path.isdir(os.path.join(TL_DIR, d)))
+        import shutil
+        for d in ds[:-keep]:
+            shutil.rmtree(os.path.join(TL_DIR, d), ignore_errors=True)
+    except Exception:
+        pass
+
+
+def timelapses():
+    out = []
+    if not os.path.isdir(TL_DIR):
+        return out
+    for d in sorted(os.listdir(TL_DIR), reverse=True):
+        full = os.path.join(TL_DIR, d)
+        if not os.path.isdir(full):
+            continue
+        frames = sorted(f for f in os.listdir(full) if f.endswith(".jpg"))
+        try:
+            info = json.load(open(os.path.join(full, "info.json")))
+        except Exception:
+            info = {"task": d, "started": ""}
+        out.append({"id": d, "frames": frames, **info})
+    return out
+
+
+def sd_timelapses(s):
+    """Timelapse videos the printer itself saved on its SD card."""
+    ftp = printer_ftp(s, 15)
+    try:
+        items = []
+        for folder in ("/timelapse", "/timelapse/video"):
+            try:
+                for name, facts in ftp.mlsd(folder):
+                    if name.lower().endswith((".avi", ".mp4")):
+                        items.append((f"{folder}/{name}", int(facts.get("size", 0))))
+            except Exception:
+                try:
+                    for name in ftp.nlst(folder):
+                        if name.lower().endswith((".avi", ".mp4")):
+                            items.append((name if name.startswith("/") else f"{folder}/{name}", 0))
+                except Exception:
+                    pass
+        return sorted(set(items), reverse=True)
+    finally:
+        try: ftp.quit()
+        except Exception: pass
+
+
+def sd_download(s, path, out):
+    """Stream a file from the printer's SD card into `out` (no TLS goodbye wait, see upload())."""
+    ftp = printer_ftp(s, 30)
+    try:
+        ftp.voidcmd("TYPE I")
+        conn = ftp.transfercmd(f"RETR {path}")
+        try:
+            while True:
+                try:
+                    chunk = conn.recv(65536)
+                except (ssl.SSLZeroReturnError, ssl.SSLEOFError):
+                    break
+                if not chunk:
+                    break
+                out.write(chunk)
+        finally:
+            conn.close()
+        try: ftp.voidresp()
+        except Exception: pass
+    finally:
+        try: ftp.quit()
+        except Exception: pass
+
+
 CSS = """
 :root{--bg:#f4f1ea;--panel:#fffdf8;--ink:#1f1d1a;--muted:#6b665d;--line:#e2dccf;--accent:#e2572b;--good:#2f8f5b;--bad:#c0392b}
 @media (prefers-color-scheme:dark){:root{--bg:#16150f;--panel:#201e18;--ink:#f1ede4;--muted:#a49d8f;--line:#34312a;--accent:#ff7a4a;--good:#5fca8c;--bad:#ff7b6b}}
@@ -311,6 +574,12 @@ input[type=text],input[type=password]{width:100%;font:inherit;padding:10px;borde
 .ok{color:var(--good);font-weight:600}.err{color:var(--bad);font-weight:600}
 .log{font:12px/1.5 ui-monospace,monospace;color:var(--muted);white-space:pre-wrap}
 nav{display:flex;gap:8px;margin:0 0 16px}
+.cam{display:block;width:100%;border-radius:10px;background:#000;margin:10px 0;min-height:120px;object-fit:contain}
+input[type=range]{width:100%}.tlbar{display:flex;gap:6px;flex-wrap:wrap}
+a.tl{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px;margin:0 0 10px;color:inherit;text-decoration:none}
+a.tl img{width:110px;height:72px;object-fit:cover;border-radius:8px;background:#000}a.tl span{display:flex;flex-direction:column}a.tl small{color:var(--muted)}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:10px 0 4px}.bar i{display:block;height:100%;background:var(--accent)}
+nav{flex-wrap:wrap}
 .foot{color:var(--muted);font-size:13px;text-align:center;margin-top:24px}.foot a{color:inherit}
 """
 
@@ -319,8 +588,17 @@ def page(title, body):
     return f"""<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)}</title><style>{CSS}</style></head><body><div class="w">
 <h1>A1 mini <span>Print Helper</span></h1><p class="sub">Sends files from your 3D Prints page to the printer over Wi-Fi.</p>
-<nav><a class="btn ghost" href="/">Prints</a><a class="btn ghost" href="/settings">Settings</a><a class="btn ghost" href="{SITE}" target="_blank">3D Prints page</a></nav>
+<nav><a class="btn ghost" href="/">Prints</a><a class="btn ghost" href="/status">Status</a><a class="btn ghost" href="/camera">Camera</a><a class="btn ghost" href="/timelapse">Timelapses</a><a class="btn ghost" href="/settings">Settings</a><a class="btn ghost" href="{SITE}" target="_blank">3D Prints page</a></nav>
 {body}<p class="foot">Print Helper {VERSION} · <a href="/update">Check for updates</a></p></div></body></html>"""
+
+
+def started_card(name, st):
+    if st.get("confirmed"):
+        return (f'<div class="card"><h3 class="ok">✓ Confirmed: printing {html.escape(name.replace(".gcode.3mf", ""))}</h3>'
+                f'<p>The printer reports: <b>{html.escape(describe(st))}</b>.</p>'
+                '<p><a class="btn" href="/status">Watch progress</a></p></div>')
+    return (f'<div class="card"><h3>Sent the start command</h3><p>The printer accepted {html.escape(name)} but hasn\'t '
+            'reported printing yet. Check the printer screen.</p><p><a class="btn" href="/status">Check status</a></p></div>')
 
 
 def home():
@@ -393,6 +671,110 @@ class H(BaseHTTPRequestHandler):
             except Exception as e:
                 msg = f'<div class="card"><span class="err">Couldn\'t reach the printer:</span> {html.escape(str(e))}</div>'
             return self._send(settings_page(msg))
+        if u.path == "/camera.jpg":
+            try:
+                img = camera_frame(load())
+            except Exception as e:
+                return self._send(str(e), 502)
+            self.send_response(200)
+            self.send_header("Content-Type", "image/jpeg"); self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(img))); self.end_headers()
+            return self.wfile.write(img)
+        if u.path == "/camera":
+            body = ('<div class="card"><h3>Live camera</h3><img id="cam" class="cam" alt="Printer camera">'
+                    '<p id="camerr" class="err" hidden></p><small id="camst">Connecting…</small></div>'
+                    '<script>const im=document.getElementById("cam"),er=document.getElementById("camerr"),st=document.getElementById("camst");'
+                    'function next(){const u=new Image();u.onload=()=>{im.src=u.src;er.hidden=true;st.textContent="Live · "+new Date().toLocaleTimeString();setTimeout(next,1000)};'
+                    'u.onerror=()=>{er.hidden=false;er.textContent="Couldn\'t get a picture. The camera works when the printer is in LAN Only Mode.";setTimeout(next,4000)};'
+                    'u.src="/camera.jpg?t="+Date.now()}next()</script>')
+            return self._send(page("Camera", body))
+        if u.path == "/timelapse":
+            cards = []
+            for t in timelapses():
+                if not t["frames"]:
+                    continue
+                first = urllib.parse.quote(t["id"]) + "/" + t["frames"][-1]
+                cards.append(f'<a class="tl" href="/timelapse/{urllib.parse.quote(t["id"])}"><img src="/tl/{first}" alt="">'
+                             f'<span><b>{html.escape(t["task"])}</b><small>{html.escape(t["started"])} · {len(t["frames"])} frames</small></span></a>')
+            body = ('<div class="card"><h3>Timelapses</h3><small>Recorded by the helper: one camera picture per layer while printing.</small></div>'
+                    + ("".join(cards) or '<div class="card"><small>None yet. The next print gets recorded automatically while this helper is running.</small></div>')
+                    + '<div class="card"><h3>On the printer\'s SD card</h3><p><a class="btn ghost" href="/timelapse/sd">Show the printer\'s own timelapse videos</a></p>'
+                      '<small>Those are .avi files: download them to the PC and play them in VLC or the Windows Media Player.</small></div>')
+            return self._send(page("Timelapses", body))
+        if u.path == "/timelapse/sd":
+            try:
+                vids = sd_timelapses(load())
+                rows = "".join(f'<div class="row"><span>{html.escape(pth.split("/")[-1])} <small>{(sz // 1048576) or "<1"} MB</small></span>'
+                               f'<span><a class="btn ghost" href="/sdfile?{urllib.parse.urlencode({"path": pth})}" download>Download</a></span></div>'
+                               for pth, sz in vids)
+                body = f'<div class="card"><h3>Printer timelapse videos</h3>{rows or "<small>No timelapse videos on the SD card.</small>"}</div>'
+            except Exception as e:
+                body = f'<div class="card"><h3 class="err">Couldn\'t read the SD card</h3><p>{html.escape(str(e))}</p></div>'
+            return self._send(page("Printer timelapses", body))
+        if u.path.startswith("/timelapse/"):
+            tid = urllib.parse.unquote(u.path[len("/timelapse/"):])
+            t = next((x for x in timelapses() if x["id"] == tid), None)
+            if not t or not t["frames"]:
+                return self._send(page("Timelapse", '<div class="card">Not found.</div>'), 404)
+            frames = json.dumps([f"/tl/{urllib.parse.quote(tid)}/{f}" for f in t["frames"]])
+            body = (f'<div class="card"><h3>{html.escape(t["task"])}</h3><small>{html.escape(t["started"])} · {len(t["frames"])} frames</small>'
+                    '<img id="tlimg" class="cam" alt="Timelapse"><input id="tlpos" type="range" min="0" value="0">'
+                    '<p class="tlbar"><button id="tlplay">Pause</button> <a class="btn ghost" href="#" data-fps="6">Slow</a> '
+                    '<a class="btn ghost" href="#" data-fps="15">Normal</a> <a class="btn ghost" href="#" data-fps="30">Fast</a></p></div>'
+                    f'<script>const F={frames},im=document.getElementById("tlimg"),pos=document.getElementById("tlpos"),pb=document.getElementById("tlplay");'
+                    'pos.max=F.length-1;let i=0,fps=15,run=true,tm;F.forEach(u=>{const x=new Image();x.src=u});'
+                    'function show(){im.src=F[i];pos.value=i}function step(){if(run){i=(i+1)%F.length;show()}tm=setTimeout(step,i===F.length-1?1200:1000/fps)}'
+                    'pb.onclick=()=>{run=!run;pb.textContent=run?"Pause":"Play"};pos.oninput=()=>{i=+pos.value;run=false;pb.textContent="Play";show()};'
+                    'document.querySelectorAll("[data-fps]").forEach(a=>a.onclick=e=>{e.preventDefault();fps=+a.dataset.fps});show();step()</script>')
+            return self._send(page("Timelapse", body))
+        if u.path.startswith("/tl/"):
+            parts = [urllib.parse.unquote(x) for x in u.path[4:].split("/")]
+            if len(parts) != 2 or any(x in ("", ".", "..") or "\\" in x for x in parts) or not parts[1].endswith(".jpg"):
+                return self._send("", 404)
+            fp = os.path.join(TL_DIR, parts[0], parts[1])
+            if not os.path.isfile(fp):
+                return self._send("", 404)
+            data = open(fp, "rb").read()
+            self.send_response(200)
+            self.send_header("Content-Type", "image/jpeg"); self.send_header("Cache-Control", "max-age=86400")
+            self.send_header("Content-Length", str(len(data))); self.end_headers()
+            return self.wfile.write(data)
+        if u.path == "/sdfile":
+            pth = q.get("path", "")
+            if not pth.startswith("/timelapse/") or ".." in pth or not pth.lower().endswith((".avi", ".mp4")):
+                return self._send("", 404)
+            buf = io.BytesIO()
+            try:
+                sd_download(load(), pth, buf)
+            except Exception as e:
+                return self._send(page("Download", f'<div class="card err">{html.escape(str(e))}</div>'), 502)
+            data = buf.getvalue()
+            self.send_response(200)
+            self.send_header("Content-Type", "video/mp4" if pth.lower().endswith(".mp4") else "video/x-msvideo")
+            self.send_header("Content-Disposition", f'attachment; filename="{pth.split("/")[-1]}"')
+            self.send_header("Content-Length", str(len(data))); self.end_headers()
+            return self.wfile.write(data)
+        if u.path == "/status":
+            try:
+                st = printer_status(load())
+                state = st.get("gcode_state", "")
+                cls = "ok" if state in ("RUNNING", "PREPARE", "FINISH") else ("err" if state == "FAILED" else "")
+                rows = [("Status", describe(st))]
+                for label, key, unit in (("Nozzle", "nozzle_temper", " °C"), ("Bed", "bed_temper", " °C")):
+                    if st.get(key) not in (None, ""):
+                        rows.append((label, f"{round(float(st[key]))}{unit}"))
+                if st.get("print_error"):
+                    rows.append(("Error code", str(st["print_error"])))
+                table = "".join(f'<div class="row"><span>{html.escape(k)}</span><span>{html.escape(v)}</span></div>' for k, v in rows)
+                pct = st.get("mc_percent") if state in ("RUNNING", "PAUSE") else None
+                bar = (f'<div class="bar"><i style="width:{int(pct)}%"></i></div>' if pct not in (None, "") else "")
+                body = (f'<div class="card"><h3 class="{cls}">{html.escape(STATE_TEXT.get(state, state.title()))}</h3>{bar}{table}'
+                        + ('<img class="cam" src="/camera.jpg?t=' + str(int(time.time())) + '" alt="Camera" onerror="this.remove()">' if state in ("RUNNING", "PREPARE", "PAUSE") else "")
+                        + '<small>Updates every 10 seconds. <a href="/camera">Live camera</a> · <a href="/timelapse">Timelapses</a></small></div>'
+                        '<script>setTimeout(()=>location.reload(),10000)</script>')
+            except Exception as e:
+                body = f'<div class="card"><h3 class="err">Couldn\'t read the printer</h3><p>{html.escape(str(e))}</p></div>'
+            return self._send(page("Printer status", body))
         if u.path == "/update":
             info, msg = update_available()
             if info:
@@ -409,8 +791,8 @@ class H(BaseHTTPRequestHandler):
                 return self._send(page("Send", '<div class="card err">That file isn\'t from your 3D Prints page.</div>'), 400)
             try:
                 result = send(url, name, q.get("print") == "1")
-                if result == "started":
-                    body = f'<div class="card"><h3 class="ok">Printing {html.escape(name)}</h3><p>Printing has started. Watch the printer screen.</p></div>'
+                if isinstance(result, dict):
+                    body = started_card(name, result)
                 else:
                     pq = urllib.parse.urlencode({"name": name})
                     body = (f'<div class="card"><h3 class="ok">Sent {html.escape(name)}</h3><p>It\'s on the printer\'s SD card.</p>'
@@ -427,8 +809,7 @@ class H(BaseHTTPRequestHandler):
                 return self._send(page("Print", '<div class="card err">That isn\'t a ready-to-print file.</div>'), 400)
             try:
                 log(f"Starting {name}")
-                start_print(load(), name)
-                body = f'<div class="card"><h3 class="ok">Printing {html.escape(name)}</h3><p>Printing has started. Watch the printer screen.</p></div>'
+                body = started_card(name, start_print(load(), name))
             except Exception as e:
                 log(f"Failed: {e}")
                 body = f'<div class="card"><h3 class="err">Didn\'t start</h3><p>{html.escape(str(e))}</p></div>'
@@ -511,11 +892,23 @@ def run_gui(server, ip):
     copy_btn = ttk.Button(b1, text="Copy address", style="G.TButton", command=copy); copy_btn.pack(side="left")
     ttk.Button(b1, text="Open Prints", style="A.TButton", command=lambda: webbrowser.open(f"http://localhost:{PORT}/")).pack(side="left", padx=6)
     ttk.Button(b1, text="Settings", style="G.TButton", command=lambda: webbrowser.open(f"http://localhost:{PORT}/settings")).pack(side="left")
+    ttk.Button(b1, text="Timelapses", style="G.TButton", command=lambda: webbrowser.open(f"http://localhost:{PORT}/timelapse")).pack(side="left", padx=6)
 
     # printer summary
     c2 = card(root)
     printer = tk.Label(c2, text="", font=(F, 10), fg=INK, bg=PANEL, justify="left", anchor="w")
-    printer.pack(fill="x", padx=12, pady=10)
+    printer.pack(fill="x", padx=12, pady=(10, 0))
+    pstat = tk.Label(c2, text="Printer status: checking…", font=(F, 10, "bold"), fg=MUTED, bg=PANEL, justify="left", anchor="w", wraplength=460)
+    pstat.pack(fill="x", padx=12, pady=(2, 10))
+    def show_status():
+        st = STATUS
+        if st["ok"]:
+            col = GOOD if st["state"] in ("RUNNING", "PREPARE", "FINISH") else BAD if st["state"] == "FAILED" else INK
+            pstat.configure(text="Printer: " + st["text"], fg=col)
+        elif st["text"]:
+            pstat.configure(text="Printer status: " + st["text"], fg=MUTED)
+        root.after(2000, show_status)
+    show_status()
     def refresh_printer():
         s = load()
         if s["printer_ip"] and s["access_code"]:
@@ -634,6 +1027,7 @@ def main():
             print(msg)
         return
     log(f"Print Helper {VERSION} started. iPhone address: http://{ip}:{PORT}")
+    threading.Thread(target=monitor, daemon=True).start()
     use_gui = "--console" not in sys.argv
     if use_gui:
         try:
