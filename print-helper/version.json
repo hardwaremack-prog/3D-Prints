@@ -1,4 +1,4 @@
 {
-  "version": "2.3.1",
-  "notes": "Activity shows when a copy finishes. iPhone access check notices when your phone is already getting through."
+  "version": "2.3.2",
+  "notes": "Reloading a Send or Print now page in Safari can no longer start the same print again."
 }

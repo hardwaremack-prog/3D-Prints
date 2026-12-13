@@ -18,7 +18,7 @@ settings.json next to this file and are kept when it updates itself.
 import html, io, json, os, socket, ssl, ftplib, subprocess, sys, threading, time, urllib.parse, urllib.request, zipfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-VERSION = "2.3.1"
+VERSION = "2.3.2"
 PORT = 8800
 SITE = "https://hardwaremack-prog.github.io/3D-Prints/"
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -597,6 +597,9 @@ def page(title, body):
 {body}<p class="foot">Print Helper {VERSION} · <a href="/update">Check for updates</a></p></div></body></html>"""
 
 
+NO_REPEAT = '<script>history.replaceState(null, "", "/")</script>'   # a reload must never re-send or re-print
+
+
 def started_card(name, st):
     if st.get("confirmed"):
         return (f'<div class="card"><h3 class="ok">✓ Confirmed: printing {html.escape(name.replace(".gcode.3mf", ""))}</h3>'
@@ -813,7 +816,7 @@ class H(BaseHTTPRequestHandler):
                 log(f"Failed: {e}")
                 body = f'<div class="card"><h3 class="err">Didn\'t send</h3><p>{html.escape(str(e))}</p></div>'
             body += '<div class="card"><div class="log">' + html.escape("\n".join(LOG[:8])) + "</div></div>"
-            return self._send(page("Send", body))
+            return self._send(page("Send", body + NO_REPEAT))
         if u.path == "/print":
             name = q.get("name", "")
             if not name.endswith(".gcode.3mf") or "/" in name or "\\" in name:
@@ -825,7 +828,7 @@ class H(BaseHTTPRequestHandler):
                 log(f"Failed: {e}")
                 body = f'<div class="card"><h3 class="err">Didn\'t start</h3><p>{html.escape(str(e))}</p></div>'
             body += '<div class="card"><div class="log">' + html.escape("\n".join(LOG[:8])) + "</div></div>"
-            return self._send(page("Print", body))
+            return self._send(page("Print", body + NO_REPEAT))
         self._send(page("Not found", '<div class="card">Not found.</div>'), 404)
 
     def do_POST(self):
