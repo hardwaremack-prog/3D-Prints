@@ -18,7 +18,7 @@ settings.json next to this file and are kept when it updates itself.
 import html, io, json, os, socket, ssl, ftplib, subprocess, sys, threading, time, urllib.parse, urllib.request, zipfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-VERSION = "2.4.0"
+VERSION = "2.5.0"
 PORT = 8800
 SITE = "https://hardwaremack-prog.github.io/3D-Prints/"
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -523,6 +523,202 @@ def queue_start_next():
         _starting.release()
 
 
+# ---------- Plate Builder: slice mixed plates on this PC ----------
+SLICER_DIR = os.path.join(HERE, "slicer")
+PROF_DIR = os.path.join(HERE, "prof")
+JOBS_DIR = os.path.join(HERE, "plates")
+PRUSA_VERSION = "2.7.2"                      # same slicer version the 3D Prints files are made with
+PY_DEPS = ["numpy", "trimesh", "matplotlib", "networkx", "lxml"]
+SETUP = {"running": False, "msg": "", "error": ""}
+JOBS = {}
+
+
+def console_python():
+    exe = sys.executable
+    if os.path.basename(exe).lower() == "pythonw.exe":
+        c = os.path.join(os.path.dirname(exe), "python.exe")
+        if os.path.exists(c):
+            return c
+    return exe
+
+
+def find_slicer():
+    if os.name != "nt":
+        import shutil
+        return shutil.which("prusa-slicer")
+    for root, _, files in os.walk(SLICER_DIR):
+        for f in files:
+            if f.lower() == "prusa-slicer-console.exe":
+                return os.path.join(root, f)
+    return None
+
+
+def builder_ready():
+    missing = []
+    if not find_slicer():
+        missing.append("PrusaSlicer")
+    if not all(os.path.exists(os.path.join(PROF_DIR, f)) for f in ("machine_start_gcode.gcode", "machine_end_gcode.gcode")):
+        missing.append("A1 mini start/end G-code")
+    code, _ = _run([console_python(), "-c", "import numpy, trimesh, matplotlib, networkx, lxml"], timeout=60)
+    if code:
+        missing.append("Python parts (numpy, trimesh, matplotlib)")
+    return missing
+
+
+def _download(url, dest, what):
+    req = urllib.request.Request(url, headers={"User-Agent": "A1-mini-Print-Helper"})
+    with urllib.request.urlopen(req, timeout=60) as r, open(dest + ".part", "wb") as f:
+        total, got, last = int(r.headers.get("Content-Length") or 0), 0, 0
+        while True:
+            chunk = r.read(1 << 20)
+            if not chunk:
+                break
+            f.write(chunk); got += len(chunk)
+            if SETUP["running"] and total and time.time() - last > 1:
+                SETUP["msg"] = f"Downloading {what}: {got * 100 // total}%"; last = time.time()
+    os.replace(dest + ".part", dest)
+
+
+def builder_setup():
+    """One-time: PrusaSlicer (portable, no admin), Bambu's A1 mini start/end G-code, Python parts."""
+    if SETUP["running"]:
+        return
+    SETUP.update(running=True, error="", msg="Starting setup…")
+    try:
+        os.makedirs(PROF_DIR, exist_ok=True)
+        for f in ("machine_start_gcode.gcode", "machine_end_gcode.gcode", "NOTICE.txt"):
+            SETUP["msg"] = "Downloading the A1 mini start/end G-code"
+            _download(f"{SITE}print-helper/prof/{f}?t={int(time.time())}", os.path.join(PROF_DIR, f), f)
+        SETUP["msg"] = "Installing Python parts (numpy, trimesh, matplotlib)… this takes a few minutes"
+        code, out = _run([console_python(), "-m", "pip", "install", "--user", "--quiet", "--disable-pip-version-check"] + PY_DEPS, timeout=1800)
+        if code:
+            raise RuntimeError("pip couldn't install the Python parts: " + out[-400:])
+        if not find_slicer():
+            if os.name != "nt":
+                raise RuntimeError("Install PrusaSlicer (prusa-slicer) first.")
+            SETUP["msg"] = f"Finding PrusaSlicer {PRUSA_VERSION}"
+            req = urllib.request.Request(f"https://api.github.com/repos/prusa3d/PrusaSlicer/releases/tags/version_{PRUSA_VERSION}",
+                                         headers={"User-Agent": "A1-mini-Print-Helper", "Accept": "application/vnd.github+json"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                assets = json.load(r)["assets"]
+            zips = [a for a in assets if "win64" in a["name"].lower() and a["name"].lower().endswith(".zip")]
+            if not zips:
+                raise RuntimeError("Couldn't find the Windows PrusaSlicer download on GitHub.")
+            a = zips[0]
+            os.makedirs(SLICER_DIR, exist_ok=True)
+            zpath = os.path.join(SLICER_DIR, a["name"])
+            _download(a["browser_download_url"], zpath, f"PrusaSlicer {PRUSA_VERSION} ({a['size'] // 1048576} MB)")
+            SETUP["msg"] = "Unpacking PrusaSlicer"
+            with zipfile.ZipFile(zpath) as z:
+                z.extractall(SLICER_DIR)
+            os.remove(zpath)
+        missing = builder_ready()
+        if missing:
+            raise RuntimeError("Still missing: " + ", ".join(missing))
+        SETUP["msg"] = "Ready"
+        log("Plate Builder: slicing is set up")
+    except Exception as e:
+        SETUP["error"] = str(e); SETUP["msg"] = ""
+        log(f"Plate Builder setup failed: {e}")
+    finally:
+        SETUP["running"] = False
+
+
+def site_file(rel, max_age=3600):
+    """A Plate Builder file from the 3D Prints site, cached on this PC for an hour (works offline after)."""
+    cache = os.path.join(HERE, "cache", *rel.split("/"))
+    fresh = os.path.exists(cache) and time.time() - os.path.getmtime(cache) < max_age
+    if not fresh:
+        try:
+            os.makedirs(os.path.dirname(cache), exist_ok=True)
+            _download(f"{SITE}{urllib.parse.quote(rel)}?t={int(time.time()) // max_age}", cache, os.path.basename(rel))
+        except Exception:
+            if not os.path.exists(cache):
+                raise
+    with open(cache, "rb") as f:
+        return f.read()
+
+
+def builder_make(spec):
+    """Start slicing an arranged plate. spec: {"fil", "infill", "name", "items": [{"stl", "x", "y", "rot"}]}"""
+    fil = spec.get("fil", "PLA")
+    if fil not in ("PLA", "PETG"):
+        raise RuntimeError("Pick PLA or PETG.")
+    items = spec.get("items") or []
+    if not 0 < len(items) <= 200:
+        raise RuntimeError("Put something on the plate first.")
+    clean = []
+    for it in items:
+        stl = str(it.get("stl", ""))
+        if not stl.startswith("builder/parts/") or ".." in stl or not stl.endswith(".stl"):
+            raise RuntimeError("That part isn't from your 3D Prints page.")
+        x, y, rot = float(it["x"]), float(it["y"]), int(it.get("rot", 0))
+        if not (0 <= x <= 180 and 0 <= y <= 180) or rot % 90:
+            raise RuntimeError("A part is off the plate.")
+        clean.append({"stl": stl, "x": x, "y": y, "rot": rot})
+    label = "Plate-" + time.strftime("%m%d-%H%M%S")
+    jid = os.urandom(4).hex()
+    JOBS[jid] = {"state": "slicing", "msg": "Getting the parts", "label": label, "fil": fil,
+                 "name": spec.get("name") or "Mixed plate", "file": "", "minutes": 0, "grams": 0}
+    threading.Thread(target=_builder_job, args=(jid, clean, fil, int(spec.get("infill", 20))), daemon=True).start()
+    return jid
+
+
+def _builder_job(jid, items, fil, infill):
+    job = JOBS[jid]
+    try:
+        work = os.path.join(JOBS_DIR, job["label"])
+        os.makedirs(work, exist_ok=True)
+        local = {}
+        for it in items:
+            if it["stl"] not in local:
+                site_file(it["stl"])
+                local[it["stl"]] = os.path.join(HERE, "cache", *it["stl"].split("/"))
+        spec = {"label": job["label"], "fil": fil, "infill": infill,
+                "items": [{"file": local[i["stl"]], "x": i["x"], "y": i["y"], "rot": i["rot"]} for i in items]}
+        jp = os.path.join(work, "job.json")
+        with open(jp, "w", encoding="utf-8") as f:
+            json.dump(spec, f)
+        job["msg"] = f"Slicing {len(items)} parts in {fil}… (a minute or two)"
+        log(f"Plate Builder: slicing {job['name']} ({len(items)} parts, {fil})")
+        env = dict(os.environ, PRUSA_SLICER=find_slicer() or "prusa-slicer")
+        r = subprocess.run([console_python(), os.path.join(HERE, "plate_job.py"), jp], cwd=work, env=env,
+                           capture_output=True, text=True, timeout=1800, creationflags=NO_WINDOW if os.name == "nt" else 0)
+        if r.returncode:
+            raise RuntimeError((r.stderr or r.stdout).strip().splitlines()[-1] if (r.stderr or r.stdout).strip() else "The slicer failed.")
+        out = os.path.join(work, "out", f"{job['label']}-{fil}-A1mini.gcode.3mf")
+        info = zipfile.ZipFile(out).read("Metadata/slice_info.config").decode()
+        import re as _re
+        job.update(state="done", file=out, msg="Ready",
+                   minutes=round(int(_re.search(r'prediction" value="(\d+)', info).group(1)) / 60),
+                   grams=round(float(_re.search(r'weight" value="([\d.]+)', info).group(1))))
+        log(f"Plate Builder: {job['name']} sliced: ~{job['minutes']} min, {job['grams']} g")
+    except Exception as e:
+        job.update(state="failed", msg=str(e))
+        log(f"Plate Builder: slicing failed ({e})")
+
+
+def builder_act(jid, act):
+    job = JOBS.get(jid)
+    if not job or job["state"] != "done":
+        raise RuntimeError("That plate isn't ready.")
+    name = os.path.basename(job["file"])
+    s = load()
+    if not job.get("on_sd"):
+        log(f"Copying {name} to the printer")
+        with open(job["file"], "rb") as f:
+            upload(s, name, f.read())
+        job["on_sd"] = True
+        log(f"Copied {name} to the SD card")
+    if act == "print":
+        log(f"Starting {name}")
+        return start_print(s, name)
+    if act == "queue":
+        queue_add(name, f"{job['name']} · {job['fil']}")
+        return "queued"
+    return "copied"
+
+
 # ---------- pages ----------
 # ---------- camera (A1 / A1 mini / P1: JPEG stream on port 6000) ----------
 def camera_frame(s, timeout=10):
@@ -744,7 +940,7 @@ def page(title, body):
     return f"""<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)}</title><style>{CSS}</style></head><body><div class="w">
 <h1>A1 mini <span>Print Helper</span></h1><p class="sub">Sends files from your 3D Prints page to the printer over Wi-Fi.</p>
-<nav><a class="btn ghost" href="/">Prints</a><a class="btn ghost" href="/queue">Queue{qn}</a><a class="btn ghost" href="/status">Status</a><a class="btn ghost" href="/camera">Camera</a><a class="btn ghost" href="/timelapse">Timelapses</a><a class="btn ghost" href="/settings">Settings</a><a class="btn ghost" href="{SITE}" target="_blank">3D Prints page</a></nav>
+<nav><a class="btn ghost" href="/">Prints</a><a class="btn ghost" href="/queue">Queue{qn}</a><a class="btn ghost" href="/builder">Plate Builder</a><a class="btn ghost" href="/status">Status</a><a class="btn ghost" href="/camera">Camera</a><a class="btn ghost" href="/timelapse">Timelapses</a><a class="btn ghost" href="/settings">Settings</a><a class="btn ghost" href="{SITE}" target="_blank">3D Prints page</a></nav>
 {body}<p class="foot">Print Helper {VERSION} · <a href="/update">Check for updates</a></p></div></body></html>"""
 
 
@@ -844,6 +1040,14 @@ class H(BaseHTTPRequestHandler):
         b = body.encode()
         self.send_response(code)
         self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(b)))
+        self.end_headers()
+        self.wfile.write(b)
+
+    def _json(self, obj, code=200):
+        b = json.dumps(obj).encode()
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json"); self.send_header("Cache-Control", "no-store")
         self.send_header("Content-Length", str(len(b)))
         self.end_headers()
         self.wfile.write(b)
@@ -1008,6 +1212,31 @@ class H(BaseHTTPRequestHandler):
                 body = f'<div class="card"><h3 class="err">Didn\'t send</h3><p>{html.escape(str(e))}</p></div>'
             body += '<div class="card"><div class="log">' + html.escape("\n".join(LOG[:8])) + "</div></div>"
             return self._send(page("Send", body + NO_REPEAT))
+        if u.path == "/builder":
+            try:
+                with open(os.path.join(HERE, "builder.html"), encoding="utf-8") as f:
+                    return self._send(f.read().replace("@@SITE@@", "/builder/site/").replace("@@VERSION@@", VERSION))
+            except OSError:
+                return self._send(page("Plate Builder", '<div class="card err">The Plate Builder files are missing. Update the helper.</div>'), 500)
+        if u.path.startswith("/builder/site/"):
+            rel = urllib.parse.unquote(u.path[len("/builder/site/"):])
+            if not rel.startswith("builder/") or ".." in rel or "\\" in rel:
+                return self._send("", 404)
+            try:
+                data = site_file(rel)
+            except Exception as e:
+                return self._send(str(e), 502)
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json" if rel.endswith(".json") else "application/octet-stream")
+            self.send_header("Cache-Control", "no-store" if rel.endswith(".json") else "max-age=3600")
+            self.send_header("Content-Length", str(len(data))); self.end_headers()
+            return self.wfile.write(data)
+        if u.path == "/builder/ready":
+            return self._json({"missing": builder_ready() if not SETUP["running"] else ["setup running"], "setup": SETUP,
+                               "printer": {"ok": STATUS.get("ok"), "state": STATUS.get("state"), "text": STATUS.get("text")}})
+        if u.path == "/builder/job":
+            job = JOBS.get(q.get("id", ""))
+            return self._json({k: v for k, v in job.items() if k != "file"} if job else {"state": "missing"})
         if u.path == "/queue":
             return self._send(page_nav(queue_page()))
         if u.path == "/queue/add":
@@ -1042,7 +1271,29 @@ class H(BaseHTTPRequestHandler):
                 body = f'<div class="card"><h3 class="err">Update failed</h3><p>{html.escape(str(e))}</p></div>'
             return self._send(page("Update", body))
         n = int(self.headers.get("Content-Length", 0))
-        f = dict(urllib.parse.parse_qsl(self.rfile.read(n).decode()))
+        raw = self.rfile.read(n).decode()
+        if self.path.startswith("/builder/"):
+            try:
+                data = json.loads(raw or "{}")
+                if self.path == "/builder/setup":
+                    threading.Thread(target=builder_setup, daemon=True).start()
+                    return self._json({"ok": True})
+                if self.path == "/builder/make":
+                    return self._json({"id": builder_make(data)})
+                if self.path == "/builder/act":
+                    res = builder_act(data.get("id", ""), data.get("act", ""))
+                    if isinstance(res, dict):
+                        msg = ("✓ Confirmed: the printer is printing it. " + describe(res)) if res.get("confirmed") else \
+                              "Sent the start command, but the printer hasn't reported printing yet. Check the printer screen."
+                    else:
+                        msg = {"queued": "Added to the queue. It's on the SD card, ready to go.",
+                               "copied": "It's on the printer's SD card."}[res]
+                    return self._json({"ok": True, "msg": msg})
+                return self._json({"error": "Not found"}, 404)
+            except Exception as e:
+                log(f"Plate Builder: {e}")
+                return self._json({"error": str(e)}, 400)
+        f = dict(urllib.parse.parse_qsl(raw))
         if self.path.startswith("/queue/"):
             act, msg = self.path[len("/queue/"):], ""
             try:

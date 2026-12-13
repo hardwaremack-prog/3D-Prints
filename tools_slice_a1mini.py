@@ -1,12 +1,12 @@
 import json, re, subprocess, hashlib, zipfile, io, sys, os, numpy as np, trimesh
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d.art3d import Poly3DCollection
-P = "prof/"
+P = os.environ.get("PROF_DIR", "prof/")   # Bambu Studio A1 mini start/end G-code templates
 FIL = {
  "PETG": dict(temp=255, bed=70, maxvol=8, flow=0.95, fan_min=40, fan_max=90, slow=12, nofan=3, dens=1.27, ovfan=90, retract=1.2, rspeed=40, wipe=1, avoid=1),
  "PLA":  dict(temp=220, bed=65, maxvol=12, flow=0.98, fan_min=60, fan_max=80, slow=8, nofan=1, dens=1.24, ovfan=100),
 }
-start_t = open(P+"machine_start_gcode.gcode").read(); end_t = open(P+"machine_end_gcode.gcode").read()
+start_t = open(os.path.join(P, "machine_start_gcode.gcode"), encoding="utf-8").read(); end_t = open(os.path.join(P, "machine_end_gcode.gcode"), encoding="utf-8").read()
 def evalc(expr, V):
     e = re.sub(r"\[[a-z_0-9]+\]", "", expr).replace("&&"," and ").replace("||"," or ")
     e = re.sub(r"!(?!=)", " not ", e)
@@ -29,7 +29,7 @@ stl, label, fil, infill, rgb = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4
 F = FIL[fil]; os.makedirs("work", exist_ok=True); os.makedirs("out", exist_ok=True)
 m = trimesh.load(stl)
 if isinstance(m, trimesh.Scene): m = trimesh.util.concatenate(list(m.dump()))
-m.apply_translation(-m.bounds[0] + [90 - m.extents[0]/2, 90 - m.extents[1]/2, 0])
+if not os.environ.get("KEEP_POS"): m.apply_translation(-m.bounds[0] + [90 - m.extents[0]/2, 90 - m.extents[1]/2, 0])   # KEEP_POS: already arranged on the plate
 m.export("work/plate.stl")
 mn = m.bounds[0][:2]; mx = m.bounds[1][:2]; sz = mx - mn; zmax = m.bounds[1][2]
 V = dict(filament_type=fil, bed_temperature_initial_layer_single=F["bed"], initial_no_support_extruder=0, initial_extruder=0,
@@ -122,10 +122,10 @@ seam_position = aligned
 complete_objects = 0
 remaining_times = 1
 """
-open("work/cfg.ini","w").write(ini)
-r = subprocess.run(["prusa-slicer","--export-gcode","--load","work/cfg.ini","--dont-arrange","work/plate.stl","--output","work/body.gcode"], capture_output=True, text=True)
+open("work/cfg.ini","w",encoding="utf-8").write(ini)
+r = subprocess.run([os.environ.get("PRUSA_SLICER", "prusa-slicer"),"--export-gcode","--load","work/cfg.ini","--dont-arrange","work/plate.stl","--output","work/body.gcode"], capture_output=True, text=True)
 if r.returncode: print(r.stdout[-2000:], r.stderr[-2000:]); sys.exit(1)
-body = open("work/body.gcode").read()
+body = open("work/body.gcode", encoding="utf-8", errors="replace").read()
 nlay = body.count(";LAYER_CHANGE_MARK")
 def tm(rx): mm = re.search(rx, body); return mm.group(1).strip() if mm else "0"
 ptime = tm(r"; estimated printing time \(normal mode\) = (.*)")

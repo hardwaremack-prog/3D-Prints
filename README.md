@@ -39,6 +39,7 @@ A small app for the Windows PC that lets your iPhone (or the PC) send parts from
 
 - **Print now** starts the print and confirms the printer really started.
 - **Print queue**: line parts up; when one finishes, clear the plate and tap **Plate cleared, start next**.
+- **Plate Builder**: mix parts from any projects on one plate in 3D, let it arrange them (or **Fill the rest**), and print them as one job.
 - Live **Status** (% done, time left, layer, temperatures) and **Camera**.
 - **Timelapses** of every print, one picture per layer, to play on your iPhone.
 - Shows its version and updates itself: click **Update** in its window.

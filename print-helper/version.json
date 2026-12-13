@@ -1,4 +1,4 @@
 {
-  "version": "2.4.0",
-  "notes": "Print queue: tap Queue on parts to line them up; when a print finishes, clear the plate and tap Plate cleared, start next (on the iPhone or in the app window)."
+  "version": "2.5.0",
+  "notes": "Plate Builder: mix parts from any projects on one plate in 3D, let it arrange them (or Fill the rest), then slice and print them as one job. First use downloads PrusaSlicer into the helper folder."
 }

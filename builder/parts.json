@@ -1,0 +1,1005 @@
+{
+ "bed": 180,
+ "edge": 6,
+ "gap": 6,
+ "corner": 30,
+ "items": [
+  {
+   "id": "Star-Topper-Star",
+   "project": "Star Tree Topper",
+   "projectId": "star-topper",
+   "label": "Star",
+   "parts": [
+    {
+     "stl": "builder/parts/Star-Topper-Star-1.stl",
+     "w": 159.8,
+     "d": 152.0,
+     "h": 41.0
+    }
+   ],
+   "fil": [
+    "PETG",
+    "PLA"
+   ],
+   "infill": 20,
+   "minutes": {
+    "PLA": 141,
+    "PETG": 161
+   },
+   "grams": {
+    "PLA": 68.4,
+    "PETG": 67.9
+   },
+   "verified": false
+  },
+  {
+   "id": "Star-Topper-Sleeve-and-Cover",
+   "project": "Star Tree Topper",
+   "projectId": "star-topper",
+   "label": "Tree sleeve + back cover",
+   "parts": [
+    {
+     "stl": "builder/parts/Star-Topper-Sleeve-and-Cover-1.stl",
+     "w": 65.6,
+     "d": 38.6,
+     "h": 4.0
+    },
+    {
+     "stl": "builder/parts/Star-Topper-Sleeve-and-Cover-2.stl",
+     "w": 40.2,
+     "d": 32.0,
+     "h": 80.0
+    }
+   ],
+   "fil": [
+    "PETG",
+    "PLA"
+   ],
+   "infill": 20,
+   "minutes": {
+    "PLA": 91,
+    "PETG": 115
+   },
+   "grams": {
+    "PLA": 37.4,
+    "PETG": 37.1
+   },
+   "verified": false
+  },
+  {
+   "id": "LightShow16-Case",
+   "project": "LightShow16 Display Case",
+   "projectId": "lightshow16-case",
+   "label": "Base + cover",
+   "parts": [
+    {
+     "stl": "builder/parts/LightShow16-Case-1.stl",
+     "w": 67.8,
+     "d": 49.8,
+     "h": 16.6
+    },
+    {
+     "stl": "builder/parts/LightShow16-Case-2.stl",
+     "w": 67.8,
+     "d": 49.8,
+     "h": 15.0
+    }
+   ],
+   "fil": [
+    "PETG",
+    "PLA"
+   ],
+   "infill": 20,
+   "minutes": {
+    "PLA": 69,
+    "PETG": 80
+   },
+   "grams": {
+    "PLA": 32.3,
+    "PETG": 32.1
+   },
+   "verified": false
+  },
+  {
+   "id": "Tidbit-Snap-Case-v5.2",
+   "project": "Tidbit ESP32 + OLED Snap Case",
+   "projectId": "tidbit-snap-case",
+   "label": "Case (base + lid)",
+   "parts": [
+    {
+     "stl": "builder/parts/Tidbit-Snap-Case-v5.2-1.stl",
+     "w": 56.6,
+     "d": 36.6,
+     "h": 16.7
+    },
+    {
+     "stl": "builder/parts/Tidbit-Snap-Case-v5.2-2.stl",
+     "w": 56.6,
+     "d": 36.6,
+     "h": 8.3
+    }
+   ],
+   "fil": [
+    "PETG",
+    "PLA"
+   ],
+   "infill": 20,
+   "minutes": {
+    "PLA": 40,
+    "PETG": 48
+   },
+   "grams": {
+    "PLA": 17.7,
+    "PETG": 17.6
+   },
+   "verified": true
+  },
+  {
+   "id": "Tidbit-Stacked-Case-Full-v3.5",
+   "project": "Tidbit Stacked Screen Case + Jig",
+   "projectId": "tidbit-stacked-screen",
+   "label": "Full case: base + lid + jig",
+   "parts": [
+    {
+     "stl": "builder/parts/Tidbit-Stacked-Case-Full-v3.5-1.stl",
+     "w": 56.6,
+     "d": 36.6,
+     "h": 16.7
+    },
+    {
+     "stl": "builder/parts/Tidbit-Stacked-Case-Full-v3.5-2.stl",
+     "w": 43.1,
+     "d": 28.3,
+     "h": 6.0
+    },
+    {
+     "stl": "builder/parts/Tidbit-Stacked-Case-Full-v3.5-3.stl",
+     "w": 56.6,
+     "d": 36.6,
+     "h": 10.4
+    }
+   ],
+   "fil": [
+    "PETG",
+    "PLA"
+   ],
+   "infill": 20,
+   "minutes": {
+    "PLA": 48,
+    "PETG": 58
+   },
+   "grams": {
+    "PLA": 21.1,
+    "PETG": 20.9
+   },
+   "verified": true
+  },
+  {
+   "id": "Stack-Lid-v3.5-only",
+   "project": "Tidbit Stacked Screen Case + Jig",
+   "projectId": "tidbit-stacked-screen",
+   "label": "Lid only (keep your base and jig)",
+   "parts": [
+    {
+     "stl": "builder/parts/Stack-Lid-v3.5-only-1.stl",
+     "w": 56.6,
+     "d": 36.6,
+     "h": 10.4
+    }
+   ],
+   "fil": [
+    "PETG",
+    "PLA"
+   ],
+   "infill": 20,
+   "minutes": {
+    "PLA": 17,
+    "PETG": 21
+   },
+   "grams": {
+    "PLA": 6.6,
+    "PETG": 6.6
+   },
+   "verified": true
+  },
+  {
+   "id": "Tidbit-Stacked-Screen-Kit-v3.5",
+   "project": "Tidbit Stacked Screen Case + Jig",
+   "projectId": "tidbit-stacked-screen",
+   "label": "Kit: lid + jig + pin-trim gauge",
+   "parts": [
+    {
+     "stl": "builder/parts/Tidbit-Stacked-Screen-Kit-v3.5-1.stl",
+     "w": 56.6,
+     "d": 36.6,
+     "h": 10.4
+    },
+    {
+     "stl": "builder/parts/Tidbit-Stacked-Screen-Kit-v3.5-2.stl",
+     "w": 26.0,
+     "d": 7.0,
+     "h": 2.0
+    },
+    {
+     "stl": "builder/parts/Tidbit-Stacked-Screen-Kit-v3.5-3.stl",
+     "w": 43.1,
+     "d": 28.3,
+     "h": 6.0
+    }
+   ],
+   "fil": [
+    "PETG",
+    "PLA"
+   ],
+   "infill": 20,
+   "minutes": {
+    "PLA": 25,
+    "PETG": 30
+   },
+   "grams": {
+    "PLA": 9.4,
+    "PETG": 9.3
+   },
+   "verified": true
+  },
+  {
+   "id": "Stack-Jig-v3.1-only",
+   "project": "Tidbit Stacked Screen Case + Jig",
+   "projectId": "tidbit-stacked-screen",
+   "label": "Jig only",
+   "parts": [
+    {
+     "stl": "builder/parts/Stack-Jig-v3.1-only-1.stl",
+     "w": 43.1,
+     "d": 28.3,
+     "h": 6.0
+    }
+   ],
+   "fil": [
+    "PETG",
+    "PLA"
+   ],
+   "infill": 20,
+   "minutes": {
+    "PLA": 7,
+    "PETG": 8
+   },
+   "grams": {
+    "PLA": 2.4,
+    "PETG": 2.4
+   },
+   "verified": true
+  },
+  {
+   "id": "Shelf-Case",
+   "project": "The Shelf Case",
+   "projectId": "shelf-case",
+   "label": "Case (base + lid + SD cap)",
+   "parts": [
+    {
+     "stl": "builder/parts/Shelf-Case-1.stl",
+     "w": 56.6,
+     "d": 54.1,
+     "h": 16.7
+    },
+    {
+     "stl": "builder/parts/Shelf-Case-2.stl",
+     "w": 23.8,
+     "d": 19.2,
+     "h": 9.5
+    },
+    {
+     "stl": "builder/parts/Shelf-Case-3.stl",
+     "w": 56.6,
+     "d": 54.1,
+     "h": 8.3
+    }
+   ],
+   "fil": [
+    "PETG",
+    "PLA"
+   ],
+   "infill": 20,
+   "minutes": {
+    "PLA": 54,
+    "PETG": 64
+   },
+   "grams": {
+    "PLA": 24.4,
+    "PETG": 24.2
+   },
+   "verified": false
+  },
+  {
+   "id": "Heltec-V3-Case",
+   "project": "Heltec V3 Battery Snap Case",
+   "projectId": "heltec-v3-case",
+   "label": "Coil antenna version",
+   "parts": [
+    {
+     "stl": "builder/parts/Heltec-V3-Case-1.stl",
+     "w": 74.4,
+     "d": 43.4,
+     "h": 22.3
+    },
+    {
+     "stl": "builder/parts/Heltec-V3-Case-2.stl",
+     "w": 74.4,
+     "d": 43.4,
+     "h": 8.1
+    }
+   ],
+   "fil": [
+    "PETG",
+    "PLA"
+   ],
+   "infill": 20,
+   "minutes": {
+    "PLA": 57,
+    "PETG": 68
+   },
+   "grams": {
+    "PLA": 28.6,
+    "PETG": 28.4
+   },
+   "verified": true
+  },
+  {
+   "id": "Heltec-V3-Case-ExtAntenna",
+   "project": "Heltec V3 Battery Snap Case",
+   "projectId": "heltec-v3-case",
+   "label": "External SMA antenna version",
+   "parts": [
+    {
+     "stl": "builder/parts/Heltec-V3-Case-ExtAntenna-1.stl",
+     "w": 74.4,
+     "d": 43.4,
+     "h": 22.3
+    },
+    {
+     "stl": "builder/parts/Heltec-V3-Case-ExtAntenna-2.stl",
+     "w": 74.4,
+     "d": 43.4,
+     "h": 8.1
+    }
+   ],
+   "fil": [
+    "PETG",
+    "PLA"
+   ],
+   "infill": 20,
+   "minutes": {
+    "PLA": 57,
+    "PETG": 68
+   },
+   "grams": {
+    "PLA": 28.5,
+    "PETG": 28.3
+   },
+   "verified": true
+  },
+  {
+   "id": "Heltec-V4-Case",
+   "project": "Heltec V4 Battery Snap Case",
+   "projectId": "heltec-v4-case",
+   "label": "Coil antenna version",
+   "parts": [
+    {
+     "stl": "builder/parts/Heltec-V4-Case-1.stl",
+     "w": 73.6,
+     "d": 42.6,
+     "h": 22.3
+    },
+    {
+     "stl": "builder/parts/Heltec-V4-Case-2.stl",
+     "w": 73.6,
+     "d": 42.6,
+     "h": 8.5
+    }
+   ],
+   "fil": [
+    "PETG",
+    "PLA"
+   ],
+   "infill": 20,
+   "minutes": {
+    "PLA": 50,
+    "PETG": 61
+   },
+   "grams": {
+    "PLA": 25.9,
+    "PETG": 25.8
+   },
+   "verified": false
+  },
+  {
+   "id": "Heltec-V4-Case-ExtAntenna",
+   "project": "Heltec V4 Battery Snap Case",
+   "projectId": "heltec-v4-case",
+   "label": "External SMA antenna version",
+   "parts": [
+    {
+     "stl": "builder/parts/Heltec-V4-Case-ExtAntenna-1.stl",
+     "w": 73.6,
+     "d": 42.6,
+     "h": 22.3
+    },
+    {
+     "stl": "builder/parts/Heltec-V4-Case-ExtAntenna-2.stl",
+     "w": 73.6,
+     "d": 42.6,
+     "h": 8.5
+    }
+   ],
+   "fil": [
+    "PETG",
+    "PLA"
+   ],
+   "infill": 20,
+   "minutes": {
+    "PLA": 50,
+    "PETG": 61
+   },
+   "grams": {
+    "PLA": 25.9,
+    "PETG": 25.7
+   },
+   "verified": false
+  },
+  {
+   "id": "Christmas-Tree",
+   "project": "Light-Up Christmas Tree",
+   "projectId": "christmas-tree",
+   "label": "Tree",
+   "parts": [
+    {
+     "stl": "builder/parts/Christmas-Tree-1.stl",
+     "w": 164.0,
+     "d": 164.0,
+     "h": 178.0
+    }
+   ],
+   "fil": [
+    "PETG",
+    "PLA"
+   ],
+   "infill": 20,
+   "minutes": {
+    "PLA": 210,
+    "PETG": 239
+   },
+   "grams": {
+    "PLA": 82.1,
+    "PETG": 81.5
+   },
+   "verified": true
+  },
+  {
+   "id": "Tree-Base",
+   "project": "Light-Up Christmas Tree",
+   "projectId": "christmas-tree",
+   "label": "Base",
+   "parts": [
+    {
+     "stl": "builder/parts/Tree-Base-1.stl",
+     "w": 176.0,
+     "d": 168.0,
+     "h": 49.3
+    }
+   ],
+   "fil": [
+    "PETG",
+    "PLA"
+   ],
+   "infill": 20,
+   "minutes": {
+    "PLA": 339,
+    "PETG": 389
+   },
+   "grams": {
+    "PLA": 179.8,
+    "PETG": 178.6
+   },
+   "verified": true
+  },
+  {
+   "id": "Dash-Node",
+   "project": "Heltec Car Mounts",
+   "projectId": "heltec-car-mounts",
+   "label": "Dash Node (body + lid)",
+   "parts": [
+    {
+     "stl": "builder/parts/Dash-Node-1.stl",
+     "w": 101.1,
+     "d": 50.8,
+     "h": 37.5
+    },
+    {
+     "stl": "builder/parts/Dash-Node-2.stl",
+     "w": 57.1,
+     "d": 30.8,
+     "h": 4.0
+    }
+   ],
+   "fil": [
+    "PETG",
+    "PLA"
+   ],
+   "infill": 20,
+   "minutes": {
+    "PLA": 78,
+    "PETG": 90
+   },
+   "grams": {
+    "PLA": 30.9,
+    "PETG": 30.6
+   },
+   "verified": false
+  },
+  {
+   "id": "Shelf-Brick",
+   "project": "Heltec Car Mounts",
+   "projectId": "heltec-car-mounts",
+   "label": "Shelf Brick (body + lid + SD tray)",
+   "parts": [
+    {
+     "stl": "builder/parts/Shelf-Brick-1.stl",
+     "w": 67.1,
+     "d": 40.4,
+     "h": 36.3
+    },
+    {
+     "stl": "builder/parts/Shelf-Brick-2.stl",
+     "w": 51.9,
+     "d": 35.2,
+     "h": 1.6
+    },
+    {
+     "stl": "builder/parts/Shelf-Brick-3.stl",
+     "w": 57.1,
+     "d": 40.4,
+     "h": 4.0
+    }
+   ],
+   "fil": [
+    "PETG",
+    "PLA"
+   ],
+   "infill": 20,
+   "minutes": {
+    "PLA": 59,
+    "PETG": 71
+   },
+   "grams": {
+    "PLA": 29.3,
+    "PETG": 29.1
+   },
+   "verified": false
+  },
+  {
+   "id": "Tidbit-Case",
+   "project": "Tidbit Computer 512K",
+   "projectId": "tidbit-computer",
+   "label": "Case (front + back + button bar)",
+   "parts": [
+    {
+     "stl": "builder/parts/Tidbit-Case-1.stl",
+     "w": 72.8,
+     "d": 61.0,
+     "h": 49.0
+    },
+    {
+     "stl": "builder/parts/Tidbit-Case-2.stl",
+     "w": 56.4,
+     "d": 16.0,
+     "h": 2.0
+    },
+    {
+     "stl": "builder/parts/Tidbit-Case-3.stl",
+     "w": 71.0,
+     "d": 61.0,
+     "h": 30.0
+    }
+   ],
+   "fil": [
+    "PETG",
+    "PLA"
+   ],
+   "infill": 20,
+   "minutes": {
+    "PLA": 186,
+    "PETG": 201
+   },
+   "grams": {
+    "PLA": 66.6,
+    "PETG": 66.1
+   },
+   "verified": false
+  },
+  {
+   "id": "Tidbit-Mouse",
+   "project": "Tidbit Computer 512K",
+   "projectId": "tidbit-computer",
+   "label": "Mouse (base + top)",
+   "parts": [
+    {
+     "stl": "builder/parts/Tidbit-Mouse-1.stl",
+     "w": 97.4,
+     "d": 60.8,
+     "h": 28.8
+    },
+    {
+     "stl": "builder/parts/Tidbit-Mouse-2.stl",
+     "w": 97.4,
+     "d": 60.4,
+     "h": 17.8
+    }
+   ],
+   "fil": [
+    "PETG",
+    "PLA"
+   ],
+   "infill": 20,
+   "minutes": {
+    "PLA": 104,
+    "PETG": 116
+   },
+   "grams": {
+    "PLA": 48.2,
+    "PETG": 47.9
+   },
+   "verified": false
+  },
+  {
+   "id": "Keyboard-Top-Left",
+   "project": "Tidbit Computer 512K",
+   "projectId": "tidbit-computer",
+   "label": "Keyboard top, left",
+   "parts": [
+    {
+     "stl": "builder/parts/Keyboard-Top-Left-1.stl",
+     "w": 143.4,
+     "d": 133.2,
+     "h": 20.0
+    }
+   ],
+   "fil": [
+    "PETG",
+    "PLA"
+   ],
+   "infill": 20,
+   "minutes": {
+    "PLA": 126,
+    "PETG": 144
+   },
+   "grams": {
+    "PLA": 60.4,
+    "PETG": 60.0
+   },
+   "verified": false
+  },
+  {
+   "id": "Keyboard-Top-Right",
+   "project": "Tidbit Computer 512K",
+   "projectId": "tidbit-computer",
+   "label": "Keyboard top, right",
+   "parts": [
+    {
+     "stl": "builder/parts/Keyboard-Top-Right-1.stl",
+     "w": 162.4,
+     "d": 133.2,
+     "h": 20.0
+    }
+   ],
+   "fil": [
+    "PETG",
+    "PLA"
+   ],
+   "infill": 20,
+   "minutes": {
+    "PLA": 139,
+    "PETG": 158
+   },
+   "grams": {
+    "PLA": 66.2,
+    "PETG": 65.7
+   },
+   "verified": false
+  },
+  {
+   "id": "Keyboard-Bottom-Left",
+   "project": "Tidbit Computer 512K",
+   "projectId": "tidbit-computer",
+   "label": "Keyboard bottom, left",
+   "parts": [
+    {
+     "stl": "builder/parts/Keyboard-Bottom-Left-1.stl",
+     "w": 162.4,
+     "d": 127.4,
+     "h": 3.5
+    }
+   ],
+   "fil": [
+    "PETG",
+    "PLA"
+   ],
+   "infill": 20,
+   "minutes": {
+    "PLA": 70,
+    "PETG": 89
+   },
+   "grams": {
+    "PLA": 47.5,
+    "PETG": 47.1
+   },
+   "verified": false
+  },
+  {
+   "id": "Keyboard-Bottom-Right",
+   "project": "Tidbit Computer 512K",
+   "projectId": "tidbit-computer",
+   "label": "Keyboard bottom, right",
+   "parts": [
+    {
+     "stl": "builder/parts/Keyboard-Bottom-Right-1.stl",
+     "w": 127.4,
+     "d": 118.5,
+     "h": 3.5
+    }
+   ],
+   "fil": [
+    "PETG",
+    "PLA"
+   ],
+   "infill": 20,
+   "minutes": {
+    "PLA": 52,
+    "PETG": 66
+   },
+   "grams": {
+    "PLA": 34.6,
+    "PETG": 34.4
+   },
+   "verified": false
+  },
+  {
+   "id": "Keyboard-Bezel-Left",
+   "project": "Tidbit Computer 512K",
+   "projectId": "tidbit-computer",
+   "label": "Keyboard bezel, left",
+   "parts": [
+    {
+     "stl": "builder/parts/Keyboard-Bezel-Left-1.stl",
+     "w": 139.4,
+     "d": 107.2,
+     "h": 3.0
+    }
+   ],
+   "fil": [
+    "PETG",
+    "PLA"
+   ],
+   "infill": 20,
+   "minutes": {
+    "PLA": 13,
+    "PETG": 14
+   },
+   "grams": {
+    "PLA": 6.0,
+    "PETG": 5.9
+   },
+   "verified": false
+  },
+  {
+   "id": "Keyboard-Bezel-Right",
+   "project": "Tidbit Computer 512K",
+   "projectId": "tidbit-computer",
+   "label": "Keyboard bezel, right",
+   "parts": [
+    {
+     "stl": "builder/parts/Keyboard-Bezel-Right-1.stl",
+     "w": 158.4,
+     "d": 107.2,
+     "h": 3.0
+    }
+   ],
+   "fil": [
+    "PETG",
+    "PLA"
+   ],
+   "infill": 20,
+   "minutes": {
+    "PLA": 14,
+    "PETG": 16
+   },
+   "grams": {
+    "PLA": 6.6,
+    "PETG": 6.5
+   },
+   "verified": false
+  },
+  {
+   "id": "Keyboard-Keycaps-and-Feet",
+   "project": "Tidbit Computer 512K",
+   "projectId": "tidbit-computer",
+   "label": "Keycaps + feet",
+   "parts": [
+    {
+     "stl": "builder/parts/Keyboard-Keycaps-and-Feet-1.stl",
+     "w": 44.0,
+     "d": 26.0,
+     "h": 8.0
+    },
+    {
+     "stl": "builder/parts/Keyboard-Keycaps-and-Feet-2.stl",
+     "w": 36.9,
+     "d": 17.8,
+     "h": 7.4
+    },
+    {
+     "stl": "builder/parts/Keyboard-Keycaps-and-Feet-3.stl",
+     "w": 27.4,
+     "d": 17.8,
+     "h": 7.4
+    },
+    {
+     "stl": "builder/parts/Keyboard-Keycaps-and-Feet-4.stl",
+     "w": 17.8,
+     "d": 17.8,
+     "h": 7.4
+    }
+   ],
+   "fil": [
+    "PETG",
+    "PLA"
+   ],
+   "infill": 20,
+   "minutes": {
+    "PLA": 23,
+    "PETG": 24
+   },
+   "grams": {
+    "PLA": 7.7,
+    "PETG": 7.7
+   },
+   "verified": false
+  },
+  {
+   "id": "Pi-Mesh-Case-Shell",
+   "project": "Pi Mesh Backplane Case (Pi 400/500)",
+   "projectId": "pi-mesh-case",
+   "label": "Front shell (prints face-down, no supports)",
+   "parts": [
+    {
+     "stl": "builder/parts/Pi-Mesh-Case-Shell-1.stl",
+     "w": 114.4,
+     "d": 86.8,
+     "h": 45.8
+    }
+   ],
+   "fil": [
+    "PETG",
+    "PLA"
+   ],
+   "infill": 20,
+   "minutes": {
+    "PLA": 156,
+    "PETG": 184
+   },
+   "grams": {
+    "PLA": 69.9,
+    "PETG": 69.4
+   },
+   "verified": false
+  },
+  {
+   "id": "Pi-Mesh-Case-Back-Cover",
+   "project": "Pi Mesh Backplane Case (Pi 400/500)",
+   "projectId": "pi-mesh-case",
+   "label": "Back cover",
+   "parts": [
+    {
+     "stl": "builder/parts/Pi-Mesh-Case-Back-Cover-1.stl",
+     "w": 114.4,
+     "d": 86.8,
+     "h": 8.2
+    }
+   ],
+   "fil": [
+    "PETG",
+    "PLA"
+   ],
+   "infill": 20,
+   "minutes": {
+    "PLA": 47,
+    "PETG": 56
+   },
+   "grams": {
+    "PLA": 24.5,
+    "PETG": 24.3
+   },
+   "verified": false
+  },
+  {
+   "id": "Plate-Scraper",
+   "project": "Plate Scraper",
+   "projectId": "plate-scraper",
+   "label": "1 scraper",
+   "parts": [
+    {
+     "stl": "builder/parts/Plate-Scraper-1.stl",
+     "w": 34.0,
+     "d": 98.0,
+     "h": 4.0
+    }
+   ],
+   "fil": [
+    "PETG",
+    "PLA"
+   ],
+   "infill": 20,
+   "minutes": {
+    "PLA": 25,
+    "PETG": 27
+   },
+   "grams": {
+    "PLA": 10.2,
+    "PETG": 10.1
+   },
+   "verified": true
+  },
+  {
+   "id": "Poop-Bin",
+   "project": "A1 mini Poop Bin",
+   "projectId": "poop-bin",
+   "label": "Poop bin",
+   "parts": [
+    {
+     "stl": "builder/parts/Poop-Bin-1.stl",
+     "w": 105.0,
+     "d": 125.0,
+     "h": 75.0
+    }
+   ],
+   "fil": [
+    "PETG",
+    "PLA"
+   ],
+   "infill": 20,
+   "minutes": {
+    "PLA": 120,
+    "PETG": 158
+   },
+   "grams": {
+    "PLA": 79.7,
+    "PETG": 79.2
+   },
+   "verified": true
+  },
+  {
+   "id": "Greenworks-80V-Fan-5wall",
+   "project": "Greenworks 80V Blower Fan (BLB489)",
+   "projectId": "greenworks-80v-fan",
+   "label": "Fan (5 walls, 40% infill, tree supports)",
+   "parts": [
+    {
+     "stl": "builder/parts/Greenworks-80V-Fan-5wall-1.stl",
+     "w": 98.0,
+     "d": 98.0,
+     "h": 39.4
+    }
+   ],
+   "fil": [
+    "PETG"
+   ],
+   "infill": 20,
+   "minutes": {
+    "PETG": 271
+   },
+   "grams": {
+    "PETG": 73.8
+   },
+   "verified": false
+  }
+ ]
+}

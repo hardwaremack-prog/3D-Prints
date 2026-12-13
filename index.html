@@ -197,6 +197,7 @@ footer a{color:inherit}
         <li>Sends parts from this page to the printer over Wi-Fi, from your iPhone or PC.</li>
         <li><b>Print now</b> starts the print and confirms the printer really started.</li>
         <li><b>Queue</b>: line parts up; when one finishes, clear the plate and tap <b>Plate cleared, start next</b>.</li>
+        <li><b>Plate Builder</b>: mix parts from any projects on one plate in 3D, let it arrange them (and <b>Fill the rest</b>), then print them as one job.</li>
         <li>Live <b>Status</b> (% done, time left, layer, temperatures) and <b>Camera</b>.</li>
         <li><b>Timelapses</b> of every print, one picture per layer, to play on your iPhone.</li>
       </ul>
@@ -207,6 +208,7 @@ footer a{color:inherit}
         <div class="acts">
           <a class="btn primary sm" href="Install-Print-Helper.cmd" download>Install on this PC (Windows)</a>
           <a class="btn ghost sm" id="ph-open" href="#helper">Open my Print Helper</a>
+          <a class="btn ghost sm" id="ph-builder" href="#helper">Plate Builder</a>
           <a class="btn ghost sm" href="install.html">Set up on a new PC</a>
           <a class="btn ghost sm" href="Print-Helper.zip" download>Download (.zip)</a>
         </div>
@@ -388,9 +390,14 @@ fetch("print-helper/version.json?t=" + Date.now()).then(r => r.json()).then(v =>
   document.getElementById("ph-notes").textContent = v.notes ? "New: " + v.notes : "";
 }).catch(() => { document.getElementById("ph-ver").textContent = "Newest version: see the app"; });
 const phOpen = document.getElementById("ph-open");
-const setPhOpen = () => { if (helperUrl) { phOpen.href = helperUrl; phOpen.target = "a1-print-helper"; } else { phOpen.href = "#helper"; phOpen.removeAttribute("target"); } };
+const phBuilder = document.getElementById("ph-builder");
+const setPhOpen = () => {
+  for (const [a, path] of [[phOpen, ""], [phBuilder, "/builder"]]) {
+    if (helperUrl) { a.href = helperUrl.replace(/\/+$/, "") + path; a.target = "a1-print-helper"; } else { a.href = "#helper"; a.removeAttribute("target"); }
+  }
+};
 setPhOpen();
-phOpen.addEventListener("click", e => { if (!helperUrl) { e.preventDefault(); document.getElementById("helper").scrollIntoView({behavior:"smooth", block:"center"}); document.getElementById("helper").focus(); } });
+[phOpen, phBuilder].forEach(a => a.addEventListener("click", e => { if (!helperUrl) { e.preventDefault(); document.getElementById("helper").scrollIntoView({behavior:"smooth", block:"center"}); document.getElementById("helper").focus(); } }));
 const hIn = document.getElementById("helper");
 hIn.value = helperUrl;
 hIn.addEventListener("change", () => {
