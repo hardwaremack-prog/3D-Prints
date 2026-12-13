@@ -1,4 +1,4 @@
 {
-  "version": "2.3.2",
-  "notes": "Reloading a Send or Print now page in Safari can no longer start the same print again."
+  "version": "2.3.3",
+  "notes": "Smoother prints: Print now turns on flow calibration and turns off the printer's own timelapse (its head parking left blobs). The helper still records its timelapse."
 }

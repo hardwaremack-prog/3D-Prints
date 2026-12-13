@@ -18,7 +18,7 @@ settings.json next to this file and are kept when it updates itself.
 import html, io, json, os, socket, ssl, ftplib, subprocess, sys, threading, time, urllib.parse, urllib.request, zipfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-VERSION = "2.3.2"
+VERSION = "2.3.3"
 PORT = 8800
 SITE = "https://hardwaremack-prog.github.io/3D-Prints/"
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -322,8 +322,8 @@ def start_print(s, name):
         "sequence_id": "0", "command": "project_file", "param": "Metadata/plate_1.gcode",
         "project_id": "0", "profile_id": "0", "task_id": "0", "subtask_id": "0",
         "subtask_name": task, "url": f"ftp:///{name}",
-        "md5": "", "timelapse": True, "bed_type": "auto", "bed_levelling": True,
-        "flow_cali": False, "vibration_cali": True, "layer_inspect": False, "use_ams": False}}
+        "md5": "", "timelapse": False, "bed_type": "auto", "bed_levelling": True,
+        "flow_cali": True, "vibration_cali": True, "layer_inspect": False, "use_ams": False}}
     link = PrinterLink(s)
     try:
         link.pushall()
