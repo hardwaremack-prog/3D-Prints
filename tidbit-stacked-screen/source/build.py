@@ -17,41 +17,64 @@ YC   = 16.07         # board centre line (= USB opening centre)
 ROWA, ROWB = YC+11.43, YC-11.43
 pin  = lambda k: BX0+0.94+(k-1)*2.54       # k counted from USB end
 H    = 6.0           # OLED PCB underside above ESP32 PCB top  <-- the standard
-OL_X0, OL_X1 = 7.05, 34.85                 # OLED PCB along the board
-OL_Y1 = ROWA+2.0; OL_Y0 = OL_Y1-27.8       # OLED PCB across the board
+HDR_C = (pin(6)+pin(9))/2                  # centre of the screen's 4 pins
+OL_X0, OL_X1 = HDR_C-13.75, HDR_C+13.75    # OLED PCB along the board (27.5, header centred)
+OL_Y1 = ROWA+2.5; OL_Y0 = OL_Y1-27.8       # OLED PCB across the board (27.8)
+T_OL = 1.2                                 # OLED PCB thickness (datasheet)
+GL = (OL_X0+0.4, OL_X1-0.4, OL_Y0+2.6, OL_Y1-5.6)   # glass panel footprint on the PCB
 BTN = {'BOOT':(7.2,8.2),'EN':(7.2,24.3)}   # plunger centres (from verified v5 pegs)
 
-# ---------------- the jig v2 (z relative to ESP32 PCB top) ----------------
-# v2: covers the whole screen, rests the screen on 4 corner pads only (its back is
-# full of parts), and the button levers now sit just above EN/BOOT, ending at the board edge.
+# ---------------- the jig v3 (z relative to ESP32 PCB top) ----------------
+# v3: sits in a fitted pocket around the ESP32 module can, stops against the back of the
+# USB-C port, and holds the screen with end walls + corner hooks (hook in at the USB end,
+# click down at the module end). Screen still rests on 4 corner pads; its back stays clear.
 zb  = 2.20           # jig underside = bed side when printing (0.3 mm over a ~1.9 mm button)
-zs  = 3.10           # pocket ceiling over the ESP32 module can (this is what the jig sits on)
-zu  = 3.25           # pocket ceiling over the USB-C shell
-zp  = 2.75           # pocket ceiling over pin solder joints and the USB chip area
+zs  = 3.15           # pocket ceiling over the ESP32 module can (what the jig sits on)
+zu  = 3.30           # pocket ceiling over the USB-C shell
+zp  = 2.75           # pocket ceiling over pin solder joints and the chip area
 zf  = H - 1.8        # floor under the screen: 1.8 mm room for the parts on its back
 LEV = 0.8            # lever thickness
-JX0, JX1, JY0, JY1 = 6.4, 35.0, 3.0, 29.5
-J = [box(JX0, JX1, JY0, JY1, zb, zf)]
+CAN = (28.0, 46.3, YC-8.7, YC+8.6)          # module shield can, measured from your photo
+JX0, JX1, JY0, JY1 = 6.4, CAN[1]+1.4, 2.65, OL_Y1+0.95
+ZH  = H + T_OL + 0.1                        # underside of the screen hooks
+def prism_xz(pts, y0, y1):                  # polygon in (x,z), extruded along y
+    return mf.Manifold.extrude(mf.CrossSection([pts]), y1-y0).rotate([90,0,0]).translate([0,y1,0])
+J = [box(JX0, JX1, JY0, JY1, zb, zf),
+     box(OL_X1+1.9, JX1, JY0, JY1, zf-0.01, 5.2)]          # stiff handle over the module (0.9 gap lets the hook fingers flex)
 # 4 corner pads the screen sits on (corners are clear of parts on the screen's back)
-PADS = [(7.3,10.3, 3.0,5.6), (31.6,34.6, 3.0,5.6), (7.3,10.3, 26.6,29.3), (31.6,34.6, 25.9,29.3)]
-for (x0,x1,y0,y1) in PADS: J.append(box(x0,x1,y0,y1, zf-0.01, H))
-J.append(box(6.35, 6.95, 12.0, 20.0, zb, H+1.0))          # end fence, USB end
-J.append(box(35.0, 35.6, 9.0, 23.0, zb, H+1.0))           # end fence, module end
+cy = [(JY0, OL_Y0+2.4), (OL_Y1-3.2, OL_Y1-0.2)]
+for (y0,y1) in cy:
+    for (x0,x1) in ((OL_X0+0.2, OL_X0+3.2), (OL_X1-3.2, OL_X1-0.2)):
+        J.append(box(x0,x1,y0,y1, zf-0.01, H))
+# screen end walls with corner hooks
+hy = [(JY0, OL_Y0+2.4), (26.6, OL_Y1-0.2)]              # hook spans (outside the glass)
+for (y0,y1) in hy:
+    # USB end: rigid lip, 0.65 mm over the screen; tuck this end in first
+    xo, xi, xt = OL_X0-1.05, OL_X0-0.15, OL_X0+0.5
+    J.append(prism_xz([(xo,zf-0.01),(xi,zf-0.01),(xi,ZH),(xt,ZH),(xt,ZH+0.45),(xi,ZH+0.9),(xo,ZH+0.9)], y0, y1))
+    # module end: springy finger, 0.35 mm hook with a ramp so the screen clicks down past it
+    xo, xi, xt = OL_X1+1.0, OL_X1+0.15, OL_X1-0.35
+    J.append(prism_xz([(xi,zf-0.01),(xo,zf-0.01),(xo,ZH+0.8),(xi,ZH+0.8),(xt,ZH+0.35),(xt,ZH),(xi,ZH)], y0, y1))
+J.append(box(OL_X0-1.05, OL_X0-0.15, 10.6, 21.9, zf-0.01, H+0.9))   # USB-end fence between levers
+J.append(box(OL_X1+0.15, OL_X1+1.1, 6.0, 24.6, zf-0.01, H+0.9))    # module-end fence
+for (x0,x1) in ((OL_X0+0.5, OL_X0+3.2), (OL_X1-3.2, OL_X1-0.5)):    # stops on the pin edge
+    J.append(box(x0, x1, OL_Y1+0.15, JY1, zf-0.01, H+0.9))
 jig = U(J)
-jig = jig - box(26.0, 40, YC-9.15, YC+9.15, zb-1, zs)     # sits on the module can
-jig = jig - box(5.0, 11.2, YC-4.9, YC+4.9, zb-1, zu)      # sits on the USB-C shell
-jig = jig - box(9.5, 26.2, YC-6.0, YC+6.0, zb-1, zp)      # USB chip / regulator area
+jig = jig - box(CAN[0]-0.4, CAN[1]+0.4, CAN[2]-0.4, CAN[3]+0.4, zb-1, zs)   # fitted pocket around the can
+jig = jig - box(2.0, BX0+5.95+0.2, YC-4.75, YC+4.75, zb-1, zu)  # USB-C pocket; its back wall is the stop
+jig = jig - box(BX0+5.95+1.25, 26.2, YC-6.0, YC+6.0, zb-1, zp)  # CP2102 + small parts
+jig = jig - box(20.0, 26.4, YC-8.0, YC+6.0, zb-1, zp)           # AMS1117 regulator + big capacitor
 jig = jig - box(0, 60, -5, ROWB+1.6, zb-1, zp)            # pin solder joints, far row
 jig = jig - box(0, 60, ROWA-1.6, 45, zb-1, zp)            # pin solder joints, screen-pin row
 # thin rims just outside the board edges so the pin pockets print as clean bridges
 jig = jig + box(JX0, JX1, JY0, JY0+0.4, zb, zf) + box(JX0, JX1, JY1-0.4, JY1, zb, zf)
 jig = jig - box(16.3, 27.4, ROWA-1.8, 40, zb-1, H+3)      # screen header + side access for the iron
-# button levers: flat on the bed side, tip ends at the board edge, nub-free
+# button levers: flat on the bed side, tip ends at the board edge
 ROOT = {'BOOT':19.0, 'EN':14.5}
 for nm,(bx,by) in BTN.items():
     jig = jig - box(3.0, ROOT[nm], by-2.1, by+2.1, zb-1, H+3)
     jig = jig + box(4.6, ROOT[nm]+0.6, by-1.5, by+1.5, zb, zb+LEV)
-jig = jig - box(6.35, 7.0, 15.4, 16.7, H+0.4, H+1.1)      # notch on the fence marks the USB end
+jig = jig - box(OL_X0-1.06, OL_X0-0.5, 15.4, 16.7, H+0.4, H+1.0)   # notch marks the USB end
 jig_base = jig.translate([0,0,ZB])                     # in case coordinates
 
 # ---------------- trim gauge ----------------
@@ -75,17 +98,17 @@ CE = 20.4 + D                                               # new ceiling (22.0)
 TOP = CE + 1.6
 lid = lid + box(2.4, 44.0, 2.4, 34.2, CE, TOP)              # close old window + old flaps
 # window over the glass, chamfered on top
-wx0,wx1,wy0,wy1 = 8.0, 34.0, 9.5, 24.5
+wx0,wx1,wy0,wy1 = HDR_C-13.4, HDR_C+12.6, 9.5, 24.5
 win = mf.Manifold.extrude(mf.CrossSection([[ [wx0,wy0],[wx1,wy0],[wx1,wy1],[wx0,wy1] ]]), TOP-CE+0.2).translate([0,0,CE-0.1])
 ch  = mf.Manifold.extrude(mf.CrossSection([[ [wx0,wy0],[wx1,wy0],[wx1,wy1],[wx0,wy1] ]]), 0.7, 0, 0, [1.0,1.0])
 # simple chamfer: a slightly larger pocket on the top 0.5 mm
 lid = lid - win - box(wx0-0.5, wx1+0.5, wy0-0.5, wy1+0.5, TOP-0.5, TOP+0.1)
 # room for the screen's far edge (it hangs ~1 mm past the board edge)
-lid = lid - box(6.0, 36.0, 1.2, 2.46, 18.3, CE)
+lid = lid - box(OL_X0-1.2, OL_X1+1.2, 1.2, 2.46, 18.3, CE)
 # clamp pads on the screen's corners (outside the glass)
-OT = ZB + H + 1.6
-for x0 in (7.6, 32.0):
-    for (y0,y1) in ((OL_Y0+0.5, OL_Y0+3.2), (OL_Y1-3.1, OL_Y1-0.3)):
+OT = ZB + H + T_OL
+for x0 in (OL_X0+0.8, OL_X1-3.2):
+    for (y0,y1) in ((OL_Y0+0.3, OL_Y0+2.4), (OL_Y1-3.1, OL_Y1-0.3)):
         lid = lid + box(x0, x0+2.4, y0, y1, OT+0.15, CE+0.01)
 # flex buttons, hinged at the side walls, with pegs down to the jig's levers
 TIP = ZB + zb + LEV + 0.15
@@ -111,14 +134,14 @@ bt = trimesh.load(S+'Tidbit-Case-slim-bottom.stl'); base = base.translate(list(-
 # ---------------- stand-in parts for clash checks ----------------
 P = {}
 P['pcb']    = box(BX0, BX1, YC-12.65, YC+12.65, ZB-1.6, ZB)
-P['module'] = box(BX1-25.5, BX1, YC-9.0, YC+9.0, ZB, ZB+3.1)
+P['module'] = box(CAN[0]-0.8, BX1-0.6, YC-9.0, YC+9.0, ZB, ZB+1.0) + box(CAN[0], CAN[1], CAN[2], CAN[3], ZB, ZB+3.15)
 P['usbc']   = box(BX0-1.4, BX0+5.95, YC-4.47, YC+4.47, ZB, ZB+3.2)
 for nm,(bx,by) in BTN.items():
     P['btn_'+nm] = box(bx-1.75, bx+1.75, by-1.5, by+1.5, ZB, ZB+1.9)
-P['parts']  = box(11.5, 26.0, YC-5.5, YC+5.5, ZB, ZB+1.8)        # CP2102 / LDO / caps envelope
+P['parts']  = box(12.9, 18.3, YC-3.4, YC+2.1, ZB, ZB+0.9) + box(20.6, 25.5, YC-7.6, YC-2.4, ZB, ZB+1.8) + box(21.1, 25.5, YC-0.6, YC+2.6, ZB, ZB+1.9)  # CP2102, AMS1117, tantalum        # CP2102 / LDO / caps envelope
 P['joints'] = U([cyl(pin(k), r, ZB, ZB+1.5, 2.2, 16) for k in range(1,20) for r in (ROWA,ROWB)])
-P['oled']   = box(OL_X0, OL_X1, OL_Y0, OL_Y1, ZB+H, ZB+H+1.6)
-P['glass']  = box(OL_X0+0.55, OL_X1-0.55, OL_Y0+6.0, OL_Y1-4.5, ZB+H+1.6, ZB+H+3.0)
+P['oled']   = box(OL_X0, OL_X1, OL_Y0, OL_Y1, ZB+H, ZB+H+T_OL)
+P['glass']  = box(GL[0], GL[1], GL[2], GL[3], ZB+H+T_OL, ZB+H+T_OL+1.45)
 P['oled_comp'] = U([box(OL_X0+4.0, OL_X1-4.0, OL_Y0, OL_Y0+1.0, ZB+H-0.35, ZB+H), box(OL_X0+4.0, OL_X1-4.0, OL_Y0+1.0, OL_Y1, ZB+H-1.6, ZB+H), box(OL_X0, OL_X1, OL_Y0+4.0, OL_Y1-4.0, ZB+H-1.6, ZB+H)])  # parts + flex on the screen's back (all but the corners)
 P['header'] = box(pin(6)-1.27, pin(9)+1.27, ROWA-1.27, ROWA+1.27, ZB+H-2.5, ZB+H)
 P['opins']  = U([box(pin(k)-0.32, pin(k)+0.32, ROWA-0.32, ROWA+0.32, ZB+1.5, ZB+H-2.5) for k in (6,7,8,9)])

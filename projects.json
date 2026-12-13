@@ -281,26 +281,26 @@
           "z": 0
         }
       ],
-      "size": "Lid 56.6 x 36.6 x 9.9 mm; jig 31 x 26.5 x 4.8 mm",
+      "size": "Lid 56.6 x 36.6 x 9.9 mm; jig 43.1 x 28.3 x 6 mm",
       "material": "Clear PETG (like the snap case), or PLA",
       "plates": [
         {
           "label": "Kit: new lid + jig + pin-trim gauge",
-          "path": "tidbit-stacked-screen/plates/Tidbit-Stacked-Screen-Kit-v2.3mf",
+          "path": "tidbit-stacked-screen/plates/Tidbit-Stacked-Screen-Kit-v3.3mf",
           "sd": {
-            "PLA": "tidbit-stacked-screen/print-ready/Tidbit-Stacked-Screen-Kit-v2-PLA-A1mini.gcode.3mf",
-            "PETG": "tidbit-stacked-screen/print-ready/Tidbit-Stacked-Screen-Kit-v2-PETG-A1mini.gcode.3mf"
+            "PLA": "tidbit-stacked-screen/print-ready/Tidbit-Stacked-Screen-Kit-v3-PLA-A1mini.gcode.3mf",
+            "PETG": "tidbit-stacked-screen/print-ready/Tidbit-Stacked-Screen-Kit-v3-PETG-A1mini.gcode.3mf"
           },
-          "note": "~21-26 min, 8 g"
+          "note": "~24-29 min, 9 g"
         },
         {
           "label": "Jig only (test fit first)",
-          "path": "tidbit-stacked-screen/plates/Stack-Jig-v2-only.3mf",
+          "path": "tidbit-stacked-screen/plates/Stack-Jig-v3-only.3mf",
           "sd": {
-            "PLA": "tidbit-stacked-screen/print-ready/Stack-Jig-v2-only-PLA-A1mini.gcode.3mf",
-            "PETG": "tidbit-stacked-screen/print-ready/Stack-Jig-v2-only-PETG-A1mini.gcode.3mf"
+            "PLA": "tidbit-stacked-screen/print-ready/Stack-Jig-v3-only-PLA-A1mini.gcode.3mf",
+            "PETG": "tidbit-stacked-screen/print-ready/Stack-Jig-v3-only-PETG-A1mini.gcode.3mf"
           },
-          "note": "~5 min, 1.4 g"
+          "note": "~7-8 min, 2.4 g"
         }
       ],
       "files": [
@@ -323,9 +323,23 @@
         {
           "label": "Design script (Python)",
           "path": "tidbit-stacked-screen/source/build.py"
+        },
+        {
+          "label": "Cutaway: screen hooks (PNG)",
+          "path": "tidbit-stacked-screen/images/section-hooks.png"
+        },
+        {
+          "label": "Cutaway: can pocket (PNG)",
+          "path": "tidbit-stacked-screen/images/section-can-pocket.png"
         }
       ],
       "changes": [
+        {
+          "date": "2026-12-12",
+          "time": "2026-12-12T19:58-05:00",
+          "version": "v3",
+          "text": "Jig now drops into a fitted pocket around the ESP32 module's metal can so it sits flat and can't shift, and a wall butts against the back of the USB-C port as a stop. Screen is held by end walls with hooks at all 4 corners: tuck it under the USB-end hooks, then press the other end down until it clicks. Screen size corrected to the datasheet (27.5 x 27.8 mm, 1.2 mm board), lid window and clamp pads moved to match."
+        },
         {
           "date": "2026-12-12",
           "version": "v2",
@@ -1376,5 +1390,5 @@
     }
   ],
   "missing": [],
-  "updated_time": "2026-12-12T19:19-05:00"
+  "updated_time": "2026-12-12T19:58-05:00"
 }
