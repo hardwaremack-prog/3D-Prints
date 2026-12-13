@@ -38,6 +38,15 @@
             "PETG": "star-topper/print-ready/Star-Topper-Sleeve-and-Cover-PETG-A1mini.gcode.3mf"
           },
           "note": "~1 h 30 min, 37 g"
+        },
+        {
+          "label": "Fill the plate: 5 \u00d7 Tree sleeve + back cover",
+          "path": "star-topper/plates/Star-Topper-Sleeve-and-Cover-x5.3mf",
+          "sd": {
+            "PLA": "star-topper/print-ready/Star-Topper-Sleeve-and-Cover-x5-PLA-A1mini.gcode.3mf",
+            "PETG": "star-topper/print-ready/Star-Topper-Sleeve-and-Cover-x5-PETG-A1mini.gcode.3mf"
+          },
+          "note": "5 at once, one job: ~7 h 18 min, 187 g"
         }
       ],
       "files": [
@@ -102,6 +111,15 @@
             "PETG": "lightshow16-case/print-ready/LightShow16-Case-PETG-A1mini.gcode.3mf"
           },
           "note": "~70-80 min, 32 g"
+        },
+        {
+          "label": "Fill the plate: 3 \u00d7 Base + cover",
+          "path": "lightshow16-case/plates/LightShow16-Case-x3.3mf",
+          "sd": {
+            "PLA": "lightshow16-case/print-ready/LightShow16-Case-x3-PLA-A1mini.gcode.3mf",
+            "PETG": "lightshow16-case/print-ready/LightShow16-Case-x3-PETG-A1mini.gcode.3mf"
+          },
+          "note": "3 at once, one job: ~3 h 26 min, 97 g"
         }
       ],
       "files": [
@@ -294,6 +312,15 @@
           "note": "~48-58 min, 21 g"
         },
         {
+          "label": "Fill the plate: 3 \u00d7 Full case: base + lid + jig",
+          "path": "tidbit-stacked-screen/plates/Tidbit-Stacked-Case-Full-v3.5-x3.3mf",
+          "sd": {
+            "PLA": "tidbit-stacked-screen/print-ready/Tidbit-Stacked-Case-Full-v3.5-x3-PLA-A1mini.gcode.3mf",
+            "PETG": "tidbit-stacked-screen/print-ready/Tidbit-Stacked-Case-Full-v3.5-x3-PETG-A1mini.gcode.3mf"
+          },
+          "note": "3 at once, one job: ~2 h 24 min, 63 g"
+        },
+        {
           "label": "Lid only (keep your base and jig)",
           "path": "tidbit-stacked-screen/plates/Stack-Lid-v3.5-only.3mf",
           "sd": {
@@ -301,6 +328,15 @@
             "PETG": "tidbit-stacked-screen/print-ready/Stack-Lid-v3.5-only-PETG-A1mini.gcode.3mf"
           },
           "note": "~17-21 min, 6.6 g"
+        },
+        {
+          "label": "Fill the plate: 10 \u00d7 Lid only (keep your base and jig)",
+          "path": "tidbit-stacked-screen/plates/Stack-Lid-v3.5-only-x10.3mf",
+          "sd": {
+            "PLA": "tidbit-stacked-screen/print-ready/Stack-Lid-v3.5-only-x10-PLA-A1mini.gcode.3mf",
+            "PETG": "tidbit-stacked-screen/print-ready/Stack-Lid-v3.5-only-x10-PETG-A1mini.gcode.3mf"
+          },
+          "note": "10 at once, one job: ~2 h 46 min, 66 g"
         },
         {
           "label": "Kit: lid + jig + pin-trim gauge",
@@ -312,6 +348,15 @@
           "note": "~25-30 min, 9.3 g"
         },
         {
+          "label": "Fill the plate: 5 \u00d7 Kit: lid + jig + pin-trim gauge",
+          "path": "tidbit-stacked-screen/plates/Tidbit-Stacked-Screen-Kit-v3.5-x5.3mf",
+          "sd": {
+            "PLA": "tidbit-stacked-screen/print-ready/Tidbit-Stacked-Screen-Kit-v3.5-x5-PLA-A1mini.gcode.3mf",
+            "PETG": "tidbit-stacked-screen/print-ready/Tidbit-Stacked-Screen-Kit-v3.5-x5-PETG-A1mini.gcode.3mf"
+          },
+          "note": "5 at once, one job: ~2 h 4 min, 47 g"
+        },
+        {
           "label": "Jig only",
           "path": "tidbit-stacked-screen/plates/Stack-Jig-v3.1-only.3mf",
           "sd": {
@@ -319,6 +364,15 @@
             "PETG": "tidbit-stacked-screen/print-ready/Stack-Jig-v3.1-only-PETG-A1mini.gcode.3mf"
           },
           "note": "~7-8 min, 2.4 g"
+        },
+        {
+          "label": "Fill the plate: 12 \u00d7 Jig only",
+          "path": "tidbit-stacked-screen/plates/Stack-Jig-v3.1-only-x12.3mf",
+          "sd": {
+            "PLA": "tidbit-stacked-screen/print-ready/Stack-Jig-v3.1-only-x12-PLA-A1mini.gcode.3mf",
+            "PETG": "tidbit-stacked-screen/print-ready/Stack-Jig-v3.1-only-x12-PETG-A1mini.gcode.3mf"
+          },
+          "note": "12 at once, one job: ~1 h 17 min, 29 g"
         }
       ],
       "files": [
@@ -451,6 +505,15 @@
             "PETG": "shelf-case/print-ready/Shelf-Case-PETG-A1mini.gcode.3mf"
           },
           "note": "~55 min-1 h 5 min, 24 g"
+        },
+        {
+          "label": "Fill the plate: 2 \u00d7 Case (base + lid + SD cap)",
+          "path": "shelf-case/plates/Shelf-Case-x2.3mf",
+          "sd": {
+            "PLA": "shelf-case/print-ready/Shelf-Case-x2-PLA-A1mini.gcode.3mf",
+            "PETG": "shelf-case/print-ready/Shelf-Case-x2-PETG-A1mini.gcode.3mf"
+          },
+          "note": "2 at once, one job: ~1 h 47 min, 49 g"
         }
       ],
       "files": [
@@ -596,7 +659,7 @@
         {
           "date": "2026-12-12",
           "version": "v3.1",
-          "text": "\"V3\" engraved on the lid top. PETG files now use the anti-stringing settings (255°C, longer retract, wipe, travel stays over the part).",
+          "text": "\"V3\" engraved on the lid top. PETG files now use the anti-stringing settings (255\u00b0C, longer retract, wipe, travel stays over the part).",
           "time": "2026-12-12T02:33-05:00"
         },
         {
@@ -945,6 +1008,15 @@
           }
         },
         {
+          "label": "Fill the plate: 3 \u00d7 Dash Node (body + lid)",
+          "path": "heltec-car-mounts/plates/Dash-Node-x3.3mf",
+          "sd": {
+            "PLA": "heltec-car-mounts/print-ready/Dash-Node-x3-PLA-A1mini.gcode.3mf",
+            "PETG": "heltec-car-mounts/print-ready/Dash-Node-x3-PETG-A1mini.gcode.3mf"
+          },
+          "note": "3 at once, one job: ~3 h 33 min, 93 g"
+        },
+        {
           "label": "Shelf Brick (body + lid + SD tray)",
           "path": "heltec-car-mounts/plates/Shelf-Brick.3mf",
           "note": "~1-1.2 h",
@@ -952,6 +1024,15 @@
             "PLA": "heltec-car-mounts/print-ready/Shelf-Brick-PLA-A1mini.gcode.3mf",
             "PETG": "heltec-car-mounts/print-ready/Shelf-Brick-PETG-A1mini.gcode.3mf"
           }
+        },
+        {
+          "label": "Fill the plate: 2 \u00d7 Shelf Brick (body + lid + SD tray)",
+          "path": "heltec-car-mounts/plates/Shelf-Brick-x2.3mf",
+          "sd": {
+            "PLA": "heltec-car-mounts/print-ready/Shelf-Brick-x2-PLA-A1mini.gcode.3mf",
+            "PETG": "heltec-car-mounts/print-ready/Shelf-Brick-x2-PETG-A1mini.gcode.3mf"
+          },
+          "note": "2 at once, one job: ~1 h 59 min, 59 g"
         }
       ],
       "views": [
@@ -1071,6 +1152,15 @@
           }
         },
         {
+          "label": "Fill the plate: 2 \u00d7 Case (front + back + button bar)",
+          "path": "tidbit-computer/plates/Case-x2.3mf",
+          "sd": {
+            "PLA": "tidbit-computer/print-ready/Tidbit-Case-x2-PLA-A1mini.gcode.3mf",
+            "PETG": "tidbit-computer/print-ready/Tidbit-Case-x2-PETG-A1mini.gcode.3mf"
+          },
+          "note": "2 at once, one job: ~6 h 10 min, 133 g"
+        },
+        {
           "label": "Mouse (base + top)",
           "path": "tidbit-computer/plates/Mouse.3mf",
           "sd": {
@@ -1134,6 +1224,15 @@
             "PLA": "tidbit-computer/print-ready/Keyboard-Keycaps-and-Feet-PLA-A1mini.gcode.3mf",
             "PETG": "tidbit-computer/print-ready/Keyboard-Keycaps-and-Feet-PETG-A1mini.gcode.3mf"
           }
+        },
+        {
+          "label": "Fill the plate: 6 \u00d7 Keycaps + feet",
+          "path": "tidbit-computer/plates/Keyboard-Keycaps-and-Feet-x6.3mf",
+          "sd": {
+            "PLA": "tidbit-computer/print-ready/Keyboard-Keycaps-and-Feet-x6-PLA-A1mini.gcode.3mf",
+            "PETG": "tidbit-computer/print-ready/Keyboard-Keycaps-and-Feet-x6-PETG-A1mini.gcode.3mf"
+          },
+          "note": "6 at once, one job: ~2 h 22 min, 47 g"
         }
       ],
       "views": [
@@ -1444,7 +1543,7 @@
         {
           "date": "2026-12-12",
           "version": "v1",
-          "text": "Added the MakerWorld design (fits the BLB489, ~186 prints, 4.3 stars) with a stronger print profile: 5 walls instead of 2, 40% infill instead of 15%, PETG at 255 °C, tree supports. Run it briefly with the housing closed and safety glasses on before real use.",
+          "text": "Added the MakerWorld design (fits the BLB489, ~186 prints, 4.3 stars) with a stronger print profile: 5 walls instead of 2, 40% infill instead of 15%, PETG at 255 \u00b0C, tree supports. Run it briefly with the housing closed and safety glasses on before real use.",
           "time": "2026-12-12T02:33-05:00"
         }
       ]
