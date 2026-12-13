@@ -83,7 +83,7 @@
           "date": "2026-12-13",
           "version": "v2",
           "text": "Fixed the sleeve print going wild: the dovetail rail used to start 0.4 mm above the bed, so its first layers were printed in mid-air, curled up and got hit by the nozzle, knocking the tall 80 mm sleeve loose. The rail now sits flat on the bed, and the sleeve plates print with a brim so the tall tube stays stuck down.",
-          "time": "2026-12-13T15:30-05:00"
+          "time": "2026-12-13T15:29-05:00"
         }
       ]
     },
@@ -1556,5 +1556,5 @@
     }
   ],
   "missing": [],
-  "updated_time": "2026-12-13T15:30-05:00"
+  "updated_time": "2026-12-13T15:29-05:00"
 }
