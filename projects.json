@@ -651,7 +651,7 @@
             "PLA": "shelf-case/print-ready/Shelf-Case-PLA-A1mini.gcode.3mf",
             "PETG": "shelf-case/print-ready/Shelf-Case-PETG-A1mini.gcode.3mf"
           },
-          "note": "~58 min-1 h 8 min, 26 g"
+          "note": "~1 h 2 min-1 h 16 min, 26 g"
         },
         {
           "label": "Fill the plate: 2 \u00d7 Case (base + lid + SD cap)",
@@ -660,7 +660,7 @@
             "PLA": "shelf-case/print-ready/Shelf-Case-x2-PLA-A1mini.gcode.3mf",
             "PETG": "shelf-case/print-ready/Shelf-Case-x2-PETG-A1mini.gcode.3mf"
           },
-          "note": "2 at once, one job: ~1 h 56 min-2 h 13 min, 52 g"
+          "note": "2 at once, one job: ~2 h 3 min-2 h 30 min, 52 g"
         }
       ],
       "files": [
@@ -682,6 +682,12 @@
         }
       ],
       "changes": [
+        {
+          "date": "2026-12-14",
+          "version": "v5",
+          "time": "2026-12-14T17:20-05:00",
+          "text": "From your v4 test print (buttons and screen confirmed good): the SD collar ledge on the base and lid now sticks out 6 mm (was 3), so the cap has twice as much to hold onto, with finger scoops top and bottom so you can still pinch the card out. The click bumps sit in matching grooves when the cap is fully on. SHELF is flipped the right way up, bigger (8.5 mm, was 7) and centred in the open area by the SD cap. Anti-string: the slicer now pulls the filament back on every move longer than 0.5 mm (before, moves under 2 mm had none, and the collar is full of short hops), and the PETG outer walls print slower. Base, lid and cap all changed: reprint all three."
+        },
         {
           "date": "2026-12-14",
           "version": "v4",
@@ -1725,5 +1731,5 @@
     }
   ],
   "missing": [],
-  "updated_time": "2026-12-14T14:55-05:00"
+  "updated_time": "2026-12-14T17:20-05:00"
 }

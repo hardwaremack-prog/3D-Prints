@@ -122,9 +122,11 @@ def text_xs(txt, h):
     cs = CrossSection()
     for p in polys: cs = cs + CrossSection([ccw([tuple(q) for q in p])])   # S H E L F have no holes: plain union
     b = cs.bounds(); sc = h / (b[3]-b[1]); return cs.scale((sc, sc)), sc
-TXT_H = 7.0
-tcs, _ = text_xs("SHELF", TXT_H); b = tcs.bounds()
-tcx, tcy = (wx0 + wx1)/2 + 2.5, (Y0 + 0.0 + wy0 - 0.5)/2 - 0.3
+TXT_H = 8.5                                             # v5: bigger (was 7.0); ~38 mm wide
+TXT_SIDE = 'sd'                                          # v5: which band: 'sd' (SD-cap edge) or 'en' (EN-side edge)
+tcs, _ = text_xs("SHELF", TXT_H); tcs = tcs.rotate(180); b = tcs.bounds()   # v5: flipped 180 (v4 read upside down)
+tcx = (X0 + X1)/2 + 1.5                                  # v5: centred side to side (nudged clear of the button flaps)
+tcy = (Y0 - WALL + wy0)/2 - 0.8 if TXT_SIDE == 'sd' else (wy1 + Y1 + WALL)/2 + 0.3
 tcs = tcs.translate((tcx-(b[0]+b[2])/2, tcy-(b[1]+b[3])/2))
 lid = lid - Manifold.extrude(tcs, 1.0).translate((0,0,z_top-0.6))
 # the lid is ~2 mm taller than v1: stiffening bands inside the top of both long walls keep the snap firm
@@ -134,7 +136,7 @@ lid = lid + box(fx1+s_+0.6, X1-1.0, Y1-1.2, Y1+0.01, z_ceil-2.0, z_ceil+0.05)
 
 # ================= SD CARD SLOT + POP-ON CAP =================
 SLOT_W, SLOT_Z0, SLOT_Z1 = 15.0, zb-3.5, zb+5.5        # tall slot: works whether the card sits a bit high or low
-COL, COL_OUT = 3.0, 3.0                                 # collar frame width, how far it stands off the wall
+COL, COL_OUT = 3.0, 6.0                                 # collar frame width, how far it stands off the wall (v5: 6.0, was 3.0 - longer ledge for the cap to grip)
 sdx = BL/2                                              # module + card are centred on the board
 wall_out = Y0 - WALL
 slot = box(sdx-SLOT_W/2, sdx+SLOT_W/2, wall_out-COL_OUT-1, Y0+0.5, SLOT_Z0, SLOT_Z1)
@@ -144,9 +146,12 @@ cx_r, cx_l = sdx+SLOT_W/2+COL, sdx-SLOT_W/2-COL
 CAPSNAP = 0.8                                           # v4: 0.8 (v2-v3 0.65) so the click still bites 0.55 mm with the 0.25 clearance
 bz0, bz1 = SLOT_Z0-COL+0.8, SLOT_Z1+COL-0.8          # v4: bumps run the full collar height (base AND lid halves), was base only
 def endbump(x, sgn):
-    pts = [(x-sgn*0.01, wall_out-COL_OUT+0.3), (x+sgn*CAPSNAP, wall_out-1.2), (x-sgn*0.01, wall_out-0.9)]
+    pts = [(x-sgn*0.01, wall_out-3.0), (x+sgn*CAPSNAP, wall_out-1.2), (x-sgn*0.01, wall_out-0.9)]   # v5: fixed 2.1 mm bump near the wall
     cs = CrossSection([ccw(pts)]); return Manifold.extrude(cs, bz1-bz0).translate((0,0,bz0))
 collar = collar + endbump(cx_r, 1) + endbump(cx_l, -1)
+# v5: finger scoops top and bottom of the collar's outer end, so you can still pinch the card out
+for zc in (SLOT_Z0-COL/2, SLOT_Z1+COL/2):
+    collar = collar - box(sdx-5.0, sdx+5.0, wall_out-COL_OUT-1, wall_out-COL_OUT+3.0, zc-COL, zc+COL)
 lower = box(-50, 150, -80, 80, -1, z_seam)
 bot = bot + (collar ^ lower) - slot - box(sdx-SLOT_W/2, sdx+SLOT_W/2, wall_out-COL_OUT-1, Y0+0.5, SLOT_Z0, z_seam+3.2)   # also clear the lip inside the slot
 lid = lid + (collar - lower) - slot
@@ -154,14 +159,14 @@ assert SLOT_Z1+COL < z_top and SLOT_Z0-COL > 0
 
 # cap: a cup that slides over the collar and covers the card end
 CLR, CW = 0.25, 1.4                                     # v4: sliding clearance 0.25 (leftover fuzz can't jam it); the crush ribs below set the fit
-CARD_OUT = 5.5                                          # room for the card sticking out past the collar
+CARD_OUT = 2.5                                          # room past the collar end (v5: the longer collar already covers most of the card)
 ix0, ix1 = cx_l-CLR, cx_r+CLR
 iz0, iz1 = SLOT_Z0-COL-CLR, SLOT_Z1+COL+CLR
 iy1 = wall_out - 0.2                                    # cap rim stops just short of the case wall
 iy0 = wall_out - COL_OUT - CARD_OUT
 cap = box(ix0-CW, ix1+CW, iy0-CW, iy1, iz0-CW, iz1+CW) - box(ix0, ix1, iy0, iy1+1, iz0, iz1)
 for x, sgn in ((ix1, 1), (ix0, -1)):                    # grooves for the collar bumps
-    cap = cap - box(min(x, x+sgn*(CAPSNAP+0.15)), max(x, x+sgn*(CAPSNAP+0.15)), wall_out-2.9, wall_out-0.3, bz0-0.3, bz1+0.3)
+    cap = cap - box(min(x, x+sgn*(CAPSNAP+0.15)), max(x, x+sgn*(CAPSNAP+0.15)), wall_out-3.3, wall_out-0.3, bz0-0.3, bz1+0.3)
 cap = cap - Manifold.hull(box(ix0-0.5,ix1+0.5,iy1-0.01,iy1+0.5,iz0-0.5,iz1+0.5) + box(ix0,ix1,iy1-0.8,iy1-0.79,iz0,iz1))   # v3: 0.5 mm lead-in
 # v4 crush ribs: 3 on the inside top + 3 on the inside bottom, 0.15 mm interference. They squash a little on the
 # first push, so the fit comes out snug every time even when the print is a bit over or under size.
