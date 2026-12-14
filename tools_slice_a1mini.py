@@ -33,7 +33,7 @@ if not os.environ.get("KEEP_POS"): m.apply_translation(-m.bounds[0] + [90 - m.ex
 m.export("work/plate.stl")
 mn = m.bounds[0][:2]; mx = m.bounds[1][:2]; sz = mx - mn; zmax = m.bounds[1][2]
 V = dict(filament_type=fil, bed_temperature_initial_layer_single=F["bed"], initial_no_support_extruder=0, initial_extruder=0,
-         nozzle_temperature_initial_layer=F["temp"], nozzle_temperature=F["temp"], nozzle_diameter=0.4,
+         nozzle_temperature_initial_layer=F["temp"] + int(os.environ.get('FIRST_TEMP_ADD','0')), nozzle_temperature=F["temp"], nozzle_diameter=0.4,
          flush_volumetric_speeds=F["maxvol"], flush_temperatures=F["temp"], outer_wall_volumetric_speed=F["maxvol"],
          curr_bed_type="Textured PEI Plate", max_layer_z=round(zmax,2), spiral_mode=False, print_sequence="by layer")
 s = start_t
@@ -70,7 +70,7 @@ retract_layer_change = 1
 wipe = {F.get('wipe',0)}
 avoid_crossing_perimeters = {F.get('avoid',0)}
 temperature = {F['temp']}
-first_layer_temperature = {F['temp']}
+first_layer_temperature = {F['temp'] + int(os.environ.get('FIRST_TEMP_ADD','0'))}
 bed_temperature = {F['bed']}
 first_layer_bed_temperature = {F['bed']}
 extrusion_multiplier = {F['flow']}
@@ -103,7 +103,7 @@ top_solid_infill_speed = 120
 gap_fill_speed = 50
 bridge_speed = 50
 small_perimeter_speed = 50
-first_layer_speed = 40
+first_layer_speed = {os.environ.get('FIRST_SPEED','40')}
 travel_speed = 500
 perimeter_acceleration = 5000
 external_perimeter_acceleration = 4000
@@ -116,7 +116,7 @@ support_material = 0
 skirts = 0
 brim_width = {os.environ.get("BRIM", "0")}
 extrusion_width = 0.42
-first_layer_extrusion_width = 0.5
+first_layer_extrusion_width = {os.environ.get('FIRST_WIDTH','0.5')}
 external_perimeter_extrusion_width = 0.42
 seam_position = aligned
 complete_objects = 0

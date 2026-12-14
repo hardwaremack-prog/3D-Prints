@@ -1,8 +1,12 @@
 # The Shelf Case: change log
 
-Snap-together case for the NodeMCU-32S + yellow/blue OLED + microSD module, with a pop-on cap that shields the SD card, EN/BOOT flex buttons and SHELF on the lid.
+Snap-together case for the NodeMCU-32S with the OLED soldered on its pins (Tidbit Stacked Screen standard) + microSD module, with a pop-on cap that shields the SD card, EN/BOOT flex buttons and SHELF on the lid.
 
 Page: https://hardwaremack-prog.github.io/3D-Prints/changelog.html?p=shelf-case
+
+## v2 (2026-12-14 01:40 ET)
+
+Fitted to the screen as you actually mount it: soldered onto the ESP32 pins 6 mm up (Tidbit Stacked Screen standard), not centred in clips. Window moved 7 mm toward the USB end and 3 mm toward the SD side so it sits on the glass; lid 1.9 mm taller with corner pads over the screen and stiffening bands so it still snaps. EN/BOOT legs moved 1.7 mm toward the USB end and slimmed to 2 mm so they drop beside the screen edge onto the buttons. SD cap: click bumps 0.65 mm (was 0.4), snugger fit, thicker walls, so it stays on. Print files re-sliced with a slower (25 mm/s), wider and 5 degrees hotter first layer so the bottom lines fuse instead of looking stringy.
 
 ## v1 (2026-12-12 02:33 ET)
 

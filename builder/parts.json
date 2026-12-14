@@ -368,15 +368,15 @@
     },
     {
      "stl": "builder/parts/Shelf-Case-2.stl",
-     "w": 23.8,
-     "d": 19.2,
-     "h": 9.5
+     "w": 24.1,
+     "d": 19.5,
+     "h": 9.7
     },
     {
      "stl": "builder/parts/Shelf-Case-3.stl",
      "w": 56.6,
      "d": 54.1,
-     "h": 8.3
+     "h": 10.2
     }
    ],
    "fil": [
@@ -385,12 +385,12 @@
    ],
    "infill": 20,
    "minutes": {
-    "PLA": 54,
-    "PETG": 64
+    "PLA": 58,
+    "PETG": 69
    },
    "grams": {
-    "PLA": 24.4,
-    "PETG": 24.2
+    "PLA": 25.9,
+    "PETG": 25.7
    },
    "verified": false
   },

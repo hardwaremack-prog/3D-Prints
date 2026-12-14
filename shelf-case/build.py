@@ -6,7 +6,9 @@ VARIANT = sys.argv[1] if len(sys.argv)>1 else "slim"
 UNDER = {"slim": 9.5, "jumper": 23.0}[VARIANT]   # room under ESP32 PCB (pins down / dupont jumpers)
 BL, BW, BT = 48.6, 25.6, 1.6      # NodeMCU-32S (ESP-32S V1.1) 48.26 x 25.4 + clearance
 COMP = 3.4                        # tallest part on top (WROOM can / USB-C)
-BTN_X, BTN_DY, BTN_H = 4.0, 8.0, 2.5   # BOOT/EN: dist from USB edge, offset from centre, height
+BTN_X, BTN_H = 2.8, 2.5             # BOOT/EN: centre from USB edge (verified Tidbit v5 pegs), height
+BTN_Y = {'BOOT': 4.93, 'EN': 21.03}  # across the board (BOOT on the SD / low-y side)
+PLX = 2.3                           # v2: button legs 1.7 mm closer to the USB end (v1: 4.0), beside the stacked screen
 OL, OW = 27.3, 27.8               # 0.96" SSD1306 OLED PCB (x along header edge)
 OPCB, OGLASS = 1.2, 1.4
 WALL, FLOOR, TOP = 2.4, 1.6, 1.6
@@ -15,11 +17,19 @@ SNAP = 0.55                       # snap bump height (was 0.35)           # lip 
 # --------------------------------------------------
 zb = FLOOR + UNDER                # PCB bottom
 z_seam = zb + BT + 1.0
-z_oled = zb + BT + COMP + 1.6     # OLED PCB back
-z_ceil = z_oled + OPCB + OGLASS + 0.1
+# v2: the screen is SOLDERED onto the ESP32 pins (Tidbit Stacked Screen standard): 6.0 mm above the
+# board, its 4 pins on pins 6-9 (from the USB end) of the EN-side row. v1 assumed a centred, clip-held screen.
+zt = zb + BT                      # ESP32 PCB top
+pin = lambda k: 0.94 + (k-1)*2.54 # pin centres along the board, k from the USB end
+ROWA = BW/2 + 11.43               # EN-side pin row (screen header row)
+OL = 27.5
+OL_X0 = (pin(6)+pin(9))/2 - OL/2; OL_X1 = OL_X0 + OL      # 3.7 .. 31.2
+OL_Y1 = ROWA + 2.5; OL_Y0 = OL_Y1 - OW                    # -1.07 .. 26.73
+ocx, ocy = (OL_X0+OL_X1)/2, (OL_Y0+OL_Y1)/2
+yO0 = OL_Y0
+z_oled = zt + 6.0                 # OLED PCB back
+z_ceil = z_oled + OPCB + OGLASS + 1.0   # 1 mm over the glass (solder height varies a little)
 z_top = z_ceil + TOP
-yO0 = BW + 2.5 + 1.3 - OW         # OLED low-y edge (header row hangs outside board edge)
-ocx, ocy = BL/2, yO0 + OW/2
 SD_DEPTH = 14.0                   # microSD module sticks out ~14 mm past the board's low-y edge (BOOT / GND-P23-P22 row side)
 X0, X1, Y0, Y1 = -0.8, BL+2.4, -(SD_DEPTH+1.5), BW+5.2   # interior
 
@@ -64,9 +74,6 @@ for y0,y1 in ((2.9,6.3),(BW-6.3,BW-2.9)):                  # USB-end hold-down l
 cy0,cy1 = BW/2-4, BW/2+4
 bot = bot + box(BL+0.2,BL+1.6,cy0,cy1,FLOOR-0.1,zb+BT+2.2)
 bot = bot + prism_xz([(BL+0.25,zb+BT+0.9),(BL+0.25,zb+BT+2.2),(BL-0.65,zb+BT+0.9)],cy0,cy1)
-sy = yO0+OW-1.3
-for sx in (ocx-5.4-1.6, ocx+5.4):
-    bot = bot + box(sx, sx+1.6, sy-1.2, sy+1.2, FLOOR-0.1, zb-1.0)
 bot = bot - usb
 # pry notch (bottom half): shallow scoop in top edge
 bot = bot - box(X1+TONGUE+0.2,X1+WALL+1,ycen-5,ycen+5,z_seam-1.0,z_seam+0.01)
@@ -79,15 +86,13 @@ for xc in (BL*0.27, BL*0.76):
     lid = lid - box(xc-8,xc+8,Y1+TONGUE+GAP-0.01,Y1+TONGUE+GAP+SNAP+0.1,z_seam+0.9,z_seam+2.9)
 lid = lid - usb
 lid = lid - box(X1-0.5,X1+WALL+1,ycen-5,ycen+5,z_seam-0.01,z_seam+1.2)   # pry notch
-# display window (chamfered outward)
-wx, wy, wcy = 25.5, 14.5, ocy - 0.2
-win = Manifold.hull(box(ocx-wx/2,ocx+wx/2,wcy-wy/2,wcy+wy/2,z_ceil-0.1,z_ceil+0.2) +
-                    box(ocx-wx/2-1.2,ocx+wx/2+1.2,wcy-wy/2-1.2,wcy+wy/2+1.2,z_top+0.01,z_top+0.02))
-lid = lid - win - box(ocx-wx/2,ocx+wx/2,wcy-wy/2,wcy+wy/2,z_ceil-0.5,z_top+1)
-# flexure buttons: U-slot tongues in the lid top + plungers to BOOT / EN
-for by in (BW/2-BTN_DY, BW/2+BTN_DY):
-    # flap runs from the button out to the nearest long wall (hinge at the wall), clear of the window
-    s_, fx0, fx1 = 0.6, BTN_X-3.0, BTN_X+3.0
+# display window over the stacked screen's glass (same opening as the verified Stacked Screen lid),
+# with a 0.5 mm chamfer on top
+wx0, wx1, wy0, wy1 = 4.5, (pin(6)+pin(9))/2 + 12.6, ROWA - 18.0, ROWA - 3.0
+lid = lid - box(wx0,wx1,wy0,wy1,z_ceil-0.5,z_top+1) - box(wx0-0.5,wx1+0.5,wy0-0.5,wy1+0.5,z_top-0.5,z_top+1)
+# flexure buttons: U-slot tongues in the lid top + legs down to BOOT / EN, beside the screen's USB-end edge
+s_, fx0, fx1 = 0.6, X0+0.6, PLX+0.8
+for nm, by in BTN_Y.items():
     if by < BW/2: f, h = by+3.2, -1.3            # free end, hinge
     else:         f, h = by-3.2, Y1-0.3
     ylo, yhi = min(f,h), max(f,h)
@@ -97,19 +102,18 @@ for by in (BW/2-BTN_DY, BW/2+BTN_DY):
     lid = lid - slot
     hz0, hz1 = (h, h+3.0) if by < BW/2 else (h-3.0, h)
     lid = lid - box(fx0,fx1,hz0,hz1,z_ceil-0.1,z_ceil+0.6)                   # thinned hinge (1.0 mm)
-    gap_ = 0.1 if by < BW/2 else 0.4          # BOOT (IO0, low-y side) peg 0.3 mm longer: less travel
-    lid = lid + cyl(BTN_X,by,zb+BT+BTN_H+gap_,z_ceil+0.05,3.2)                  # plunger
-    lid = lid - Manifold.sphere(2.6,40).translate((BTN_X,by,z_top+2.6-0.5))   # finger dimple
-# OLED clip fingers on the two x-ends + locator posts on the y-ends
-for sgn in (-1,1):
-    xin = ocx + sgn*(OL/2+0.2)
-    xf0, xf1 = (xin-1.0, xin) if sgn<0 else (xin, xin+1.0)
-    lid = lid + box(xf0,xf1,ocy-4,ocy+4,z_oled-0.8,z_ceil+0.05)
-    lip = [(xin,z_oled-0.05),(xin,z_oled-0.8),(xin-sgn*0.5,z_oled-0.05)]
-    lid = lid + prism_xz(lip,ocy-4,ocy+4)
-for px in (ocx-9, ocx+9):
-    lid = lid + box(px-1.5,px+1.5,yO0-1.0,yO0-0.2,z_oled+0.3,z_ceil+0.05)
-    lid = lid + box(px-1.5,px+1.5,yO0+OW+0.2,yO0+OW+1.0,z_oled+0.6,z_ceil+0.05)
+    gap_ = 0.1 if nm == 'BOOT' else 0.4       # BOOT peg 0.3 mm longer: less travel (as v1)
+    tip = zt+BTN_H+gap_
+    lid = lid + cyl(PLX,by,tip,zt+7.6,2.0)                                    # slim leg past the screen edge
+    lid = lid + Manifold.cylinder(z_ceil+0.05-(zt+7.6),1.0,1.6,40).translate((PLX,by,zt+7.6))   # flares to 3.2 mm under the flap
+    lid = lid - Manifold.sphere(2.0,40).translate((PLX,by,z_top+2.0-0.4))   # finger dimple
+# pads over the screen's 4 corners (outside the glass) stop it lifting; 0.8 mm clear of the board
+for x0 in (OL_X0+0.8, OL_X1-3.2):
+    for (y0,y1) in ((OL_Y0+0.3, OL_Y0+2.4), (OL_Y1-3.1, OL_Y1-0.3)):
+        lid = lid + box(x0, x0+2.4, y0, y1, z_oled+OPCB+0.8, z_ceil+0.05)
+# the lid is ~2 mm taller than v1: stiffening bands inside the top of both long walls keep the snap firm
+lid = lid + box(X0+1.0, X1-1.0, Y0-0.01, Y0+1.2, z_ceil-2.0, z_ceil+0.05)
+lid = lid + box(fx1+s_+0.6, X1-1.0, Y1-1.2, Y1+0.01, z_ceil-2.0, z_ceil+0.05)
 
 
 # ================= SD CARD SLOT + POP-ON CAP =================
@@ -121,7 +125,7 @@ slot = box(sdx-SLOT_W/2, sdx+SLOT_W/2, wall_out-COL_OUT-1, Y0+0.5, SLOT_Z0, SLOT
 collar = box(sdx-SLOT_W/2-COL, sdx+SLOT_W/2+COL, wall_out-COL_OUT, wall_out+0.01, SLOT_Z0-COL, SLOT_Z1+COL)
 # snap bumps on the collar's two ends (base half), steep face toward the wall so the cap clicks on and stays
 cx_r, cx_l = sdx+SLOT_W/2+COL, sdx-SLOT_W/2-COL
-CAPSNAP = 0.4
+CAPSNAP = 0.65                                          # v2: was 0.4, cap slid off too easily
 bz0, bz1 = SLOT_Z0-COL+0.8, min(z_seam-0.4, SLOT_Z0-COL+6.8)
 def endbump(x, sgn):
     pts = [(x-sgn*0.01, wall_out-COL_OUT+0.3), (x+sgn*CAPSNAP, wall_out-1.2), (x-sgn*0.01, wall_out-0.9)]
@@ -133,7 +137,7 @@ lid = lid + (collar - lower) - slot
 assert SLOT_Z1+COL < z_top and SLOT_Z0-COL > 0
 
 # cap: a cup that slides over the collar and covers the card end
-CLR, CW = 0.2, 1.2
+CLR, CW = 0.15, 1.4                                     # v2: snugger (was 0.2) and stiffer walls (was 1.2)
 CARD_OUT = 5.5                                          # room for the card sticking out past the collar
 ix0, ix1 = cx_l-CLR, cx_r+CLR
 iz0, iz1 = SLOT_Z0-COL-CLR, SLOT_Z1+COL+CLR
@@ -150,11 +154,11 @@ esp = box(0,BL,0,BW,zb,zb+BT) + box(-1,7.3,BW/2-4.5,BW/2+4.5,zb+BT,zb+BT+3.2) \
       + box((BL-48.26)/2,(BL+48.26)/2,0.13,2.67,zb-2.5,zb) + box((BL-48.26)/2,(BL+48.26)/2,BW-2.67,BW-0.13,zb-2.5,zb)
 pins_down = 8.5 if VARIANT=="slim" else 2.5+14
 esp_pins = box((BL-48.26)/2,(BL+48.26)/2,0.6,2.2,zb-pins_down,zb+BT+1.5) + box((BL-48.26)/2,(BL+48.26)/2,BW-2.2,BW-0.6,zb-pins_down,zb+BT+1.5)
-btns = sum([box(BTN_X-2,BTN_X+2,by-1.5,by+1.5,zb+BT,zb+BT+BTN_H) for by in (BW/2-BTN_DY,BW/2+BTN_DY)], Manifold())
-oled = box(ocx-OL/2,ocx+OL/2,yO0,yO0+OW,z_oled,z_oled+OPCB) + \
-       box(ocx-26.7/2,ocx+26.7/2,yO0+OW-5-19.26,yO0+OW-5,z_oled+OPCB,z_oled+OPCB+OGLASS)
+btns = sum([box(BTN_X-2,BTN_X+2,by-1.5,by+1.5,zt,zt+BTN_H) for by in BTN_Y.values()], Manifold())
+oled = box(OL_X0,OL_X1,OL_Y0,OL_Y1,z_oled,z_oled+OPCB) + \
+       box(OL_X0+0.4,OL_X1-0.4,OL_Y0+2.6,OL_Y1-5.6,z_oled+OPCB,z_oled+OPCB+OGLASS)
 hdr_len = 2.5 + (8.6 if VARIANT=="slim" else 14)   # slim: 4-pin female socket on the OLED pins
-oled_hdr = box(ocx-5.2,ocx+5.2,yO0+OW-1.3-1.3,yO0+OW-1.3+1.3,z_oled-hdr_len,z_oled)
+oled_hdr = box(pin(6)-1.27,pin(9)+1.27,ROWA-1.27,ROWA+1.27,zt+1.5,z_oled)   # screen pins soldered into the ESP32 pins
 
 def vol(m): return m.volume() if hasattr(m,'volume') else m.get_volume()
 sdmod = box(sdx-8.8, sdx+8.8, -SD_DEPTH, 0.0, zb-1.0, zb+BT+2.0)                  # module PCB + socket (approx.)
@@ -189,10 +193,6 @@ if "--lipchk" in sys.argv:
     # every point of the lip must have base wall directly beneath it
     under = (ext(inner.offset(TONGUE,JoinType.Round),z_seam-0.5,z_seam-0.01) - ext(inner,z_seam-1,z_seam)) - bot - usb
     print("unsupported area under lip (mm3 in 0.5mm slab):", round(vol(under),3))
-if "--flapchk" in sys.argv:
-    for by in (BW/2-BTN_DY, BW/2+BTN_DY):
-        f = by+3.2 if by<BW/2 else by-3.2
-        print("flap", round(by,2), "free end", round(f,2), "window chamfer x-min", round(ocx-wx/2-1.2,2), "finger x", round(ocx-OL/2-1.2,2))
 if "--dbg2" in sys.argv:
     for p in (bot^esp_pins).decompose(): print(p.bounding_box(), round(p.volume(),3))
     for p in (lid^esp_pins).decompose(): print("lid", p.bounding_box(), round(p.volume(),3))
