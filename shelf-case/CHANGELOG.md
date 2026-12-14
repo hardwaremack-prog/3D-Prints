@@ -4,6 +4,10 @@ Snap-together case for the NodeMCU-32S with the OLED soldered on its pins (Tidbi
 
 Page: https://hardwaremack-prog.github.io/3D-Prints/changelog.html?p=shelf-case
 
+## v5 (2026-12-14 17:35 ET)
+
+Page picture and 3D view updated to v5: the 3D view now shows the case assembled with the cap on (flip to 'Parts as printed' with the arrows).
+
 ## v5 (2026-12-14 17:25 ET)
 
 New print choices: Lid + SD cap only, Lid only, SD cap only, and Base only, each ready to send straight to the printer in PLA or PETG, alongside the full case and the 2x plate. Same v5 parts, nothing else changed.

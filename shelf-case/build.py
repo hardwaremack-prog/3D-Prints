@@ -213,6 +213,10 @@ T.export('stl/Shelf-Case-SD-cap.stl')
 # print orientation: lid flipped (top on bed)
 Lp = L.copy(); Lp.apply_transform(trimesh.transformations.rotation_matrix(np.pi,[1,0,0])); Lp.apply_translation([0,0,-Lp.bounds[0][2]])
 B.export("stl/Shelf-Case-base.stl"); Lp.export("stl/Shelf-Case-lid.stl")
+# assembled copies (as it sits on the desk, cap on) for the page's 3D view and preview picture
+import os; os.makedirs("stl/assembled", exist_ok=True)
+B.export("stl/assembled/base.stl"); L.export("stl/assembled/lid.stl"); C.export("stl/assembled/sd-cap.stl")
+tm(box(wx0, wx1, wy0, wy1, z_ceil-0.6, z_ceil-0.5)).export("stl/assembled/screen.stl")
 print("watertight", B.is_watertight, Lp.is_watertight)
 import pickle; pickle.dump({"cap":tm(cap),"sd":tm(sdmod+card),"bot":B,"lid":L,"esp":tm(esp+btns),"oled":tm(oled),"z_seam":z_seam}, open("/dev/null","wb"))
 if "--dbg" in sys.argv:

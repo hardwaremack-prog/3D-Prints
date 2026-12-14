@@ -622,21 +622,26 @@
       "tagline": "Snap-together case for the NodeMCU-32S with the OLED soldered on its pins (Tidbit Stacked Screen standard) + microSD module, with a pop-on cap that shields the SD card, EN/BOOT flex buttons and SHELF on the lid.",
       "status": "Testing",
       "folder": "shelf-case",
-      "preview": "shelf-case/images/preview.png",
+      "preview": "shelf-case/images/preview.png?v=5",
       "model": [
         {
-          "file": "shelf-case/stl/Shelf-Case-base.stl",
+          "file": "shelf-case/stl/assembled/base.stl?v=5",
           "color": "#9fc3e8",
           "z": 0
         },
         {
-          "file": "shelf-case/stl/Shelf-Case-lid.stl",
+          "file": "shelf-case/stl/assembled/lid.stl?v=5",
           "color": "#9fc3e8",
           "z": 0
         },
         {
-          "file": "shelf-case/stl/Shelf-Case-SD-cap.stl",
+          "file": "shelf-case/stl/assembled/sd-cap.stl?v=5",
           "color": "#7fb0e0",
+          "z": 0
+        },
+        {
+          "file": "shelf-case/stl/assembled/screen.stl?v=5",
+          "color": "#223f9a",
           "z": 0
         }
       ],
@@ -721,6 +726,12 @@
         {
           "date": "2026-12-14",
           "version": "v5",
+          "time": "2026-12-14T17:35-05:00",
+          "text": "Page picture and 3D view updated to v5: the 3D view now shows the case assembled with the cap on (flip to 'Parts as printed' with the arrows)."
+        },
+        {
+          "date": "2026-12-14",
+          "version": "v5",
           "time": "2026-12-14T17:25-05:00",
           "text": "New print choices: Lid + SD cap only, Lid only, SD cap only, and Base only, each ready to send straight to the printer in PLA or PETG, alongside the full case and the 2x plate. Same v5 parts, nothing else changed."
         },
@@ -753,6 +764,29 @@
           "version": "v1",
           "text": "First version, based on the verified Tidbit case v5.1: 14 mm wider on the SD module side, a 15 x 9 mm card slot with a collar, and a pop-on cap (two click bumps, pull ridge) that covers the card. SHELF engraved on the lid.",
           "time": "2026-12-12T02:33-05:00"
+        }
+      ],
+      "views": [
+        {
+          "label": "Assembled",
+          "model": true
+        },
+        {
+          "label": "Parts as printed",
+          "parts": [
+            {
+              "file": "shelf-case/stl/Shelf-Case-base.stl?v=5",
+              "color": "#9fc3e8"
+            },
+            {
+              "file": "shelf-case/stl/Shelf-Case-lid.stl?v=5",
+              "color": "#9fc3e8"
+            },
+            {
+              "file": "shelf-case/stl/Shelf-Case-SD-cap.stl?v=5",
+              "color": "#9fc3e8"
+            }
+          ]
         }
       ]
     },
@@ -1773,5 +1807,5 @@
     }
   ],
   "missing": [],
-  "updated_time": "2026-12-14T17:25-05:00"
+  "updated_time": "2026-12-14T17:35-05:00"
 }
