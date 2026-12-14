@@ -470,15 +470,15 @@
    "parts": [
     {
      "stl": "builder/parts/Heltec-V4-Case-1.stl",
-     "w": 73.6,
-     "d": 42.6,
+     "w": 74.4,
+     "d": 43.4,
      "h": 22.3
     },
     {
      "stl": "builder/parts/Heltec-V4-Case-2.stl",
-     "w": 73.6,
-     "d": 42.6,
-     "h": 8.5
+     "w": 74.4,
+     "d": 43.4,
+     "h": 8.1
     }
    ],
    "fil": [
@@ -487,12 +487,12 @@
    ],
    "infill": 20,
    "minutes": {
-    "PLA": 50,
-    "PETG": 61
+    "PLA": 57,
+    "PETG": 68
    },
    "grams": {
-    "PLA": 25.9,
-    "PETG": 25.8
+    "PLA": 28.6,
+    "PETG": 28.4
    },
    "verified": false
   },
@@ -504,15 +504,15 @@
    "parts": [
     {
      "stl": "builder/parts/Heltec-V4-Case-ExtAntenna-1.stl",
-     "w": 73.6,
-     "d": 42.6,
+     "w": 74.4,
+     "d": 43.4,
      "h": 22.3
     },
     {
      "stl": "builder/parts/Heltec-V4-Case-ExtAntenna-2.stl",
-     "w": 73.6,
-     "d": 42.6,
-     "h": 8.5
+     "w": 74.4,
+     "d": 43.4,
+     "h": 8.1
     }
    ],
    "fil": [
@@ -521,12 +521,12 @@
    ],
    "infill": 20,
    "minutes": {
-    "PLA": 50,
-    "PETG": 61
+    "PLA": 58,
+    "PETG": 68
    },
    "grams": {
-    "PLA": 25.9,
-    "PETG": 25.7
+    "PLA": 28.4,
+    "PETG": 28.2
    },
    "verified": false
   },

@@ -1,8 +1,12 @@
 # Heltec V4 Battery Snap Case: change log
 
-The V3 case made for the Heltec V4 (same 51.7 x 25.4 mm board and layout), with "V4" on the lid. 3000 mAh battery, screen window, PRG/RST buttons, coil or external SMA antenna.
+Snap-together case for the Heltec V4 with everything learned on the verified V3 case: 3000 mAh battery, screen window, PRG/RST buttons, coil or external SMA antenna, sized for the V4's longer board.
 
 Page: https://hardwaremack-prog.github.io/3D-Prints/changelog.html?p=heltec-v4-case
+
+## v2 (2026-12-13 23:28 ET)
+
+Rebuilt from the verified Heltec V3 v3.4 case, so it gets every fix from the V3 test prints: 3 taller snap bumps per side and 2.8 mm walls (firm lid), both button pegs at the tested lengths so the closed case doesn't hold PRG or RST down, the stiff far-end rib with end stops and a side peg so a USB-C plug can't shove the board, and the solid coil-antenna channel in place of the wall clips. V4-specific: the board pocket is 1.5 mm longer for the V4's 51.7 mm board (the V3 case would pinch it), and in the SMA version the rib is notched so the connector body clears it. Same outside size as the V3 case.
 
 ## v1 (2026-12-12 02:33 ET)
 
