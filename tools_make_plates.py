@@ -35,6 +35,9 @@ K = "tidbit-computer/keyboard/stl/tidbit_keyboard_"
 for part in ["top_left", "top_right", "bottom_left", "bottom_right", "bezel_left", "bezel_right"]:
     PLATES[f"tidbit-computer/plates/Keyboard-{part.replace('_','-').title()}.3mf"] = [K + part + ".stl"]
 PLATES["tidbit-computer/plates/Keyboard-Keycaps-and-Feet.3mf"] = [K + "cap_1u.stl", K + "cap_1_5u.stl", K + "cap_2u.stl", K + "feet.stl"]
+PLATES["tidbit2-computer/plates/Front.3mf"] = ["tidbit2-computer/case/stl/tidbit2_front.stl"]
+PLATES["tidbit2-computer/plates/Back.3mf"] = ["tidbit2-computer/case/stl/tidbit2_back.stl"]
+PLATES["tidbit2-computer/plates/SD-Holder.3mf"] = ["tidbit2-computer/case/stl/tidbit2_sd_holder.stl"]
 
 report = {}
 for out, parts in PLATES.items():

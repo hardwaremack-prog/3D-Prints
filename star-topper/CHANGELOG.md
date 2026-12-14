@@ -2,6 +2,8 @@
 
 Big glowing 5-point star that slides onto the top of an artificial Christmas tree, with a light pocket in the back.
 
+**✓ Verified working on the A1 mini** (2026-12-13): v2 sleeve and back cover printed on the A1 mini in PETG and confirmed working; the rail now prints flat on the bed.
+
 Page: https://hardwaremack-prog.github.io/3D-Prints/changelog.html?p=star-topper
 
 ## v2 (2026-12-13 15:29 ET)

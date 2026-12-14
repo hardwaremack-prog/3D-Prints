@@ -5,6 +5,90 @@
  "corner": 30,
  "items": [
   {
+   "id": "Tidbit2-Front",
+   "project": "Tidbit 2 Computer 32MB",
+   "projectId": "tidbit2-computer",
+   "label": "Front shell",
+   "parts": [
+    {
+     "stl": "builder/parts/Tidbit2-Front-1.stl",
+     "w": 176.0,
+     "d": 172.8,
+     "h": 70.0
+    }
+   ],
+   "fil": [
+    "PETG",
+    "PLA"
+   ],
+   "infill": 20,
+   "minutes": {
+    "PLA": 321,
+    "PETG": 376
+   },
+   "grams": {
+    "PLA": 170.2,
+    "PETG": 168.9
+   },
+   "verified": false
+  },
+  {
+   "id": "Tidbit2-Back",
+   "project": "Tidbit 2 Computer 32MB",
+   "projectId": "tidbit2-computer",
+   "label": "Back cap",
+   "parts": [
+    {
+     "stl": "builder/parts/Tidbit2-Back-1.stl",
+     "w": 175.6,
+     "d": 170.6,
+     "h": 91.2
+    }
+   ],
+   "fil": [
+    "PETG",
+    "PLA"
+   ],
+   "infill": 20,
+   "minutes": {
+    "PLA": 318,
+    "PETG": 373
+   },
+   "grams": {
+    "PLA": 143.3,
+    "PETG": 142.3
+   },
+   "verified": false
+  },
+  {
+   "id": "Tidbit2-SD-Holder",
+   "project": "Tidbit 2 Computer 32MB",
+   "projectId": "tidbit2-computer",
+   "label": "microSD extension clip",
+   "parts": [
+    {
+     "stl": "builder/parts/Tidbit2-SD-Holder-1.stl",
+     "w": 32.0,
+     "d": 22.0,
+     "h": 4.0
+    }
+   ],
+   "fil": [
+    "PETG",
+    "PLA"
+   ],
+   "infill": 20,
+   "minutes": {
+    "PLA": 4,
+    "PETG": 5
+   },
+   "grams": {
+    "PLA": 1.8,
+    "PETG": 1.8
+   },
+   "verified": false
+  },
+  {
    "id": "Star-Topper-Star",
    "project": "Star Tree Topper",
    "projectId": "star-topper",
@@ -975,31 +1059,6 @@
     "PETG": 79.2
    },
    "verified": true
-  },
-  {
-   "id": "Greenworks-80V-Fan-5wall",
-   "project": "Greenworks 80V Blower Fan (BLB489)",
-   "projectId": "greenworks-80v-fan",
-   "label": "Fan (5 walls, 40% infill, tree supports)",
-   "parts": [
-    {
-     "stl": "builder/parts/Greenworks-80V-Fan-5wall-1.stl",
-     "w": 98.0,
-     "d": 98.0,
-     "h": 39.4
-    }
-   ],
-   "fil": [
-    "PETG"
-   ],
-   "infill": 20,
-   "minutes": {
-    "PETG": 271
-   },
-   "grams": {
-    "PETG": 73.8
-   },
-   "verified": false
   }
  ]
 }

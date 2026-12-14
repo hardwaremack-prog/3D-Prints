@@ -1,7 +1,116 @@
 {
   "printer": "Bambu Lab A1 mini (180 x 180 x 180 mm)",
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "projects": [
+    {
+      "id": "tidbit2-computer",
+      "name": "Tidbit 2 Computer 32MB",
+      "tagline": "Tidbit's Mac-style case grown up around the Waveshare ESP32-P4 7\" touch board (32 MB of RAM), with 'Tidbit Computer 32MB' on the back.",
+      "status": "Done",
+      "folder": "tidbit2-computer",
+      "preview": "tidbit2-computer/images/tidbit2-front.png",
+      "gallery": [
+        "tidbit2-computer/images/tidbit2-straight.png",
+        "tidbit2-computer/images/tidbit2-tidyos-straight.png",
+        "tidbit2-computer/images/tidbit2-back.png",
+        "tidbit2-computer/images/tidbit2-side.png",
+        "tidbit2-computer/images/tidbit2-pages.png"
+      ],
+      "model": [
+        {
+          "file": "tidbit2-computer/case/stl/tidbit2_front.stl",
+          "color": "#e8dfc8",
+          "z": 0
+        }
+      ],
+      "size": "176 x 98 x 172 mm (front 176 x 173 x 70, back 176 x 171 x 91 on the plate)",
+      "material": "PLA or PETG, 0.2 mm layers, no supports, no brim",
+      "repo": "https://github.com/hardwaremack-prog/Tidbit/blob/main/TIDBIT2.md",
+      "files": [
+        {
+          "label": "Case front",
+          "path": "tidbit2-computer/case/stl/tidbit2_front.stl",
+          "note": "Screen side down, no brim"
+        },
+        {
+          "label": "Case back",
+          "path": "tidbit2-computer/case/stl/tidbit2_back.stl",
+          "note": "Back down; the board posts stand up"
+        },
+        {
+          "label": "microSD extension clip",
+          "path": "tidbit2-computer/case/stl/tidbit2_sd_holder.stl",
+          "note": "Only with a microSD extension cable"
+        },
+        {
+          "label": "Case design (OpenSCAD)",
+          "path": "tidbit2-computer/case/tidbit2_case.scad",
+          "note": "Measure 'stack' (glass front to back of the board) before printing the back"
+        }
+      ],
+      "changes": [
+        {
+          "date": "2026-12-13",
+          "version": "v1",
+          "time": "2026-12-13T22:07-05:00",
+          "text": "Added: Macintosh 128K-style case for the Waveshare ESP32-P4-WIFI6-Touch-LCD-7B (7\" touch screen), sized for the A1 mini. Two shells, about 10 h 40 min and 315 g in PLA. USB and power-switch slots on the left, speaker grille on the right, microSD floppy slot, 'Tidbit Computer 32MB' on the back. Print-ready PLA and PETG files. The back's board posts come from a guessed screen thickness (7.6 mm): measure the board first."
+        }
+      ],
+      "verified": null,
+      "plates": [
+        {
+          "label": "Front shell",
+          "path": "tidbit2-computer/plates/Front.3mf",
+          "sd": {
+            "PLA": "tidbit2-computer/print-ready/Tidbit2-Front-PLA-A1mini.gcode.3mf",
+            "PETG": "tidbit2-computer/print-ready/Tidbit2-Front-PETG-A1mini.gcode.3mf"
+          },
+          "note": "176 x 173 mm: fills the plate. ~5 h 21 min, 170 g (PLA)"
+        },
+        {
+          "label": "Back cap",
+          "path": "tidbit2-computer/plates/Back.3mf",
+          "sd": {
+            "PLA": "tidbit2-computer/print-ready/Tidbit2-Back-PLA-A1mini.gcode.3mf",
+            "PETG": "tidbit2-computer/print-ready/Tidbit2-Back-PETG-A1mini.gcode.3mf"
+          },
+          "note": "~5 h 18 min, 143 g (PLA)"
+        },
+        {
+          "label": "microSD extension clip",
+          "path": "tidbit2-computer/plates/SD-Holder.3mf",
+          "sd": {
+            "PLA": "tidbit2-computer/print-ready/Tidbit2-SD-Holder-PLA-A1mini.gcode.3mf",
+            "PETG": "tidbit2-computer/print-ready/Tidbit2-SD-Holder-PETG-A1mini.gcode.3mf"
+          },
+          "note": "~4 min, 2 g"
+        }
+      ],
+      "views": [
+        {
+          "label": "Front shell",
+          "model": true
+        },
+        {
+          "label": "Back cap",
+          "parts": [
+            {
+              "file": "tidbit2-computer/case/stl/tidbit2_back.stl",
+              "color": "#e8dfc8"
+            }
+          ]
+        },
+        {
+          "label": "microSD clip",
+          "parts": [
+            {
+              "file": "tidbit2-computer/case/stl/tidbit2_sd_holder.stl",
+              "color": "#e8dfc8"
+            }
+          ]
+        }
+      ]
+    },
     {
       "id": "star-topper",
       "name": "Star Tree Topper",
@@ -1588,5 +1697,5 @@
     }
   ],
   "missing": [],
-  "updated_time": "2026-12-13T20:58-05:00"
+  "updated_time": "2026-12-13T22:07-05:00"
 }
