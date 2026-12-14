@@ -654,6 +654,42 @@
           "note": "~1 h 2 min-1 h 16 min, 26 g"
         },
         {
+          "label": "Lid + SD cap only",
+          "path": "shelf-case/plates/Shelf-Case-lid-and-cap.3mf",
+          "sd": {
+            "PLA": "shelf-case/print-ready/Shelf-Case-lid-and-cap-PLA-A1mini.gcode.3mf",
+            "PETG": "shelf-case/print-ready/Shelf-Case-lid-and-cap-PETG-A1mini.gcode.3mf"
+          },
+          "note": "~29-34 min, 11 g"
+        },
+        {
+          "label": "Lid only",
+          "path": "shelf-case/plates/Shelf-Case-lid-only.3mf",
+          "sd": {
+            "PLA": "shelf-case/print-ready/Shelf-Case-lid-only-PLA-A1mini.gcode.3mf",
+            "PETG": "shelf-case/print-ready/Shelf-Case-lid-only-PETG-A1mini.gcode.3mf"
+          },
+          "note": "~23-27 min, 9 g"
+        },
+        {
+          "label": "SD cap only",
+          "path": "shelf-case/plates/Shelf-Case-SD-cap-only.3mf",
+          "sd": {
+            "PLA": "shelf-case/print-ready/Shelf-Case-SD-cap-only-PLA-A1mini.gcode.3mf",
+            "PETG": "shelf-case/print-ready/Shelf-Case-SD-cap-only-PETG-A1mini.gcode.3mf"
+          },
+          "note": "~9-11 min, 2 g"
+        },
+        {
+          "label": "Base only",
+          "path": "shelf-case/plates/Shelf-Case-base-only.3mf",
+          "sd": {
+            "PLA": "shelf-case/print-ready/Shelf-Case-base-only-PLA-A1mini.gcode.3mf",
+            "PETG": "shelf-case/print-ready/Shelf-Case-base-only-PETG-A1mini.gcode.3mf"
+          },
+          "note": "~33-42 min, 15 g"
+        },
+        {
           "label": "Fill the plate: 2 \u00d7 Case (base + lid + SD cap)",
           "path": "shelf-case/plates/Shelf-Case-x2.3mf",
           "sd": {
@@ -682,6 +718,12 @@
         }
       ],
       "changes": [
+        {
+          "date": "2026-12-14",
+          "version": "v5",
+          "time": "2026-12-14T17:25-05:00",
+          "text": "New print choices: Lid + SD cap only, Lid only, SD cap only, and Base only, each ready to send straight to the printer in PLA or PETG, alongside the full case and the 2x plate. Same v5 parts, nothing else changed."
+        },
         {
           "date": "2026-12-14",
           "version": "v5",
@@ -1731,5 +1773,5 @@
     }
   ],
   "missing": [],
-  "updated_time": "2026-12-14T17:15-05:00"
+  "updated_time": "2026-12-14T17:25-05:00"
 }

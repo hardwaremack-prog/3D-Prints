@@ -395,6 +395,124 @@
    "verified": false
   },
   {
+   "id": "Shelf-Case-lid-and-cap",
+   "project": "The Shelf Case",
+   "projectId": "shelf-case",
+   "label": "Lid + SD cap only",
+   "parts": [
+    {
+     "stl": "builder/parts/Shelf-Case-lid-and-cap-1.stl",
+     "w": 57.1,
+     "d": 56.6,
+     "h": 10.2
+    },
+    {
+     "stl": "builder/parts/Shelf-Case-lid-and-cap-2.stl",
+     "w": 24.3,
+     "d": 19.7,
+     "h": 9.7
+    }
+   ],
+   "fil": [
+    "PETG",
+    "PLA"
+   ],
+   "infill": 20,
+   "minutes": {
+    "PLA": 29,
+    "PETG": 34
+   },
+   "grams": {
+    "PLA": 11.1,
+    "PETG": 11.0
+   },
+   "verified": false
+  },
+  {
+   "id": "Shelf-Case-lid-only",
+   "project": "The Shelf Case",
+   "projectId": "shelf-case",
+   "label": "Lid only",
+   "parts": [
+    {
+     "stl": "builder/parts/Shelf-Case-lid-only-1.stl",
+     "w": 57.1,
+     "d": 56.6,
+     "h": 10.2
+    }
+   ],
+   "fil": [
+    "PETG",
+    "PLA"
+   ],
+   "infill": 20,
+   "minutes": {
+    "PLA": 23,
+    "PETG": 27
+   },
+   "grams": {
+    "PLA": 9.3,
+    "PETG": 9.2
+   },
+   "verified": false
+  },
+  {
+   "id": "Shelf-Case-SD-cap-only",
+   "project": "The Shelf Case",
+   "projectId": "shelf-case",
+   "label": "SD cap only",
+   "parts": [
+    {
+     "stl": "builder/parts/Shelf-Case-SD-cap-only-1.stl",
+     "w": 24.3,
+     "d": 19.7,
+     "h": 9.7
+    }
+   ],
+   "fil": [
+    "PETG",
+    "PLA"
+   ],
+   "infill": 20,
+   "minutes": {
+    "PLA": 9,
+    "PETG": 11
+   },
+   "grams": {
+    "PLA": 1.8,
+    "PETG": 1.8
+   },
+   "verified": false
+  },
+  {
+   "id": "Shelf-Case-base-only",
+   "project": "The Shelf Case",
+   "projectId": "shelf-case",
+   "label": "Base only",
+   "parts": [
+    {
+     "stl": "builder/parts/Shelf-Case-base-only-1.stl",
+     "w": 57.1,
+     "d": 56.6,
+     "h": 16.7
+    }
+   ],
+   "fil": [
+    "PETG",
+    "PLA"
+   ],
+   "infill": 20,
+   "minutes": {
+    "PLA": 33,
+    "PETG": 42
+   },
+   "grams": {
+    "PLA": 15.0,
+    "PETG": 14.9
+   },
+   "verified": false
+  },
+  {
    "id": "Heltec-V3-Case",
    "project": "Heltec V3 Battery Snap Case",
    "projectId": "heltec-v3-case",

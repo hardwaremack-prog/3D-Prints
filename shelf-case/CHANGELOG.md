@@ -4,6 +4,10 @@ Snap-together case for the NodeMCU-32S with the OLED soldered on its pins (Tidbi
 
 Page: https://hardwaremack-prog.github.io/3D-Prints/changelog.html?p=shelf-case
 
+## v5 (2026-12-14 17:25 ET)
+
+New print choices: Lid + SD cap only, Lid only, SD cap only, and Base only, each ready to send straight to the printer in PLA or PETG, alongside the full case and the 2x plate. Same v5 parts, nothing else changed.
+
 ## v5 (2026-12-14 17:15 ET)
 
 From your v4 test print (buttons and screen confirmed good): the SD collar ledge on the base and lid now sticks out 6 mm (was 3), so the cap has twice as much to hold onto, with finger scoops top and bottom so you can still pinch the card out. The click bumps sit in matching grooves when the cap is fully on. BOOT leg moved 0.3 mm back toward the screen. SHELF is flipped the right way up, bigger (8.5 mm, was 7) and centred in the open area by the SD cap. Anti-string: the slicer now pulls the filament back on every move longer than 0.5 mm (before, moves under 2 mm had none, and the collar is full of short hops), and the PETG outer walls print slower. Base, lid and cap all changed: reprint all three.
