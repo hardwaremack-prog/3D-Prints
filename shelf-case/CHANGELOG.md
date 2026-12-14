@@ -4,6 +4,10 @@ Snap-together case for the NodeMCU-32S with the OLED soldered on its pins (Tidbi
 
 Page: https://hardwaremack-prog.github.io/3D-Prints/changelog.html?p=shelf-case
 
+## v4 (2026-12-14 14:55 ET)
+
+From your v3 test print (screen and EN confirmed good): SHELF lettering is back on the lid, 0.6 mm deep, now built into the model so it can't drop out again. BOOT leg moved 0.5 mm toward the USB end. SD cap redesigned for a repeatable fit: click bumps now run the full collar height on both the base and lid halves (was base only) and stand out 0.8 mm; the cap slides on with 0.25 mm clearance so leftover fuzz can't jam it, and 6 small crush ribs inside give it a snug 0.15 mm squeeze. PETG files print at 240 C with no nozzle lift on travel (a big cause of PETG strings), 1.6 mm retraction and wipe. Base, lid and cap all changed: reprint all three.
+
 ## v3 (2026-12-14 07:50 ET)
 
 From your v2 test print: screen window moved 1.5 mm away from the USB end. EN/BOOT legs moved 1.3 mm away from the USB end so they land on the switches, and made 0.1/0.2 mm longer so they reach. SD cap has a 0.5 mm lead-in at its mouth so it slides on past any leftover fuzz. PETG files re-sliced 10 degrees cooler after the first layer (245), with longer retraction (1.6 mm) plus wipe, to cut the strings around the SD collar.

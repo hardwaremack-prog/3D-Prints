@@ -368,8 +368,8 @@
     },
     {
      "stl": "builder/parts/Shelf-Case-2.stl",
-     "w": 24.1,
-     "d": 19.5,
+     "w": 24.3,
+     "d": 19.7,
      "h": 9.7
     },
     {
@@ -386,7 +386,7 @@
    "infill": 20,
    "minutes": {
     "PLA": 58,
-    "PETG": 70
+    "PETG": 68
    },
    "grams": {
     "PLA": 25.8,

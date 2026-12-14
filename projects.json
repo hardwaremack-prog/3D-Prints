@@ -651,7 +651,7 @@
             "PLA": "shelf-case/print-ready/Shelf-Case-PLA-A1mini.gcode.3mf",
             "PETG": "shelf-case/print-ready/Shelf-Case-PETG-A1mini.gcode.3mf"
           },
-          "note": "~58 min-1 h 10 min, 26 g"
+          "note": "~58 min-1 h 8 min, 26 g"
         },
         {
           "label": "Fill the plate: 2 \u00d7 Case (base + lid + SD cap)",
@@ -660,7 +660,7 @@
             "PLA": "shelf-case/print-ready/Shelf-Case-x2-PLA-A1mini.gcode.3mf",
             "PETG": "shelf-case/print-ready/Shelf-Case-x2-PETG-A1mini.gcode.3mf"
           },
-          "note": "2 at once, one job: ~1 h 54 min-2 h 17 min, 52 g"
+          "note": "2 at once, one job: ~1 h 56 min-2 h 13 min, 52 g"
         }
       ],
       "files": [
@@ -682,6 +682,12 @@
         }
       ],
       "changes": [
+        {
+          "date": "2026-12-14",
+          "version": "v4",
+          "time": "2026-12-14T14:55-05:00",
+          "text": "From your v3 test print (screen and EN confirmed good): SHELF lettering is back on the lid, 0.6 mm deep, now built into the model so it can't drop out again. BOOT leg moved 0.5 mm toward the USB end. SD cap redesigned for a repeatable fit: click bumps now run the full collar height on both the base and lid halves (was base only) and stand out 0.8 mm; the cap slides on with 0.25 mm clearance so leftover fuzz can't jam it, and 6 small crush ribs inside give it a snug 0.15 mm squeeze. PETG files print at 240 C with no nozzle lift on travel (a big cause of PETG strings), 1.6 mm retraction and wipe. Base, lid and cap all changed: reprint all three."
+        },
         {
           "date": "2026-12-14",
           "version": "v3",
@@ -1719,5 +1725,5 @@
     }
   ],
   "missing": [],
-  "updated_time": "2026-12-14T07:50-05:00"
+  "updated_time": "2026-12-14T14:55-05:00"
 }

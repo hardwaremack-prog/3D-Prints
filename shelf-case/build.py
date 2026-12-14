@@ -105,13 +105,28 @@ for nm, by in BTN_Y.items():
     lid = lid - box(fx0,fx1,hz0,hz1,z_ceil-0.1,z_ceil+0.6)                   # thinned hinge (1.0 mm)
     gap_ = 0.0 if nm == 'BOOT' else 0.2       # v3: legs 0.1/0.2 mm longer so they reach the switches
     tip = zt+BTN_H+gap_
-    lid = lid + cyl(PLX,by,tip,zt+7.6,2.0)                                    # slim leg past the screen edge
-    lid = lid + Manifold.cylinder(z_ceil+0.05-(zt+7.6),1.0,1.6,40).translate((PLX,by,zt+7.6))   # flares to 3.2 mm under the flap
-    lid = lid - Manifold.sphere(2.0,40).translate((PLX,by,z_top+2.0-0.4))   # finger dimple
+    lx = PLX - (0.5 if nm == 'BOOT' else 0.0)   # v4: BOOT leg 0.5 mm toward the USB end (EN is right)
+    lid = lid + cyl(lx,by,tip,zt+7.6,2.0)                                    # slim leg past the screen edge
+    lid = lid + Manifold.cylinder(z_ceil+0.05-(zt+7.6),1.0,1.6,40).translate((lx,by,zt+7.6))   # flares to 3.2 mm under the flap
+    lid = lid - Manifold.sphere(2.0,40).translate((lx,by,z_top+2.0-0.4))   # finger dimple
 # pads over the screen's 4 corners (outside the glass) stop it lifting; 0.8 mm clear of the board
 for x0 in (OL_X0+0.8, OL_X1-3.2):
     for (y0,y1) in ((OL_Y0+0.3, OL_Y0+2.4), (OL_Y1-3.1, OL_Y1-0.3)):
         lid = lid + box(x0, x0+2.4, y0, y1, z_oled+OPCB+0.8, z_ceil+0.05)
+# SHELF lettering (v4: was only in the v1 STL, never in this script, so v2 lost it). Reads with USB end on the left.
+from matplotlib.textpath import TextPath
+from matplotlib.font_manager import FontProperties
+def text_xs(txt, h):
+    tp = TextPath((0,0), txt, size=1, prop=FontProperties(family="DejaVu Sans", weight="bold"))
+    polys = [np.array(p) for p in tp.to_polygons() if len(p) > 2]
+    cs = CrossSection()
+    for p in polys: cs = cs + CrossSection([ccw([tuple(q) for q in p])])   # S H E L F have no holes: plain union
+    b = cs.bounds(); sc = h / (b[3]-b[1]); return cs.scale((sc, sc)), sc
+TXT_H = 7.0
+tcs, _ = text_xs("SHELF", TXT_H); b = tcs.bounds()
+tcx, tcy = (wx0 + wx1)/2 + 2.5, (Y0 + 0.0 + wy0 - 0.5)/2 - 0.3
+tcs = tcs.translate((tcx-(b[0]+b[2])/2, tcy-(b[1]+b[3])/2))
+lid = lid - Manifold.extrude(tcs, 1.0).translate((0,0,z_top-0.6))
 # the lid is ~2 mm taller than v1: stiffening bands inside the top of both long walls keep the snap firm
 lid = lid + box(X0+1.0, X1-1.0, Y0-0.01, Y0+1.2, z_ceil-2.0, z_ceil+0.05)
 lid = lid + box(fx1+s_+0.6, X1-1.0, Y1-1.2, Y1+0.01, z_ceil-2.0, z_ceil+0.05)
@@ -126,8 +141,8 @@ slot = box(sdx-SLOT_W/2, sdx+SLOT_W/2, wall_out-COL_OUT-1, Y0+0.5, SLOT_Z0, SLOT
 collar = box(sdx-SLOT_W/2-COL, sdx+SLOT_W/2+COL, wall_out-COL_OUT, wall_out+0.01, SLOT_Z0-COL, SLOT_Z1+COL)
 # snap bumps on the collar's two ends (base half), steep face toward the wall so the cap clicks on and stays
 cx_r, cx_l = sdx+SLOT_W/2+COL, sdx-SLOT_W/2-COL
-CAPSNAP = 0.65                                          # v2: was 0.4, cap slid off too easily
-bz0, bz1 = SLOT_Z0-COL+0.8, min(z_seam-0.4, SLOT_Z0-COL+6.8)
+CAPSNAP = 0.8                                           # v4: 0.8 (v2-v3 0.65) so the click still bites 0.55 mm with the 0.25 clearance
+bz0, bz1 = SLOT_Z0-COL+0.8, SLOT_Z1+COL-0.8          # v4: bumps run the full collar height (base AND lid halves), was base only
 def endbump(x, sgn):
     pts = [(x-sgn*0.01, wall_out-COL_OUT+0.3), (x+sgn*CAPSNAP, wall_out-1.2), (x-sgn*0.01, wall_out-0.9)]
     cs = CrossSection([ccw(pts)]); return Manifold.extrude(cs, bz1-bz0).translate((0,0,bz0))
@@ -138,7 +153,7 @@ lid = lid + (collar - lower) - slot
 assert SLOT_Z1+COL < z_top and SLOT_Z0-COL > 0
 
 # cap: a cup that slides over the collar and covers the card end
-CLR, CW = 0.15, 1.4                                     # v2: snugger (was 0.2) and stiffer walls (was 1.2)
+CLR, CW = 0.25, 1.4                                     # v4: sliding clearance 0.25 (leftover fuzz can't jam it); the crush ribs below set the fit
 CARD_OUT = 5.5                                          # room for the card sticking out past the collar
 ix0, ix1 = cx_l-CLR, cx_r+CLR
 iz0, iz1 = SLOT_Z0-COL-CLR, SLOT_Z1+COL+CLR
@@ -148,6 +163,12 @@ cap = box(ix0-CW, ix1+CW, iy0-CW, iy1, iz0-CW, iz1+CW) - box(ix0, ix1, iy0, iy1+
 for x, sgn in ((ix1, 1), (ix0, -1)):                    # grooves for the collar bumps
     cap = cap - box(min(x, x+sgn*(CAPSNAP+0.15)), max(x, x+sgn*(CAPSNAP+0.15)), wall_out-2.9, wall_out-0.3, bz0-0.3, bz1+0.3)
 cap = cap - Manifold.hull(box(ix0-0.5,ix1+0.5,iy1-0.01,iy1+0.5,iz0-0.5,iz1+0.5) + box(ix0,ix1,iy1-0.8,iy1-0.79,iz0,iz1))   # v3: 0.5 mm lead-in
+# v4 crush ribs: 3 on the inside top + 3 on the inside bottom, 0.15 mm interference. They squash a little on the
+# first push, so the fit comes out snug every time even when the print is a bit over or under size.
+RIB = CLR + 0.15
+for rx in (sdx-7.0, sdx, sdx+7.0):
+    for z0r, z1r in ((iz0, iz0+RIB), (iz1-RIB, iz1)):
+        cap = cap + box(rx-0.4, rx+0.4, iy0, iy1-1.3, z0r, z1r)
 cap = cap + box(sdx-5, sdx+5, iy0-CW, iy0-CW+2.2, iz1+CW-0.01, iz1+CW+1.4)   # pull ridge on top, flush with the end (prints on the bed)
 
 # ================= dummy parts for fit check =================
