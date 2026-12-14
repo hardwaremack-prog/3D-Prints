@@ -1,6 +1,6 @@
 {
   "printer": "Bambu Lab A1 mini (180 x 180 x 180 mm)",
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "projects": [
     {
       "id": "tidbit2-computer",
@@ -1719,5 +1719,5 @@
     }
   ],
   "missing": [],
-  "updated_time": "2026-12-13T23:28-05:00"
+  "updated_time": "2026-12-14T07:50-05:00"
 }
