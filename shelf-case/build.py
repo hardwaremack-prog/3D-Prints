@@ -8,7 +8,8 @@ BL, BW, BT = 48.6, 25.6, 1.6      # NodeMCU-32S (ESP-32S V1.1) 48.26 x 25.4 + cl
 COMP = 3.4                        # tallest part on top (WROOM can / USB-C)
 BTN_X, BTN_H = 2.8, 2.5             # BOOT/EN: centre from USB edge (verified Tidbit v5 pegs), height
 BTN_Y = {'BOOT': 4.93, 'EN': 21.03}  # across the board (BOOT on the SD / low-y side)
-PLX = 2.3                           # v2: button legs 1.7 mm closer to the USB end (v1: 4.0), beside the stacked screen
+PLX = 3.6                           # v3: legs 1.3 mm away from the USB end (v2 2.3 missed the switches)
+SCR_DX = 1.5                        # v3: real soldered screen sits 1.5 mm further from the USB end than v2 assumed
 OL, OW = 27.3, 27.8               # 0.96" SSD1306 OLED PCB (x along header edge)
 OPCB, OGLASS = 1.2, 1.4
 WALL, FLOOR, TOP = 2.4, 1.6, 1.6
@@ -23,7 +24,7 @@ zt = zb + BT                      # ESP32 PCB top
 pin = lambda k: 0.94 + (k-1)*2.54 # pin centres along the board, k from the USB end
 ROWA = BW/2 + 11.43               # EN-side pin row (screen header row)
 OL = 27.5
-OL_X0 = (pin(6)+pin(9))/2 - OL/2; OL_X1 = OL_X0 + OL      # 3.7 .. 31.2
+OL_X0 = (pin(6)+pin(9))/2 - OL/2 + SCR_DX; OL_X1 = OL_X0 + OL      # 5.2 .. 32.7
 OL_Y1 = ROWA + 2.5; OL_Y0 = OL_Y1 - OW                    # -1.07 .. 26.73
 ocx, ocy = (OL_X0+OL_X1)/2, (OL_Y0+OL_Y1)/2
 yO0 = OL_Y0
@@ -88,7 +89,7 @@ lid = lid - usb
 lid = lid - box(X1-0.5,X1+WALL+1,ycen-5,ycen+5,z_seam-0.01,z_seam+1.2)   # pry notch
 # display window over the stacked screen's glass (same opening as the verified Stacked Screen lid),
 # with a 0.5 mm chamfer on top
-wx0, wx1, wy0, wy1 = 4.5, (pin(6)+pin(9))/2 + 12.6, ROWA - 18.0, ROWA - 3.0
+wx0, wx1, wy0, wy1 = 4.5+SCR_DX, (pin(6)+pin(9))/2 + 12.6 + SCR_DX, ROWA - 18.0, ROWA - 3.0
 lid = lid - box(wx0,wx1,wy0,wy1,z_ceil-0.5,z_top+1) - box(wx0-0.5,wx1+0.5,wy0-0.5,wy1+0.5,z_top-0.5,z_top+1)
 # flexure buttons: U-slot tongues in the lid top + legs down to BOOT / EN, beside the screen's USB-end edge
 s_, fx0, fx1 = 0.6, X0+0.6, PLX+0.8
@@ -102,7 +103,7 @@ for nm, by in BTN_Y.items():
     lid = lid - slot
     hz0, hz1 = (h, h+3.0) if by < BW/2 else (h-3.0, h)
     lid = lid - box(fx0,fx1,hz0,hz1,z_ceil-0.1,z_ceil+0.6)                   # thinned hinge (1.0 mm)
-    gap_ = 0.1 if nm == 'BOOT' else 0.4       # BOOT peg 0.3 mm longer: less travel (as v1)
+    gap_ = 0.0 if nm == 'BOOT' else 0.2       # v3: legs 0.1/0.2 mm longer so they reach the switches
     tip = zt+BTN_H+gap_
     lid = lid + cyl(PLX,by,tip,zt+7.6,2.0)                                    # slim leg past the screen edge
     lid = lid + Manifold.cylinder(z_ceil+0.05-(zt+7.6),1.0,1.6,40).translate((PLX,by,zt+7.6))   # flares to 3.2 mm under the flap
@@ -146,6 +147,7 @@ iy0 = wall_out - COL_OUT - CARD_OUT
 cap = box(ix0-CW, ix1+CW, iy0-CW, iy1, iz0-CW, iz1+CW) - box(ix0, ix1, iy0, iy1+1, iz0, iz1)
 for x, sgn in ((ix1, 1), (ix0, -1)):                    # grooves for the collar bumps
     cap = cap - box(min(x, x+sgn*(CAPSNAP+0.15)), max(x, x+sgn*(CAPSNAP+0.15)), wall_out-2.9, wall_out-0.3, bz0-0.3, bz1+0.3)
+cap = cap - Manifold.hull(box(ix0-0.5,ix1+0.5,iy1-0.01,iy1+0.5,iz0-0.5,iz1+0.5) + box(ix0,ix1,iy1-0.8,iy1-0.79,iz0,iz1))   # v3: 0.5 mm lead-in
 cap = cap + box(sdx-5, sdx+5, iy0-CW, iy0-CW+2.2, iz1+CW-0.01, iz1+CW+1.4)   # pull ridge on top, flush with the end (prints on the bed)
 
 # ================= dummy parts for fit check =================

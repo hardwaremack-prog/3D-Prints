@@ -386,11 +386,11 @@
    "infill": 20,
    "minutes": {
     "PLA": 58,
-    "PETG": 69
+    "PETG": 70
    },
    "grams": {
-    "PLA": 25.9,
-    "PETG": 25.7
+    "PLA": 25.8,
+    "PETG": 25.6
    },
    "verified": false
   },

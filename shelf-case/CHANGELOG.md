@@ -4,6 +4,10 @@ Snap-together case for the NodeMCU-32S with the OLED soldered on its pins (Tidbi
 
 Page: https://hardwaremack-prog.github.io/3D-Prints/changelog.html?p=shelf-case
 
+## v3 (2026-12-14 07:50 ET)
+
+From your v2 test print: screen window moved 1.5 mm away from the USB end. EN/BOOT legs moved 1.3 mm away from the USB end so they land on the switches, and made 0.1/0.2 mm longer so they reach. SD cap has a 0.5 mm lead-in at its mouth so it slides on past any leftover fuzz. PETG files re-sliced 10 degrees cooler after the first layer (245), with longer retraction (1.6 mm) plus wipe, to cut the strings around the SD collar.
+
 ## v2 (2026-12-14 01:40 ET)
 
 Fitted to the screen as you actually mount it: soldered onto the ESP32 pins 6 mm up (Tidbit Stacked Screen standard), not centred in clips. Window moved 7 mm toward the USB end and 3 mm toward the SD side so it sits on the glass; lid 1.9 mm taller with corner pads over the screen and stiffening bands so it still snaps. EN/BOOT legs moved 1.7 mm toward the USB end and slimmed to 2 mm so they drop beside the screen edge onto the buttons. SD cap: click bumps 0.65 mm (was 0.4), snugger fit, thicker walls, so it stays on. Print files re-sliced with a slower (25 mm/s), wider and 5 degrees hotter first layer so the bottom lines fuse instead of looking stringy.

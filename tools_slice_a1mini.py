@@ -33,7 +33,7 @@ if not os.environ.get("KEEP_POS"): m.apply_translation(-m.bounds[0] + [90 - m.ex
 m.export("work/plate.stl")
 mn = m.bounds[0][:2]; mx = m.bounds[1][:2]; sz = mx - mn; zmax = m.bounds[1][2]
 V = dict(filament_type=fil, bed_temperature_initial_layer_single=F["bed"], initial_no_support_extruder=0, initial_extruder=0,
-         nozzle_temperature_initial_layer=F["temp"] + int(os.environ.get('FIRST_TEMP_ADD','0')), nozzle_temperature=F["temp"], nozzle_diameter=0.4,
+         nozzle_temperature_initial_layer=F["temp"] + int(os.environ.get('FIRST_TEMP_ADD','0')), nozzle_temperature=F["temp"] + int(os.environ.get('BODY_TEMP_ADD','0')), nozzle_diameter=0.4,
          flush_volumetric_speeds=F["maxvol"], flush_temperatures=F["temp"], outer_wall_volumetric_speed=F["maxvol"],
          curr_bed_type="Textured PEI Plate", max_layer_z=round(zmax,2), spiral_mode=False, print_sequence="by layer")
 s = start_t
@@ -63,13 +63,13 @@ thumbnails =
 start_gcode =
 end_gcode =
 layer_gcode = ;LAYER_CHANGE_MARK [layer_z]\\nG92 E0
-retract_length = {F.get('retract',0.8)}
+retract_length = {os.environ.get('RETRACT', F.get('retract',0.8))}
 retract_speed = {F.get('rspeed',30)}
 retract_lift = 0.4
 retract_layer_change = 1
 wipe = {F.get('wipe',0)}
 avoid_crossing_perimeters = {F.get('avoid',0)}
-temperature = {F['temp']}
+temperature = {F['temp'] + int(os.environ.get('BODY_TEMP_ADD','0'))}
 first_layer_temperature = {F['temp'] + int(os.environ.get('FIRST_TEMP_ADD','0'))}
 bed_temperature = {F['bed']}
 first_layer_bed_temperature = {F['bed']}
