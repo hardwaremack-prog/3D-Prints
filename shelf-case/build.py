@@ -105,7 +105,7 @@ for nm, by in BTN_Y.items():
     lid = lid - box(fx0,fx1,hz0,hz1,z_ceil-0.1,z_ceil+0.6)                   # thinned hinge (1.0 mm)
     gap_ = 0.0 if nm == 'BOOT' else 0.2       # v3: legs 0.1/0.2 mm longer so they reach the switches
     tip = zt+BTN_H+gap_
-    lx = PLX - (0.5 if nm == 'BOOT' else 0.0)   # v4: BOOT leg 0.5 mm toward the USB end (EN is right)
+    lx = PLX - (0.2 if nm == 'BOOT' else 0.0)   # v5b: BOOT leg 0.3 mm back toward the screen (v4 moved it 0.5 toward USB; EN is right)
     lid = lid + cyl(lx,by,tip,zt+7.6,2.0)                                    # slim leg past the screen edge
     lid = lid + Manifold.cylinder(z_ceil+0.05-(zt+7.6),1.0,1.6,40).translate((lx,by,zt+7.6))   # flares to 3.2 mm under the flap
     lid = lid - Manifold.sphere(2.0,40).translate((lx,by,z_top+2.0-0.4))   # finger dimple
