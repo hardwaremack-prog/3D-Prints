@@ -47,7 +47,11 @@
       ],
       "size": "160 x 152 x 41 mm star, 80 mm sleeve",
       "material": "Clear PLA or PETG so it glows",
-      "verified": null,
+      "verified": {
+        "date": "2026-12-13",
+        "time": "2026-12-13T20:58-05:00",
+        "note": "v2 sleeve and back cover printed on the A1 mini in PETG and confirmed working; the rail now prints flat on the bed."
+      },
       "plates": [
         {
           "label": "Star",
@@ -1584,5 +1588,5 @@
     }
   ],
   "missing": [],
-  "updated_time": "2026-12-13T15:29-05:00"
+  "updated_time": "2026-12-13T20:58-05:00"
 }
