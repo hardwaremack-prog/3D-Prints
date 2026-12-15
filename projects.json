@@ -982,7 +982,11 @@
       ],
       "size": "74.4 x 43.4 x 26.5 mm",
       "material": "Clear PETG, or PLA",
-      "verified": null,
+      "verified": {
+        "date": "2026-12-14",
+        "time": "2026-12-14T23:30-05:00",
+        "note": "v2 printed on the A1 mini and confirmed working."
+      },
       "plates": [
         {
           "label": "Coil antenna version",

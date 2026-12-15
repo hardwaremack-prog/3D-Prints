@@ -612,7 +612,7 @@
     "PLA": 28.6,
     "PETG": 28.4
    },
-   "verified": false
+   "verified": true
   },
   {
    "id": "Heltec-V4-Case-ExtAntenna",
@@ -646,7 +646,7 @@
     "PLA": 28.4,
     "PETG": 28.2
    },
-   "verified": false
+   "verified": true
   },
   {
    "id": "Christmas-Tree",
