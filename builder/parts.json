@@ -392,7 +392,7 @@
     "PLA": 26.1,
     "PETG": 25.9
    },
-   "verified": false
+   "verified": true
   },
   {
    "id": "Shelf-Case-lid-and-cap",
@@ -426,7 +426,7 @@
     "PLA": 11.1,
     "PETG": 11.0
    },
-   "verified": false
+   "verified": true
   },
   {
    "id": "Shelf-Case-lid-only",
@@ -454,7 +454,7 @@
     "PLA": 9.3,
     "PETG": 9.2
    },
-   "verified": false
+   "verified": true
   },
   {
    "id": "Shelf-Case-SD-cap-only",
@@ -482,7 +482,7 @@
     "PLA": 1.8,
     "PETG": 1.8
    },
-   "verified": false
+   "verified": true
   },
   {
    "id": "Shelf-Case-base-only",
@@ -510,7 +510,7 @@
     "PLA": 15.0,
     "PETG": 14.9
    },
-   "verified": false
+   "verified": true
   },
   {
    "id": "Heltec-V3-Case",

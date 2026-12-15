@@ -647,7 +647,11 @@
       ],
       "size": "56.6 x 51.1 x 23.9 mm (cap adds ~9 mm on the SD side)",
       "material": "Clear PETG, or PLA",
-      "verified": null,
+      "verified": {
+        "date": "2026-12-14",
+        "time": "2026-12-14T22:05-05:00",
+        "note": "v5 printed on the A1 mini and confirmed working: screen lines up in the window, EN and BOOT buttons both press, SHELF reads the right way up, and the SD cap fits on the longer collar."
+      },
       "plates": [
         {
           "label": "Case (base + lid + SD cap)",
