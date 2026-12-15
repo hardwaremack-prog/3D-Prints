@@ -2,6 +2,8 @@
 
 Snap-together case for the Heltec V4 with everything learned on the verified V3 case: 3000 mAh battery, screen window, PRG/RST buttons, coil or external SMA antenna, sized for the V4's longer board.
 
+**✓ Verified working on the A1 mini** (2026-12-14): v2 printed on the A1 mini and confirmed working.
+
 Page: https://hardwaremack-prog.github.io/3D-Prints/changelog.html?p=heltec-v4-case
 
 ## v2 (2026-12-13 23:28 ET)

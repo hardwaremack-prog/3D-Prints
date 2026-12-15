@@ -959,6 +959,100 @@
       ]
     },
     {
+      "id": "heltec-v4-gps-sd-case",
+      "name": "Heltec V4 GPS + SD Case",
+      "tagline": "Bigger version of the verified Heltec V4 Battery Snap Case: taller, with room for a microSD module soldered under the board and a card window in the side, and longer, with a GPS pocket under the lid. Same 3000 mAh battery, screen window and buttons.",
+      "status": "Testing",
+      "folder": "heltec-v4-gps-sd-case",
+      "preview": "heltec-v4-gps-sd-case/images/preview.png",
+      "gallery": [
+        "heltec-v4-gps-sd-case/images/preview-ext.png"
+      ],
+      "model": [
+        {
+          "file": "heltec-v4-gps-sd-case/stl/Heltec-V4-GPS-SD-Case-base.stl",
+          "color": "#b7a6e3",
+          "z": 0
+        },
+        {
+          "file": "heltec-v4-gps-sd-case/stl/Heltec-V4-GPS-SD-Case-lid.stl",
+          "color": "#b7a6e3",
+          "z": 0
+        }
+      ],
+      "size": "93.8 x 43.4 x 33.3 mm",
+      "material": "Clear PETG, or PLA",
+      "plates": [
+        {
+          "label": "Coil antenna version",
+          "path": "heltec-v4-gps-sd-case/plates/Heltec-V4-GPS-SD-Case.3mf",
+          "sd": {
+            "PLA": "heltec-v4-gps-sd-case/print-ready/Heltec-V4-GPS-SD-Case-PLA-A1mini.gcode.3mf",
+            "PETG": "heltec-v4-gps-sd-case/print-ready/Heltec-V4-GPS-SD-Case-PETG-A1mini.gcode.3mf"
+          },
+          "note": "~1 h 19 min PLA / 1 h 34 min PETG, 40 g"
+        },
+        {
+          "label": "External SMA antenna version",
+          "path": "heltec-v4-gps-sd-case/plates/Heltec-V4-GPS-SD-Case-ExtAntenna.3mf",
+          "sd": {
+            "PLA": "heltec-v4-gps-sd-case/print-ready/Heltec-V4-GPS-SD-Case-ExtAntenna-PLA-A1mini.gcode.3mf",
+            "PETG": "heltec-v4-gps-sd-case/print-ready/Heltec-V4-GPS-SD-Case-ExtAntenna-PETG-A1mini.gcode.3mf"
+          },
+          "note": "~1 h 17 min PLA / 1 h 32 min PETG, 40 g"
+        }
+      ],
+      "files": [
+        {
+          "label": "Base (STL)",
+          "path": "heltec-v4-gps-sd-case/stl/Heltec-V4-GPS-SD-Case-base.stl"
+        },
+        {
+          "label": "Lid (STL)",
+          "path": "heltec-v4-gps-sd-case/stl/Heltec-V4-GPS-SD-Case-lid.stl"
+        },
+        {
+          "label": "Base, SMA (STL)",
+          "path": "heltec-v4-gps-sd-case/stl/Heltec-V4-GPS-SD-Case-base-ext.stl"
+        },
+        {
+          "label": "Lid, SMA (STL)",
+          "path": "heltec-v4-gps-sd-case/stl/Heltec-V4-GPS-SD-Case-lid-ext.stl"
+        },
+        {
+          "label": "Design source (Python)",
+          "path": "heltec-v4-gps-sd-case/build.py"
+        }
+      ],
+      "changes": [
+        {
+          "date": "2026-12-14",
+          "version": "v1",
+          "time": "2026-12-14T23:36-05:00",
+          "text": "First version, built from the verified Heltec V4 Battery Snap Case v2 (same board pocket, button pegs, screen window, walls and snap bumps). 6.8 mm taller: 10 mm of room under the board for a microSD module and its wires, with a 20 mm wide card window in the long side. 19.4 mm longer: a 28 x 28 mm GPS pocket under the lid, past the end of the board, so the GPS antenna faces the sky with nothing above it. A fourth snap bump per side for the longer lid, stops that keep the battery from sliding, the coil antenna now clips under the lid, and the SMA version has a round hole low in the end wall (fit the connector before the battery). Not test-printed yet. With a GPS plugged in, wire the SD module to CS 4, MISO 6, CLK 47, MOSI 48: the in-line and V4 MMC wirings use the GPS pins."
+        }
+      ],
+      "views": [
+        {
+          "label": "Standard case",
+          "model": true
+        },
+        {
+          "label": "External antenna case",
+          "parts": [
+            {
+              "file": "heltec-v4-gps-sd-case/stl/Heltec-V4-GPS-SD-Case-base-ext.stl",
+              "color": "#b7a6e3"
+            },
+            {
+              "file": "heltec-v4-gps-sd-case/stl/Heltec-V4-GPS-SD-Case-lid-ext.stl",
+              "color": "#b7a6e3"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "heltec-v4-case",
       "name": "Heltec V4 Battery Snap Case",
       "tagline": "Snap-together case for the Heltec V4 with everything learned on the verified V3 case: 3000 mAh battery, screen window, PRG/RST buttons, coil or external SMA antenna, sized for the V4's longer board.",
@@ -1815,5 +1909,5 @@
     }
   ],
   "missing": [],
-  "updated_time": "2026-12-14T17:35-05:00"
+  "updated_time": "2026-12-14T23:36-05:00"
 }

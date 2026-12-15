@@ -2,6 +2,8 @@
 
 Snap-together case for the NodeMCU-32S with the OLED soldered on its pins (Tidbit Stacked Screen standard) + microSD module, with a pop-on cap that shields the SD card, EN/BOOT flex buttons and SHELF on the lid.
 
+**✓ Verified working on the A1 mini** (2026-12-14): v5 printed on the A1 mini and confirmed working: screen lines up in the window, EN and BOOT buttons both press, SHELF reads the right way up, and the SD cap fits on the longer collar.
+
 Page: https://hardwaremack-prog.github.io/3D-Prints/changelog.html?p=shelf-case
 
 ## v5 (2026-12-14 17:35 ET)

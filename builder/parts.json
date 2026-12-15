@@ -581,6 +581,74 @@
    "verified": true
   },
   {
+   "id": "Heltec-V4-GPS-SD-Case",
+   "project": "Heltec V4 GPS + SD Case",
+   "projectId": "heltec-v4-gps-sd-case",
+   "label": "Coil antenna version",
+   "parts": [
+    {
+     "stl": "builder/parts/Heltec-V4-GPS-SD-Case-1.stl",
+     "w": 93.8,
+     "d": 43.4,
+     "h": 29.1
+    },
+    {
+     "stl": "builder/parts/Heltec-V4-GPS-SD-Case-2.stl",
+     "w": 43.4,
+     "d": 93.8,
+     "h": 8.1
+    }
+   ],
+   "fil": [
+    "PETG",
+    "PLA"
+   ],
+   "infill": 20,
+   "minutes": {
+    "PLA": 79,
+    "PETG": 94
+   },
+   "grams": {
+    "PLA": 40.0,
+    "PETG": 39.8
+   },
+   "verified": false
+  },
+  {
+   "id": "Heltec-V4-GPS-SD-Case-ExtAntenna",
+   "project": "Heltec V4 GPS + SD Case",
+   "projectId": "heltec-v4-gps-sd-case",
+   "label": "External SMA antenna version",
+   "parts": [
+    {
+     "stl": "builder/parts/Heltec-V4-GPS-SD-Case-ExtAntenna-1.stl",
+     "w": 93.8,
+     "d": 43.4,
+     "h": 29.1
+    },
+    {
+     "stl": "builder/parts/Heltec-V4-GPS-SD-Case-ExtAntenna-2.stl",
+     "w": 43.4,
+     "d": 93.8,
+     "h": 8.1
+    }
+   ],
+   "fil": [
+    "PETG",
+    "PLA"
+   ],
+   "infill": 20,
+   "minutes": {
+    "PLA": 77,
+    "PETG": 92
+   },
+   "grams": {
+    "PLA": 39.7,
+    "PETG": 39.5
+   },
+   "verified": false
+  },
+  {
    "id": "Heltec-V4-Case",
    "project": "Heltec V4 Battery Snap Case",
    "projectId": "heltec-v4-case",
