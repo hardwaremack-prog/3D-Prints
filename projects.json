@@ -1,7 +1,113 @@
 {
   "printer": "Bambu Lab A1 mini (180 x 180 x 180 mm)",
-  "updated": "2026-12-14",
+  "updated": "2026-12-16",
   "projects": [
+    {
+      "id": "xiao-case",
+      "name": "TidyOS Pro XIAO Case",
+      "tagline": "Snap case for the Seeed XIAO ESP32S3 + Wio-SX1262 LoRa board with the 0.96\" yellow/blue screen beside it. The screen drops into the lid and four posts in the base hold it there: no glue, no screws.",
+      "status": "Testing",
+      "folder": "xiao-case",
+      "preview": "xiao-case/images/preview.png",
+      "model": [
+        {
+          "file": "xiao-case/stl/assembled/base.stl",
+          "color": "#9fc3e8",
+          "z": 0
+        },
+        {
+          "file": "xiao-case/stl/assembled/lid.stl",
+          "color": "#9fc3e8",
+          "z": 0
+        },
+        {
+          "file": "xiao-case/stl/assembled/screen.stl",
+          "color": "#223f9a",
+          "z": 0
+        }
+      ],
+      "size": "57.4 x 36.0 x 17.7 mm",
+      "material": "Clear PETG, or PLA",
+      "verified": null,
+      "plates": [
+        {
+          "label": "Case (base + lid)",
+          "path": "xiao-case/plates/XIAO-Case.3mf",
+          "sd": {
+            "PLA": "xiao-case/print-ready/XIAO-Case-PLA-A1mini.gcode.3mf",
+            "PETG": "xiao-case/print-ready/XIAO-Case-PETG-A1mini.gcode.3mf"
+          },
+          "note": "~36-43 min, 15 g"
+        },
+        {
+          "label": "Base only (test the board and USB fit first)",
+          "path": "xiao-case/plates/XIAO-Case-base-only.3mf",
+          "sd": {
+            "PLA": "xiao-case/print-ready/XIAO-Case-base-only-PLA-A1mini.gcode.3mf",
+            "PETG": "xiao-case/print-ready/XIAO-Case-base-only-PETG-A1mini.gcode.3mf"
+          },
+          "note": "~22-27 min, 9 g"
+        },
+        {
+          "label": "Lid only",
+          "path": "xiao-case/plates/XIAO-Case-lid-only.3mf",
+          "sd": {
+            "PLA": "xiao-case/print-ready/XIAO-Case-lid-only-PLA-A1mini.gcode.3mf",
+            "PETG": "xiao-case/print-ready/XIAO-Case-lid-only-PETG-A1mini.gcode.3mf"
+          },
+          "note": "~15-18 min, 5 g"
+        }
+      ],
+      "files": [
+        {
+          "label": "Base (STL)",
+          "path": "xiao-case/stl/XIAO-Case-base.stl"
+        },
+        {
+          "label": "Lid (STL)",
+          "path": "xiao-case/stl/XIAO-Case-lid.stl"
+        },
+        {
+          "label": "How it goes together (PNG)",
+          "path": "xiao-case/images/exploded.png"
+        },
+        {
+          "label": "Design source (Python)",
+          "path": "xiao-case/build.py"
+        }
+      ],
+      "changes": [
+        {
+          "date": "2026-12-16",
+          "time": "2026-12-16T16:06-05:00",
+          "version": "v1",
+          "text": "First version, not test printed yet. Room for a board stack up to 12.7 mm tall, USB-C opening, a hole over the LoRa board's button (press with a pen), cooling slots, space along the long wall for the kit's flat LoRa antenna, and a 6.5 mm knock-out in the end wall for a screw-on SMA antenna. Solder the screen's wires: plug-in jumper ends are too tall. A bit of foam tape on top of the boards stops them rattling."
+        }
+      ],
+      "views": [
+        {
+          "label": "Assembled",
+          "model": true
+        },
+        {
+          "label": "Parts as printed",
+          "parts": [
+            {
+              "file": "xiao-case/stl/XIAO-Case-base.stl",
+              "color": "#9fc3e8"
+            },
+            {
+              "file": "xiao-case/stl/XIAO-Case-lid.stl",
+              "color": "#9fc3e8"
+            }
+          ]
+        },
+        {
+          "label": "How it goes together",
+          "image": "xiao-case/images/exploded.png"
+        }
+      ]
+    },
     {
       "id": "tidbit2-computer",
       "name": "Tidbit 2 Computer 32MB",
@@ -1909,5 +2015,5 @@
     }
   ],
   "missing": [],
-  "updated_time": "2026-12-14T23:36-05:00"
+  "updated_time": "2026-12-16T16:06-05:00"
 }

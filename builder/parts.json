@@ -5,6 +5,96 @@
  "corner": 30,
  "items": [
   {
+   "id": "XIAO-Case",
+   "project": "TidyOS Pro XIAO Case",
+   "projectId": "xiao-case",
+   "label": "Case (base + lid)",
+   "parts": [
+    {
+     "stl": "builder/parts/XIAO-Case-1.stl",
+     "w": 57.4,
+     "d": 36.0,
+     "h": 13.2
+    },
+    {
+     "stl": "builder/parts/XIAO-Case-2.stl",
+     "w": 57.4,
+     "d": 36.0,
+     "h": 7.5
+    }
+   ],
+   "fil": [
+    "PETG",
+    "PLA"
+   ],
+   "infill": 20,
+   "minutes": {
+    "PLA": 36,
+    "PETG": 43
+   },
+   "grams": {
+    "PLA": 14.8,
+    "PETG": 14.7
+   },
+   "verified": false
+  },
+  {
+   "id": "XIAO-Case-base-only",
+   "project": "TidyOS Pro XIAO Case",
+   "projectId": "xiao-case",
+   "label": "Base only (test the board and USB fit first)",
+   "parts": [
+    {
+     "stl": "builder/parts/XIAO-Case-base-only-1.stl",
+     "w": 57.4,
+     "d": 36.0,
+     "h": 13.2
+    }
+   ],
+   "fil": [
+    "PETG",
+    "PLA"
+   ],
+   "infill": 20,
+   "minutes": {
+    "PLA": 22,
+    "PETG": 27
+   },
+   "grams": {
+    "PLA": 9.4,
+    "PETG": 9.3
+   },
+   "verified": false
+  },
+  {
+   "id": "XIAO-Case-lid-only",
+   "project": "TidyOS Pro XIAO Case",
+   "projectId": "xiao-case",
+   "label": "Lid only",
+   "parts": [
+    {
+     "stl": "builder/parts/XIAO-Case-lid-only-1.stl",
+     "w": 57.4,
+     "d": 36.0,
+     "h": 7.5
+    }
+   ],
+   "fil": [
+    "PETG",
+    "PLA"
+   ],
+   "infill": 20,
+   "minutes": {
+    "PLA": 15,
+    "PETG": 18
+   },
+   "grams": {
+    "PLA": 5.4,
+    "PETG": 5.3
+   },
+   "verified": false
+  },
+  {
    "id": "Tidbit2-Front",
    "project": "Tidbit 2 Computer 32MB",
    "projectId": "tidbit2-computer",

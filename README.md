@@ -22,6 +22,7 @@ The page shows a preview of every project, its latest change and full history, d
 | A1 mini Poop Bin | [`poop-bin`](poop-bin) | ✓ Yes |
 | Greenworks 80V Blower Fan (BLB489), MakerWorld design re-sliced | [`greenworks-80v-fan`](greenworks-80v-fan) | Testing |
 | LightShow16 Display Case | [`lightshow16-case`](lightshow16-case) | Not yet |
+| TidyOS Pro XIAO Case (XIAO ESP32S3 + LoRa + OLED) | [`xiao-case`](xiao-case) | Testing |
 | Star Tree Topper | [`star-topper`](star-topper) | Not yet |
 
 Each folder has a `CHANGELOG.md`, and the page has a **Change log** button per project.
