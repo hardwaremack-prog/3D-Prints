@@ -3,6 +3,129 @@
   "updated": "2026-12-16",
   "projects": [
     {
+      "id": "xiao-inline-case",
+      "name": "TidyOS Pro XIAO Inline Case",
+      "tagline": "Snap case for the XIAO ESP32S3 + Wio-SX1262 with the yellow/blue screen soldered straight onto D2-D5 (no screen wires) and the microSD module inside. For TidyOS Pro 3.6.24 or newer with the OLED set to Inline.",
+      "status": "Testing",
+      "folder": "xiao-inline-case",
+      "preview": "xiao-inline-case/images/preview.png",
+      "model": [
+        {
+          "file": "xiao-inline-case/stl/assembled/base.stl",
+          "color": "#9fc3e8",
+          "z": 0
+        },
+        {
+          "file": "xiao-inline-case/stl/assembled/lid.stl",
+          "color": "#9fc3e8",
+          "z": 0
+        },
+        {
+          "file": "xiao-inline-case/stl/assembled/screen.stl",
+          "color": "#223f9a",
+          "z": 0
+        }
+      ],
+      "size": "56.9 x 34.3 x 23.7 mm",
+      "material": "Clear PETG, or PLA",
+      "verified": null,
+      "plates": [
+        {
+          "label": "Case (base + lid + screen spacer)",
+          "path": "xiao-inline-case/plates/XIAO-Inline-Case.3mf",
+          "sd": {
+            "PLA": "xiao-inline-case/print-ready/XIAO-Inline-Case-PLA-A1mini.gcode.3mf",
+            "PETG": "xiao-inline-case/print-ready/XIAO-Inline-Case-PETG-A1mini.gcode.3mf"
+          },
+          "note": "~46-55 min, 18 g"
+        },
+        {
+          "label": "Screen spacer only (print this first, before soldering)",
+          "path": "xiao-inline-case/plates/XIAO-Inline-Case-spacer-only.3mf",
+          "sd": {
+            "PLA": "xiao-inline-case/print-ready/XIAO-Inline-Case-spacer-only-PLA-A1mini.gcode.3mf",
+            "PETG": "xiao-inline-case/print-ready/XIAO-Inline-Case-spacer-only-PETG-A1mini.gcode.3mf"
+          },
+          "note": "~2 min"
+        },
+        {
+          "label": "Base only",
+          "path": "xiao-inline-case/plates/XIAO-Inline-Case-base-only.3mf",
+          "sd": {
+            "PLA": "xiao-inline-case/print-ready/XIAO-Inline-Case-base-only-PLA-A1mini.gcode.3mf",
+            "PETG": "xiao-inline-case/print-ready/XIAO-Inline-Case-base-only-PETG-A1mini.gcode.3mf"
+          },
+          "note": "~30-37 min, 11 g"
+        },
+        {
+          "label": "Lid only",
+          "path": "xiao-inline-case/plates/XIAO-Inline-Case-lid-only.3mf",
+          "sd": {
+            "PLA": "xiao-inline-case/print-ready/XIAO-Inline-Case-lid-only-PLA-A1mini.gcode.3mf",
+            "PETG": "xiao-inline-case/print-ready/XIAO-Inline-Case-lid-only-PETG-A1mini.gcode.3mf"
+          },
+          "note": "~15-19 min, 7 g"
+        }
+      ],
+      "files": [
+        {
+          "label": "Base (STL)",
+          "path": "xiao-inline-case/stl/XIAO-Inline-Case-base.stl"
+        },
+        {
+          "label": "Lid (STL)",
+          "path": "xiao-inline-case/stl/XIAO-Inline-Case-lid.stl"
+        },
+        {
+          "label": "Screen spacer (STL)",
+          "path": "xiao-inline-case/stl/XIAO-Inline-Case-spacer.stl"
+        },
+        {
+          "label": "How it goes together (PNG)",
+          "path": "xiao-inline-case/images/exploded.png"
+        },
+        {
+          "label": "Design source (Python)",
+          "path": "xiao-inline-case/build.py"
+        }
+      ],
+      "changes": [
+        {
+          "date": "2026-12-16",
+          "time": "2026-12-16T17:58-05:00",
+          "version": "v1",
+          "text": "First version, not test printed yet. The screen solders straight onto the XIAO's D2-D5 pins over a 2 mm printed spacer, which keeps the back of the screen off the XIAO's other pins (trim those flush). The microSD module sits beside the boards with its card slot in the end wall. Hole in the back over the LoRa board's button, space along the long wall for the kit's flat LoRa antenna, and a 6.5 mm knock-out for a screw-on SMA antenna. The window allows for a screen soldered up to 1 mm off centre."
+        }
+      ],
+      "views": [
+        {
+          "label": "Assembled",
+          "model": true
+        },
+        {
+          "label": "Parts as printed",
+          "parts": [
+            {
+              "file": "xiao-inline-case/stl/XIAO-Inline-Case-base.stl",
+              "color": "#9fc3e8"
+            },
+            {
+              "file": "xiao-inline-case/stl/XIAO-Inline-Case-lid.stl",
+              "color": "#9fc3e8"
+            },
+            {
+              "file": "xiao-inline-case/stl/XIAO-Inline-Case-spacer.stl",
+              "color": "#9fc3e8"
+            }
+          ]
+        },
+        {
+          "label": "How it goes together",
+          "image": "xiao-inline-case/images/exploded.png"
+        }
+      ]
+    },
+    {
       "id": "xiao-case",
       "name": "TidyOS Pro XIAO Case",
       "tagline": "Snap case for the Seeed XIAO ESP32S3 + Wio-SX1262 LoRa board with the 0.96\" yellow/blue screen beside it. The screen drops into the lid and four posts in the base hold it there: no glue, no screws.",
@@ -2015,5 +2138,5 @@
     }
   ],
   "missing": [],
-  "updated_time": "2026-12-16T16:06-05:00"
+  "updated_time": "2026-12-16T17:58-05:00"
 }

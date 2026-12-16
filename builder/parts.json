@@ -5,6 +5,130 @@
  "corner": 30,
  "items": [
   {
+   "id": "XIAO-Inline-Case",
+   "project": "TidyOS Pro XIAO Inline Case",
+   "projectId": "xiao-inline-case",
+   "label": "Case (base + lid + screen spacer)",
+   "parts": [
+    {
+     "stl": "builder/parts/XIAO-Inline-Case-1.stl",
+     "w": 56.9,
+     "d": 34.3,
+     "h": 19.2
+    },
+    {
+     "stl": "builder/parts/XIAO-Inline-Case-2.stl",
+     "w": 17.8,
+     "d": 3.0,
+     "h": 2.0
+    },
+    {
+     "stl": "builder/parts/XIAO-Inline-Case-3.stl",
+     "w": 56.9,
+     "d": 34.3,
+     "h": 11.3
+    }
+   ],
+   "fil": [
+    "PETG",
+    "PLA"
+   ],
+   "infill": 20,
+   "minutes": {
+    "PLA": 46,
+    "PETG": 55
+   },
+   "grams": {
+    "PLA": 18.1,
+    "PETG": 18.0
+   },
+   "verified": false
+  },
+  {
+   "id": "XIAO-Inline-Case-spacer-only",
+   "project": "TidyOS Pro XIAO Inline Case",
+   "projectId": "xiao-inline-case",
+   "label": "Screen spacer only (print this first, before soldering)",
+   "parts": [
+    {
+     "stl": "builder/parts/XIAO-Inline-Case-spacer-only-1.stl",
+     "w": 17.8,
+     "d": 3.0,
+     "h": 2.0
+    }
+   ],
+   "fil": [
+    "PETG",
+    "PLA"
+   ],
+   "infill": 20,
+   "minutes": {
+    "PLA": 1,
+    "PETG": 1
+   },
+   "grams": {
+    "PLA": 0.1,
+    "PETG": 0.1
+   },
+   "verified": false
+  },
+  {
+   "id": "XIAO-Inline-Case-base-only",
+   "project": "TidyOS Pro XIAO Inline Case",
+   "projectId": "xiao-inline-case",
+   "label": "Base only",
+   "parts": [
+    {
+     "stl": "builder/parts/XIAO-Inline-Case-base-only-1.stl",
+     "w": 56.9,
+     "d": 34.3,
+     "h": 19.2
+    }
+   ],
+   "fil": [
+    "PETG",
+    "PLA"
+   ],
+   "infill": 20,
+   "minutes": {
+    "PLA": 31,
+    "PETG": 37
+   },
+   "grams": {
+    "PLA": 11.1,
+    "PETG": 11.0
+   },
+   "verified": false
+  },
+  {
+   "id": "XIAO-Inline-Case-lid-only",
+   "project": "TidyOS Pro XIAO Inline Case",
+   "projectId": "xiao-inline-case",
+   "label": "Lid only",
+   "parts": [
+    {
+     "stl": "builder/parts/XIAO-Inline-Case-lid-only-1.stl",
+     "w": 56.9,
+     "d": 34.3,
+     "h": 11.3
+    }
+   ],
+   "fil": [
+    "PETG",
+    "PLA"
+   ],
+   "infill": 20,
+   "minutes": {
+    "PLA": 16,
+    "PETG": 19
+   },
+   "grams": {
+    "PLA": 6.9,
+    "PETG": 6.9
+   },
+   "verified": false
+  },
+  {
    "id": "XIAO-Case",
    "project": "TidyOS Pro XIAO Case",
    "projectId": "xiao-case",
