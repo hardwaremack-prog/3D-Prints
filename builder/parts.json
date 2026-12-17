@@ -433,28 +433,28 @@
    "verified": true
   },
   {
-   "id": "Tidbit-Stacked-Case-Full-v3.5",
+   "id": "Tidbit-Stacked-Case-Full-v3.6",
    "project": "Tidbit Stacked Screen Case + Jig",
    "projectId": "tidbit-stacked-screen",
    "label": "Full case: base + lid + jig",
    "parts": [
     {
-     "stl": "builder/parts/Tidbit-Stacked-Case-Full-v3.5-1.stl",
-     "w": 56.6,
-     "d": 36.6,
-     "h": 16.7
-    },
-    {
-     "stl": "builder/parts/Tidbit-Stacked-Case-Full-v3.5-2.stl",
-     "w": 43.1,
-     "d": 28.3,
-     "h": 6.0
-    },
-    {
-     "stl": "builder/parts/Tidbit-Stacked-Case-Full-v3.5-3.stl",
+     "stl": "builder/parts/Tidbit-Stacked-Case-Full-v3.6-1.stl",
      "w": 56.6,
      "d": 36.6,
      "h": 10.4
+    },
+    {
+     "stl": "builder/parts/Tidbit-Stacked-Case-Full-v3.6-2.stl",
+     "w": 38.3,
+     "d": 53.1,
+     "h": 6.8
+    },
+    {
+     "stl": "builder/parts/Tidbit-Stacked-Case-Full-v3.6-3.stl",
+     "w": 56.6,
+     "d": 36.6,
+     "h": 16.7
     }
    ],
    "fil": [
@@ -463,14 +463,14 @@
    ],
    "infill": 20,
    "minutes": {
-    "PLA": 48,
-    "PETG": 58
+    "PLA": 59,
+    "PETG": 71
    },
    "grams": {
-    "PLA": 21.1,
-    "PETG": 20.9
+    "PLA": 21.5,
+    "PETG": 21.3
    },
-   "verified": true
+   "verified": false
   },
   {
    "id": "Stack-Lid-v3.5-only",
@@ -498,31 +498,31 @@
     "PLA": 6.6,
     "PETG": 6.6
    },
-   "verified": true
+   "verified": false
   },
   {
-   "id": "Tidbit-Stacked-Screen-Kit-v3.5",
+   "id": "Tidbit-Stacked-Screen-Kit-v3.6",
    "project": "Tidbit Stacked Screen Case + Jig",
    "projectId": "tidbit-stacked-screen",
    "label": "Kit: lid + jig + pin-trim gauge",
    "parts": [
     {
-     "stl": "builder/parts/Tidbit-Stacked-Screen-Kit-v3.5-1.stl",
+     "stl": "builder/parts/Tidbit-Stacked-Screen-Kit-v3.6-1.stl",
      "w": 56.6,
      "d": 36.6,
      "h": 10.4
     },
     {
-     "stl": "builder/parts/Tidbit-Stacked-Screen-Kit-v3.5-2.stl",
+     "stl": "builder/parts/Tidbit-Stacked-Screen-Kit-v3.6-2.stl",
      "w": 26.0,
      "d": 7.0,
      "h": 2.0
     },
     {
-     "stl": "builder/parts/Tidbit-Stacked-Screen-Kit-v3.5-3.stl",
-     "w": 43.1,
-     "d": 28.3,
-     "h": 6.0
+     "stl": "builder/parts/Tidbit-Stacked-Screen-Kit-v3.6-3.stl",
+     "w": 53.1,
+     "d": 38.3,
+     "h": 6.8
     }
    ],
    "fil": [
@@ -531,26 +531,26 @@
    ],
    "infill": 20,
    "minutes": {
-    "PLA": 25,
-    "PETG": 30
+    "PLA": 31,
+    "PETG": 37
    },
    "grams": {
-    "PLA": 9.4,
-    "PETG": 9.3
+    "PLA": 9.8,
+    "PETG": 9.7
    },
-   "verified": true
+   "verified": false
   },
   {
-   "id": "Stack-Jig-v3.1-only",
+   "id": "Stack-Jig-v3.2-only",
    "project": "Tidbit Stacked Screen Case + Jig",
    "projectId": "tidbit-stacked-screen",
    "label": "Jig only",
    "parts": [
     {
-     "stl": "builder/parts/Stack-Jig-v3.1-only-1.stl",
-     "w": 43.1,
-     "d": 28.3,
-     "h": 6.0
+     "stl": "builder/parts/Stack-Jig-v3.2-only-1.stl",
+     "w": 53.1,
+     "d": 38.3,
+     "h": 6.8
     }
    ],
    "fil": [
@@ -559,14 +559,14 @@
    ],
    "infill": 20,
    "minutes": {
-    "PLA": 7,
-    "PETG": 8
+    "PLA": 10,
+    "PETG": 12
    },
    "grams": {
-    "PLA": 2.4,
-    "PETG": 2.4
+    "PLA": 2.8,
+    "PETG": 2.8
    },
-   "verified": true
+   "verified": false
   },
   {
    "id": "Shelf-Case",

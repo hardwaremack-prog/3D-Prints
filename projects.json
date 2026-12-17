@@ -655,7 +655,7 @@
       "id": "tidbit-stacked-screen",
       "name": "Tidbit Stacked Screen Case + Jig",
       "tagline": "Full Tidbit case for the stacked screen: the v5 snap base, a matching lid, and a jig that sits on the NodeMCU ESP32 so the OLED solders straight onto its pins at a fixed 6 mm height.",
-      "status": "Done",
+      "status": "Testing",
       "folder": "tidbit-stacked-screen",
       "preview": "tidbit-stacked-screen/images/preview.png",
       "model": [
@@ -675,26 +675,26 @@
           "z": 0
         }
       ],
-      "size": "Lid 56.6 x 36.6 x 10.4 mm; jig 43.1 x 28.3 x 6 mm",
+      "size": "Lid 56.6 x 36.6 x 10.4 mm; jig 43.1 x 28.3 x 6.8 mm",
       "material": "Clear PETG (like the snap case), or PLA",
       "plates": [
         {
           "label": "Full case: base + lid + jig",
-          "path": "tidbit-stacked-screen/plates/Tidbit-Stacked-Case-Full-v3.5.3mf",
+          "path": "tidbit-stacked-screen/plates/Tidbit-Stacked-Case-Full-v3.6.3mf",
           "sd": {
-            "PLA": "tidbit-stacked-screen/print-ready/Tidbit-Stacked-Case-Full-v3.5-PLA-A1mini.gcode.3mf",
-            "PETG": "tidbit-stacked-screen/print-ready/Tidbit-Stacked-Case-Full-v3.5-PETG-A1mini.gcode.3mf"
+            "PLA": "tidbit-stacked-screen/print-ready/Tidbit-Stacked-Case-Full-v3.6-PLA-A1mini.gcode.3mf",
+            "PETG": "tidbit-stacked-screen/print-ready/Tidbit-Stacked-Case-Full-v3.6-PETG-A1mini.gcode.3mf"
           },
-          "note": "~48-58 min, 21 g"
+          "note": "~59 min PLA / 1 h 11 min PETG, 21.3 g"
         },
         {
           "label": "Fill the plate: 3 \u00d7 Full case: base + lid + jig",
-          "path": "tidbit-stacked-screen/plates/Tidbit-Stacked-Case-Full-v3.5-x3.3mf",
+          "path": "tidbit-stacked-screen/plates/Tidbit-Stacked-Case-Full-v3.6-x3.3mf",
           "sd": {
-            "PLA": "tidbit-stacked-screen/print-ready/Tidbit-Stacked-Case-Full-v3.5-x3-PLA-A1mini.gcode.3mf",
-            "PETG": "tidbit-stacked-screen/print-ready/Tidbit-Stacked-Case-Full-v3.5-x3-PETG-A1mini.gcode.3mf"
+            "PLA": "tidbit-stacked-screen/print-ready/Tidbit-Stacked-Case-Full-v3.6-x3-PLA-A1mini.gcode.3mf",
+            "PETG": "tidbit-stacked-screen/print-ready/Tidbit-Stacked-Case-Full-v3.6-x3-PETG-A1mini.gcode.3mf"
           },
-          "note": "3 at once, one job: ~2 h 24 min, 63 g"
+          "note": "~2 h 58 min PLA / 3 h 30 min PETG, 64.0 g"
         },
         {
           "label": "Lid only (keep your base and jig)",
@@ -716,39 +716,48 @@
         },
         {
           "label": "Kit: lid + jig + pin-trim gauge",
-          "path": "tidbit-stacked-screen/plates/Tidbit-Stacked-Screen-Kit-v3.5.3mf",
+          "path": "tidbit-stacked-screen/plates/Tidbit-Stacked-Screen-Kit-v3.6.3mf",
           "sd": {
-            "PLA": "tidbit-stacked-screen/print-ready/Tidbit-Stacked-Screen-Kit-v3.5-PLA-A1mini.gcode.3mf",
-            "PETG": "tidbit-stacked-screen/print-ready/Tidbit-Stacked-Screen-Kit-v3.5-PETG-A1mini.gcode.3mf"
+            "PLA": "tidbit-stacked-screen/print-ready/Tidbit-Stacked-Screen-Kit-v3.6-PLA-A1mini.gcode.3mf",
+            "PETG": "tidbit-stacked-screen/print-ready/Tidbit-Stacked-Screen-Kit-v3.6-PETG-A1mini.gcode.3mf"
           },
-          "note": "~25-30 min, 9.3 g"
+          "note": "~31 min PLA / 37 min PETG, 9.7 g"
         },
         {
-          "label": "Fill the plate: 5 \u00d7 Kit: lid + jig + pin-trim gauge",
-          "path": "tidbit-stacked-screen/plates/Tidbit-Stacked-Screen-Kit-v3.5-x5.3mf",
+          "label": "Fill the plate: 4 \u00d7 Kit: lid + jig + pin-trim gauge",
+          "path": "tidbit-stacked-screen/plates/Tidbit-Stacked-Screen-Kit-v3.6-x4.3mf",
           "sd": {
-            "PLA": "tidbit-stacked-screen/print-ready/Tidbit-Stacked-Screen-Kit-v3.5-x5-PLA-A1mini.gcode.3mf",
-            "PETG": "tidbit-stacked-screen/print-ready/Tidbit-Stacked-Screen-Kit-v3.5-x5-PETG-A1mini.gcode.3mf"
+            "PLA": "tidbit-stacked-screen/print-ready/Tidbit-Stacked-Screen-Kit-v3.6-x4-PLA-A1mini.gcode.3mf",
+            "PETG": "tidbit-stacked-screen/print-ready/Tidbit-Stacked-Screen-Kit-v3.6-x4-PETG-A1mini.gcode.3mf"
           },
-          "note": "5 at once, one job: ~2 h 4 min, 47 g"
+          "note": "~2 h 3 min PLA / 2 h 25 min PETG, 38.8 g"
         },
         {
           "label": "Jig only",
-          "path": "tidbit-stacked-screen/plates/Stack-Jig-v3.1-only.3mf",
+          "path": "tidbit-stacked-screen/plates/Stack-Jig-v3.2-only.3mf",
           "sd": {
-            "PLA": "tidbit-stacked-screen/print-ready/Stack-Jig-v3.1-only-PLA-A1mini.gcode.3mf",
-            "PETG": "tidbit-stacked-screen/print-ready/Stack-Jig-v3.1-only-PETG-A1mini.gcode.3mf"
+            "PLA": "tidbit-stacked-screen/print-ready/Stack-Jig-v3.2-only-PLA-A1mini.gcode.3mf",
+            "PETG": "tidbit-stacked-screen/print-ready/Stack-Jig-v3.2-only-PETG-A1mini.gcode.3mf"
           },
-          "note": "~7-8 min, 2.4 g"
+          "note": "~10 min PLA / 12 min PETG, 2.8 g"
         },
         {
-          "label": "Fill the plate: 12 \u00d7 Jig only",
-          "path": "tidbit-stacked-screen/plates/Stack-Jig-v3.1-only-x12.3mf",
+          "label": "3 jigs on one plate",
+          "path": "tidbit-stacked-screen/plates/Stack-Jig-v3.2-only-x3.3mf",
           "sd": {
-            "PLA": "tidbit-stacked-screen/print-ready/Stack-Jig-v3.1-only-x12-PLA-A1mini.gcode.3mf",
-            "PETG": "tidbit-stacked-screen/print-ready/Stack-Jig-v3.1-only-x12-PETG-A1mini.gcode.3mf"
+            "PLA": "tidbit-stacked-screen/print-ready/Stack-Jig-v3.2-only-x3-PLA-A1mini.gcode.3mf",
+            "PETG": "tidbit-stacked-screen/print-ready/Stack-Jig-v3.2-only-x3-PETG-A1mini.gcode.3mf"
           },
-          "note": "12 at once, one job: ~1 h 17 min, 29 g"
+          "note": "~29 min PLA / 34 min PETG, 8.4 g"
+        },
+        {
+          "label": "Fill the plate: 8 \u00d7 Jig only",
+          "path": "tidbit-stacked-screen/plates/Stack-Jig-v3.2-only-x8.3mf",
+          "sd": {
+            "PLA": "tidbit-stacked-screen/print-ready/Stack-Jig-v3.2-only-x8-PLA-A1mini.gcode.3mf",
+            "PETG": "tidbit-stacked-screen/print-ready/Stack-Jig-v3.2-only-x8-PETG-A1mini.gcode.3mf"
+          },
+          "note": "~1 h 17 min PLA / 1 h 29 min PETG, 22.5 g"
         }
       ],
       "files": [
@@ -757,7 +766,11 @@
           "path": "tidbit-snap-case/stl/Tidbit-Case-slim-bottom.stl"
         },
         {
-          "label": "Jig (STL)",
+          "label": "Jig with tear-off brim (STL, print this one)",
+          "path": "tidbit-stacked-screen/stl/Stack-Jig-with-brim.stl"
+        },
+        {
+          "label": "Jig, no brim (STL)",
           "path": "tidbit-stacked-screen/stl/Stack-Jig.stl"
         },
         {
@@ -790,6 +803,12 @@
         }
       ],
       "changes": [
+        {
+          "date": "2026-12-16",
+          "time": "2026-12-16T23:14-05:00",
+          "version": "v3.6",
+          "text": "New jig (v3.2), NOT TEST PRINTED YET. From the 3-pack test print: the jigs came off the plate, because they only touch it on a few thin strips. Every jig now has a 5 mm tear-off brim built in, and the first layer prints slower and a little hotter. Peel the brim off and trim around the two button levers before use. Screen clips redesigned, because the old ones never printed cleanly: lips now have a 45 degree underside instead of a flat shelf printed in mid-air, and the posts are wider. Tuck the screen in at the USB end, then click the other end down. Base and lid are unchanged (last confirmed working with the v3.3 print). The lid's EN/BOOT pegs press on the jig's levers, so they don't reach the buttons without a jig in the case."
+        },
         {
           "date": "2026-12-12",
           "time": "2026-12-12T23:49-05:00",
@@ -838,12 +857,7 @@
           "text": "First version. Jig rests on the ESP32 module and USB-C port and sets the screen 6.0 mm above the board, with the screen's GND on the 6th pin from the USB end. Two thin levers reach under the screen edge to EN and BOOT. New lid for the v5 base: window moved over the stacked screen, 1.6 mm taller, button pegs press the levers. Gauge trims the screen pins to 2 mm below the black plastic.",
           "time": "2026-12-12T12:47-05:00"
         }
-      ],
-      "verified": {
-        "date": "2026-12-12",
-        "time": "2026-12-12T23:45-05:00",
-        "note": "Printed on the A1 mini and confirmed working (v3.3): jig fits the ESP32, screen holds, lid closes and EN/BOOT buttons work. v3.4 trims the lid height by 0.5 mm; v3.5 stiffens the lid walls so it snaps like the Tidbit Snap Case."
-      }
+      ]
     },
     {
       "id": "shelf-case",
@@ -2138,5 +2152,5 @@
     }
   ],
   "missing": [],
-  "updated_time": "2026-12-16T17:58-05:00"
+  "updated_time": "2026-12-16T23:14-05:00"
 }

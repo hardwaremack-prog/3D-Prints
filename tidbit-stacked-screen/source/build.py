@@ -47,16 +47,24 @@ for (y0,y1) in cy:
     for (x0,x1) in ((OL_X0+0.2, OL_X0+3.2), (OL_X1-3.2, OL_X1-0.2)):
         J.append(box(x0,x1,y0,y1, zf-0.01, H))
 # screen end walls with corner hooks
-hy = [(JY0, OL_Y0+2.4), (26.6, OL_Y1-0.2)]              # hook spans (outside the glass)
-for (y0,y1) in hy:
-    # USB end: rigid lip, 0.65 mm over the screen; tuck this end in first
-    xo, xi, xt = OL_X0-1.05, OL_X0-0.15, OL_X0+0.5
-    J.append(prism_xz([(xo,zf-0.01),(xi,zf-0.01),(xi,ZH),(xt,ZH),(xt,ZH+0.45),(xi,ZH+0.9),(xo,ZH+0.9)], y0, y1))
-    # module end: springy finger, 0.35 mm hook with a ramp so the screen clicks down past it
-    xo, xi, xt = OL_X1+1.0, OL_X1+0.15, OL_X1-0.35
-    J.append(prism_xz([(xi,zf-0.01),(xo,zf-0.01),(xo,ZH+0.8),(xi,ZH+0.8),(xt,ZH+0.35),(xt,ZH),(xi,ZH)], y0, y1))
-J.append(box(OL_X0-1.05, OL_X0-0.15, 10.6, 21.9, zf-0.01, H+0.9))   # USB-end fence between levers
-J.append(box(OL_X1+0.15, OL_X1+1.1, 6.0, 24.6, zf-0.01, H+0.9))    # module-end fence
+# v3.2 jig clips: the old ones had a flat shelf printed in mid-air, on posts only ~2 x 0.9 mm.
+# Now every lip has a 45 degree underside (prints with no support) and the posts are wider.
+# The lips stay outside the glass; only the plain posts run alongside it.
+def clip(xw, sgn, reach, y0, y1, t, ly0, ly1, yroot=0.0):
+    """xw = wall face next to the screen, sgn = direction the lip points, t = wall thickness"""
+    top = ZH + reach + 0.95
+    post = box(min(xw, xw-sgn*t), max(xw, xw-sgn*t), y0, y1, zf-0.01, top)
+    pts = [(xw-sgn*0.02, ZH-0.02), (xw+sgn*reach, ZH+reach), (xw+sgn*reach, ZH+reach+0.35), (xw-sgn*0.02, top)]
+    if sgn < 0: pts = pts[::-1]
+    return post + prism_xz(pts, ly0, ly1)
+LF = (JY0, OL_Y0+2.4); LN = (26.6, OL_Y1-0.2)           # lip spans: far side, pin side
+U0, M0 = OL_X0-0.15, OL_X1+0.15                          # wall faces, 0.15 mm off the screen
+J.append(clip(U0, +1, 0.65, JY0, 5.95, 1.25, *LF))       # USB end, rigid: tuck this end in first
+J.append(clip(U0, +1, 0.75, 26.55, OL_Y1-0.2, 1.25, *LN))
+J.append(clip(M0, -1, 0.50, JY0, 5.6, 0.9, *LF))         # module end, springy: click down
+J.append(clip(M0, -1, 0.60, 25.2, OL_Y1-0.2, 0.9, *LN))
+J.append(box(OL_X0-1.4, U0, 10.6, 21.9, zf-0.01, H+0.9))        # USB-end fence between levers
+J.append(box(M0, OL_X1+1.1, 6.3, 24.5, zf-0.01, H+0.9))         # module-end fence
 for (x0,x1) in ((OL_X0+0.5, OL_X0+3.2), (OL_X1-3.2, OL_X1-0.5)):    # stops on the pin edge
     J.append(box(x0, x1, OL_Y1+0.15, JY1, zf-0.01, H+0.9))
 jig = U(J)
@@ -176,5 +184,7 @@ if __name__=='__main__':
     import pickle
     for n,m in (('Stack-Jig',jig),('Stack-Lid',lid_base),('Pin-Trim-Gauge',gauge)):
         mf2tm(m).export(f'{n}.stl')
+    for k in ('lid','base','oled','glass','pcb','module','usbc'):
+        print(k, 'clearance', round(P['jig'].min_gap(P[k],3),3))
     # whole assembly for previews
     for n in P: mf2tm(P[n]).export(f'asm_{n}.stl')
