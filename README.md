@@ -16,7 +16,7 @@ The page shows a preview of every project, its latest change and full history, d
 | Heltec V4 Battery Snap Case | [`heltec-v4-case`](heltec-v4-case) | Testing |
 | Light-Up Christmas Tree | [`christmas-tree`](christmas-tree) | ✓ Yes |
 | Heltec Car Mounts | [`heltec-car-mounts`](heltec-car-mounts) | Not yet |
-| Tidbit Computer 512K case, keyboard, mouse | [`tidbit-computer`](tidbit-computer) | Not yet |
+| Tidbit Computer 512K case, keyboard, mouse | [`tidbit-computer`](tidbit-computer) | Testing |
 | Tidbit 2 Computer 32MB case (Waveshare ESP32-P4 7" touch board) | [`tidbit2-computer`](tidbit2-computer) | Not yet |
 | Pi Mesh Backplane Case (Pi 400/500) | [`pi-mesh-case`](pi-mesh-case) | Not yet |
 | A1 mini Poop Bin | [`poop-bin`](poop-bin) | ✓ Yes |

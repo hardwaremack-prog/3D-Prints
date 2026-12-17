@@ -1,6 +1,6 @@
 {
   "printer": "Bambu Lab A1 mini (180 x 180 x 180 mm)",
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "projects": [
     {
       "id": "xiao-inline-case",
@@ -1674,7 +1674,7 @@
       "id": "tidbit-computer",
       "name": "Tidbit Computer 512K",
       "tagline": "Little Mac-style case for the ESP32 + OLED Tidbit, with a matching keyboard and mouse.",
-      "status": "Done",
+      "status": "Testing",
       "folder": "tidbit-computer",
       "preview": "tidbit-computer/images/case-front.png",
       "gallery": [
@@ -1695,14 +1695,22 @@
       "repo": "https://github.com/hardwaremack-prog/Tidbit",
       "files": [
         {
-          "label": "Case front",
-          "path": "tidbit-computer/case/stl/tidbit_front.stl",
-          "note": "Front face down"
+          "label": "Case front with tear-off brim",
+          "path": "tidbit-computer/case/stl/tidbit_front_brim.stl",
+          "note": "Print this one, front face down"
         },
         {
-          "label": "Case back",
-          "path": "tidbit-computer/case/stl/tidbit_back.stl",
-          "note": "Back face down"
+          "label": "Case back with tear-off brim",
+          "path": "tidbit-computer/case/stl/tidbit_back_brim.stl",
+          "note": "Print this one, back face down"
+        },
+        {
+          "label": "Case front, no brim",
+          "path": "tidbit-computer/case/stl/tidbit_front.stl"
+        },
+        {
+          "label": "Case back, no brim",
+          "path": "tidbit-computer/case/stl/tidbit_back.stl"
         },
         {
           "label": "Button bar",
@@ -1724,6 +1732,12 @@
         }
       ],
       "changes": [
+        {
+          "date": "2026-12-17",
+          "version": "v1.2",
+          "time": "2026-12-17T03:42-05:00",
+          "text": "Case front redesigned, NOT TEST PRINTED YET. In a PETG test print the front came off the plate and the area around the screen was stringy: the sunken screen surround was printing in mid-air. It now sits flat on the plate with a thin frame line and a sloped window edge, so about 60% more of the front touches the plate. The front and back have an 8 mm tear-off brim, edges that start at 45 degrees, and the first layer prints slower and 5 C hotter. Sloped undersides added under the button ledges, speaker ring and upper screw blocks. New front-only print: it still fits a v1 back and button bar. The 2-at-once plate is removed for now because the brims don't leave room. Keyboard and mouse unchanged."
+        },
         {
           "date": "2026-12-12",
           "version": "v1.1+",
@@ -1749,18 +1763,19 @@
           "label": "Case (front + back + button bar)",
           "path": "tidbit-computer/plates/Case.3mf",
           "sd": {
-            "PLA": "tidbit-computer/print-ready/Tidbit-Case-PLA-A1mini.gcode.3mf",
-            "PETG": "tidbit-computer/print-ready/Tidbit-Case-PETG-A1mini.gcode.3mf"
-          }
+            "PLA": "tidbit-computer/print-ready/Tidbit-Case-v1.2-PLA-A1mini.gcode.3mf",
+            "PETG": "tidbit-computer/print-ready/Tidbit-Case-v1.2-PETG-A1mini.gcode.3mf"
+          },
+          "note": "~3 h 24 min PLA / 4 h PETG, 69 g. Not test printed yet"
         },
         {
-          "label": "Fill the plate: 2 \u00d7 Case (front + back + button bar)",
-          "path": "tidbit-computer/plates/Case-x2.3mf",
+          "label": "Case front only (keep your back and button bar)",
+          "path": "tidbit-computer/plates/Case-Front.3mf",
           "sd": {
-            "PLA": "tidbit-computer/print-ready/Tidbit-Case-x2-PLA-A1mini.gcode.3mf",
-            "PETG": "tidbit-computer/print-ready/Tidbit-Case-x2-PETG-A1mini.gcode.3mf"
+            "PLA": "tidbit-computer/print-ready/Tidbit-Case-Front-v1.2-PLA-A1mini.gcode.3mf",
+            "PETG": "tidbit-computer/print-ready/Tidbit-Case-Front-v1.2-PETG-A1mini.gcode.3mf"
           },
-          "note": "2 at once, one job: ~6 h 10 min, 133 g"
+          "note": "~2 h 9 min PLA / 2 h 31 min PETG, 46 g. Not test printed yet"
         },
         {
           "label": "Mouse (base + top)",
@@ -2152,5 +2167,5 @@
     }
   ],
   "missing": [],
-  "updated_time": "2026-12-16T23:14-05:00"
+  "updated_time": "2026-12-17T03:42-05:00"
 }

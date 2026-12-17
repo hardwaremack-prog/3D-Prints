@@ -1061,27 +1061,27 @@
    "verified": false
   },
   {
-   "id": "Tidbit-Case",
+   "id": "Tidbit-Case-v1.2",
    "project": "Tidbit Computer 512K",
    "projectId": "tidbit-computer",
    "label": "Case (front + back + button bar)",
    "parts": [
     {
-     "stl": "builder/parts/Tidbit-Case-1.stl",
-     "w": 72.8,
-     "d": 61.0,
+     "stl": "builder/parts/Tidbit-Case-v1.2-1.stl",
+     "w": 71.3,
+     "d": 85.2,
      "h": 49.0
     },
     {
-     "stl": "builder/parts/Tidbit-Case-2.stl",
+     "stl": "builder/parts/Tidbit-Case-v1.2-2.stl",
      "w": 56.4,
      "d": 16.0,
      "h": 2.0
     },
     {
-     "stl": "builder/parts/Tidbit-Case-3.stl",
-     "w": 71.0,
-     "d": 61.0,
+     "stl": "builder/parts/Tidbit-Case-v1.2-3.stl",
+     "w": 76.6,
+     "d": 78.2,
      "h": 30.0
     }
    ],
@@ -1089,14 +1089,42 @@
     "PETG",
     "PLA"
    ],
-   "infill": 20,
+   "infill": 15,
    "minutes": {
-    "PLA": 186,
-    "PETG": 201
+    "PLA": 204,
+    "PETG": 240
    },
    "grams": {
-    "PLA": 66.6,
-    "PETG": 66.1
+    "PLA": 69.8,
+    "PETG": 69.3
+   },
+   "verified": false
+  },
+  {
+   "id": "Tidbit-Case-Front-v1.2",
+   "project": "Tidbit Computer 512K",
+   "projectId": "tidbit-computer",
+   "label": "Case front only (keep your back and button bar)",
+   "parts": [
+    {
+     "stl": "builder/parts/Tidbit-Case-Front-v1.2-1.stl",
+     "w": 71.3,
+     "d": 85.2,
+     "h": 49.0
+    }
+   ],
+   "fil": [
+    "PETG",
+    "PLA"
+   ],
+   "infill": 15,
+   "minutes": {
+    "PLA": 129,
+    "PETG": 151
+   },
+   "grams": {
+    "PLA": 46.0,
+    "PETG": 45.6
    },
    "verified": false
   },
