@@ -1061,26 +1061,26 @@
    "verified": false
   },
   {
-   "id": "Tidbit-Case-v1.2",
+   "id": "Tidbit-Case-v1.3",
    "project": "Tidbit Computer 512K",
    "projectId": "tidbit-computer",
-   "label": "Case (front + back + button bar)",
+   "label": "Kit: full case (front + back + button bar)",
    "parts": [
     {
-     "stl": "builder/parts/Tidbit-Case-v1.2-1.stl",
+     "stl": "builder/parts/Tidbit-Case-v1.3-1.stl",
      "w": 71.3,
      "d": 85.2,
      "h": 49.0
     },
     {
-     "stl": "builder/parts/Tidbit-Case-v1.2-2.stl",
+     "stl": "builder/parts/Tidbit-Case-v1.3-2.stl",
      "w": 56.4,
      "d": 16.0,
      "h": 2.0
     },
     {
-     "stl": "builder/parts/Tidbit-Case-v1.2-3.stl",
-     "w": 76.6,
+     "stl": "builder/parts/Tidbit-Case-v1.3-3.stl",
+     "w": 76.8,
      "d": 78.2,
      "h": 30.0
     }
@@ -1091,23 +1091,23 @@
    ],
    "infill": 15,
    "minutes": {
-    "PLA": 204,
-    "PETG": 240
+    "PLA": 203,
+    "PETG": 238
    },
    "grams": {
-    "PLA": 69.8,
-    "PETG": 69.3
+    "PLA": 72.3,
+    "PETG": 71.8
    },
    "verified": false
   },
   {
-   "id": "Tidbit-Case-Front-v1.2",
+   "id": "Tidbit-Case-Front-v1.3",
    "project": "Tidbit Computer 512K",
    "projectId": "tidbit-computer",
-   "label": "Case front only (keep your back and button bar)",
+   "label": "Case front only",
    "parts": [
     {
-     "stl": "builder/parts/Tidbit-Case-Front-v1.2-1.stl",
+     "stl": "builder/parts/Tidbit-Case-Front-v1.3-1.stl",
      "w": 71.3,
      "d": 85.2,
      "h": 49.0
@@ -1119,12 +1119,40 @@
    ],
    "infill": 15,
    "minutes": {
-    "PLA": 129,
-    "PETG": 151
+    "PLA": 126,
+    "PETG": 149
    },
    "grams": {
-    "PLA": 46.0,
-    "PETG": 45.6
+    "PLA": 46.6,
+    "PETG": 46.2
+   },
+   "verified": false
+  },
+  {
+   "id": "Tidbit-Case-Back-v1.3",
+   "project": "Tidbit Computer 512K",
+   "projectId": "tidbit-computer",
+   "label": "Case back only",
+   "parts": [
+    {
+     "stl": "builder/parts/Tidbit-Case-Back-v1.3-1.stl",
+     "w": 76.8,
+     "d": 78.2,
+     "h": 30.0
+    }
+   ],
+   "fil": [
+    "PETG",
+    "PLA"
+   ],
+   "infill": 15,
+   "minutes": {
+    "PLA": 70,
+    "PETG": 82
+   },
+   "grams": {
+    "PLA": 23.7,
+    "PETG": 23.6
    },
    "verified": false
   },

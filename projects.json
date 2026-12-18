@@ -1734,6 +1734,12 @@
       "changes": [
         {
           "date": "2026-12-17",
+          "version": "v1.3",
+          "time": "2026-12-17T23:29-05:00",
+          "text": "Back corners fixed, NOT TEST PRINTED YET. The back's top corners printed partly missing: the inside of the case was square while the outside is rounded, so the wall thinned to almost nothing there. The inside now follows the rounded outside, so the walls around those corners are at least 2 mm thick, and the back is full width instead of pinched in about 2 mm on each side near the top. The same thin spot in the last few millimeters of the front is fixed too. The kit print (front + back + button bar) is updated and there is a new back-only print. A v1.3 back fits a v1.2 front. Button bar, keyboard and mouse unchanged."
+        },
+        {
+          "date": "2026-12-17",
           "version": "v1.2",
           "time": "2026-12-17T03:42-05:00",
           "text": "Case front redesigned, NOT TEST PRINTED YET. In a PETG test print the front came off the plate and the area around the screen was stringy: the sunken screen surround was printing in mid-air. It now sits flat on the plate with a thin frame line and a sloped window edge, so about 60% more of the front touches the plate. The front and back have an 8 mm tear-off brim, edges that start at 45 degrees, and the first layer prints slower and 5 C hotter. Sloped undersides added under the button ledges, speaker ring and upper screw blocks. New front-only print: it still fits a v1 back and button bar. The 2-at-once plate is removed for now because the brims don't leave room. Keyboard and mouse unchanged."
@@ -1760,22 +1766,31 @@
       "verified": null,
       "plates": [
         {
-          "label": "Case (front + back + button bar)",
+          "label": "Kit: full case (front + back + button bar)",
           "path": "tidbit-computer/plates/Case.3mf",
           "sd": {
-            "PLA": "tidbit-computer/print-ready/Tidbit-Case-v1.2-PLA-A1mini.gcode.3mf",
-            "PETG": "tidbit-computer/print-ready/Tidbit-Case-v1.2-PETG-A1mini.gcode.3mf"
+            "PLA": "tidbit-computer/print-ready/Tidbit-Case-v1.3-PLA-A1mini.gcode.3mf",
+            "PETG": "tidbit-computer/print-ready/Tidbit-Case-v1.3-PETG-A1mini.gcode.3mf"
           },
-          "note": "~3 h 24 min PLA / 4 h PETG, 69 g. Not test printed yet"
+          "note": "~3 h 23 min PLA / 3 h 58 min PETG, 72 g. Not test printed yet"
         },
         {
-          "label": "Case front only (keep your back and button bar)",
+          "label": "Case front only",
           "path": "tidbit-computer/plates/Case-Front.3mf",
           "sd": {
-            "PLA": "tidbit-computer/print-ready/Tidbit-Case-Front-v1.2-PLA-A1mini.gcode.3mf",
-            "PETG": "tidbit-computer/print-ready/Tidbit-Case-Front-v1.2-PETG-A1mini.gcode.3mf"
+            "PLA": "tidbit-computer/print-ready/Tidbit-Case-Front-v1.3-PLA-A1mini.gcode.3mf",
+            "PETG": "tidbit-computer/print-ready/Tidbit-Case-Front-v1.3-PETG-A1mini.gcode.3mf"
           },
-          "note": "~2 h 9 min PLA / 2 h 31 min PETG, 46 g. Not test printed yet"
+          "note": "~2 h 6 min PLA / 2 h 29 min PETG, 46 g. Not test printed yet"
+        },
+        {
+          "label": "Case back only",
+          "path": "tidbit-computer/plates/Case-Back.3mf",
+          "sd": {
+            "PLA": "tidbit-computer/print-ready/Tidbit-Case-Back-v1.3-PLA-A1mini.gcode.3mf",
+            "PETG": "tidbit-computer/print-ready/Tidbit-Case-Back-v1.3-PETG-A1mini.gcode.3mf"
+          },
+          "note": "~1 h 10 min PLA / 1 h 22 min PETG, 24 g. Fits a v1.2 front. Not test printed yet"
         },
         {
           "label": "Mouse (base + top)",
@@ -2167,5 +2182,5 @@
     }
   ],
   "missing": [],
-  "updated_time": "2026-12-17T03:42-05:00"
+  "updated_time": "2026-12-17T23:29-05:00"
 }
