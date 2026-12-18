@@ -6,6 +6,10 @@ Snap-together case for the NodeMCU-32S with the OLED soldered on its pins (Tidbi
 
 Page: https://hardwaremack-prog.github.io/3D-Prints/changelog.html?p=shelf-case
 
+## v5 (2026-12-18 17:15 ET)
+
+New 3x plate, NOT TEST PRINTED YET: three full cases (3 bases, 3 lids, 3 SD caps) in one job, in PLA or PETG. It is a tight fit: parts sit 3.5 mm apart and 1.6 mm from the left and right edges, with no room for brims, so wash the plate with dish soap first. For PETG the 2x plate is the safer choice. Same v5 parts, nothing else changed.
+
 ## v5 (2026-12-14 17:35 ET)
 
 Page picture and 3D view updated to v5: the 3D view now shows the case assembled with the cap on (flip to 'Parts as printed' with the arrows).

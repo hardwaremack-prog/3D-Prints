@@ -1,6 +1,6 @@
 {
   "printer": "Bambu Lab A1 mini (180 x 180 x 180 mm)",
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "projects": [
     {
       "id": "xiao-inline-case",
@@ -949,6 +949,15 @@
             "PETG": "shelf-case/print-ready/Shelf-Case-x2-PETG-A1mini.gcode.3mf"
           },
           "note": "2 at once, one job: ~2 h 3 min-2 h 30 min, 52 g"
+        },
+        {
+          "label": "Fill the plate: 3 \u00d7 Case (base + lid + SD cap), not test printed yet",
+          "path": "shelf-case/plates/Shelf-Case-x3.3mf",
+          "sd": {
+            "PLA": "shelf-case/print-ready/Shelf-Case-x3-PLA-A1mini.gcode.3mf",
+            "PETG": "shelf-case/print-ready/Shelf-Case-x3-PETG-A1mini.gcode.3mf"
+          },
+          "note": "3 at once, one job: ~3 h 3 min-3 h 45 min, 78 g. Tight fit: wash the plate first"
         }
       ],
       "files": [
@@ -970,6 +979,12 @@
         }
       ],
       "changes": [
+        {
+          "date": "2026-12-18",
+          "version": "v5",
+          "time": "2026-12-18T17:15-05:00",
+          "text": "New 3x plate, NOT TEST PRINTED YET: three full cases (3 bases, 3 lids, 3 SD caps) in one job, in PLA or PETG. It is a tight fit: parts sit 3.5 mm apart and 1.6 mm from the left and right edges, with no room for brims, so wash the plate with dish soap first. For PETG the 2x plate is the safer choice. Same v5 parts, nothing else changed."
+        },
         {
           "date": "2026-12-14",
           "version": "v5",
@@ -2182,5 +2197,5 @@
     }
   ],
   "missing": [],
-  "updated_time": "2026-12-17T23:29-05:00"
+  "updated_time": "2026-12-18T17:15-05:00"
 }
