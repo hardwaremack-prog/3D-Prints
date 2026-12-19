@@ -4,6 +4,10 @@ Little Mac-style case for the ESP32 + OLED Tidbit, with a matching keyboard and 
 
 Page: https://hardwaremack-prog.github.io/3D-Prints/changelog.html?p=tidbit-computer
 
+## v1.4 (2026-12-19 00:39 ET)
+
+New rear case, NOT TEST PRINTED YET. Tidbit / Computer / 512K on the back is much bigger and cut 1.2 mm deep (was 0.7). The four screw holes are now countersunk for #6 x 1 inch drywall screws (fine thread), with solid corners around the heads. WARNING: 1 inch is the longest screw that is safe. The two lower screws point at the LiPo battery, and a 1-1/4 inch screw would go into it. Slide the battery all the way forward, and turn the screws in by hand. Don't use the old M3 x 25 screws with this back. The power switch slot moved over 3 mm to make room. Fits a v1.2 or v1.3 front. The kit print has the new back; the front, button bar, keyboard and mouse are unchanged.
+
 ## v1.3 (2026-12-17 23:29 ET)
 
 Back corners fixed, NOT TEST PRINTED YET. The back's top corners printed partly missing: the inside of the case was square while the outside is rounded, so the wall thinned to almost nothing there. The inside now follows the rounded outside, so the walls around those corners are at least 2 mm thick, and the back is full width instead of pinched in about 2 mm on each side near the top. The same thin spot in the last few millimeters of the front is fixed too. The kit print (front + back + button bar) is updated and there is a new back-only print. A v1.3 back fits a v1.2 front. Button bar, keyboard and mouse unchanged.
