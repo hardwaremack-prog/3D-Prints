@@ -572,24 +572,24 @@
    "id": "Shelf-Case",
    "project": "The Shelf Case",
    "projectId": "shelf-case",
-   "label": "Case (base + lid + SD cap)",
+   "label": "Case (base + lid + SD cap), not test printed yet",
    "parts": [
     {
      "stl": "builder/parts/Shelf-Case-1.stl",
-     "w": 57.1,
-     "d": 56.6,
+     "w": 56.6,
+     "d": 57.1,
      "h": 16.7
     },
     {
      "stl": "builder/parts/Shelf-Case-2.stl",
-     "w": 24.3,
-     "d": 19.7,
-     "h": 9.7
+     "w": 26.8,
+     "d": 23.3,
+     "h": 10.2
     },
     {
      "stl": "builder/parts/Shelf-Case-3.stl",
-     "w": 57.1,
-     "d": 56.6,
+     "w": 56.6,
+     "d": 57.1,
      "h": 10.2
     }
    ],
@@ -599,32 +599,32 @@
    ],
    "infill": 20,
    "minutes": {
-    "PLA": 62,
-    "PETG": 76
+    "PLA": 66,
+    "PETG": 81
    },
    "grams": {
-    "PLA": 26.1,
-    "PETG": 25.9
+    "PLA": 27.7,
+    "PETG": 27.5
    },
-   "verified": true
+   "verified": false
   },
   {
    "id": "Shelf-Case-lid-and-cap",
    "project": "The Shelf Case",
    "projectId": "shelf-case",
-   "label": "Lid + SD cap only",
+   "label": "Lid + SD cap only, not test printed yet",
    "parts": [
     {
      "stl": "builder/parts/Shelf-Case-lid-and-cap-1.stl",
-     "w": 57.1,
-     "d": 56.6,
+     "w": 56.6,
+     "d": 57.1,
      "h": 10.2
     },
     {
      "stl": "builder/parts/Shelf-Case-lid-and-cap-2.stl",
-     "w": 24.3,
-     "d": 19.7,
-     "h": 9.7
+     "w": 26.8,
+     "d": 23.3,
+     "h": 10.2
     }
    ],
    "fil": [
@@ -633,25 +633,25 @@
    ],
    "infill": 20,
    "minutes": {
-    "PLA": 29,
-    "PETG": 34
+    "PLA": 32,
+    "PETG": 38
    },
    "grams": {
-    "PLA": 11.1,
-    "PETG": 11.0
+    "PLA": 12.5,
+    "PETG": 12.4
    },
-   "verified": true
+   "verified": false
   },
   {
    "id": "Shelf-Case-lid-only",
    "project": "The Shelf Case",
    "projectId": "shelf-case",
-   "label": "Lid only",
+   "label": "Lid only, not test printed yet",
    "parts": [
     {
      "stl": "builder/parts/Shelf-Case-lid-only-1.stl",
-     "w": 57.1,
-     "d": 56.6,
+     "w": 56.6,
+     "d": 57.1,
      "h": 10.2
     }
    ],
@@ -662,25 +662,25 @@
    "infill": 20,
    "minutes": {
     "PLA": 23,
-    "PETG": 27
+    "PETG": 28
    },
    "grams": {
-    "PLA": 9.3,
-    "PETG": 9.2
+    "PLA": 9.4,
+    "PETG": 9.4
    },
-   "verified": true
+   "verified": false
   },
   {
    "id": "Shelf-Case-SD-cap-only",
    "project": "The Shelf Case",
    "projectId": "shelf-case",
-   "label": "SD cap only",
+   "label": "SD cap only, not test printed yet",
    "parts": [
     {
      "stl": "builder/parts/Shelf-Case-SD-cap-only-1.stl",
-     "w": 24.3,
-     "d": 19.7,
-     "h": 9.7
+     "w": 26.8,
+     "d": 23.3,
+     "h": 10.2
     }
    ],
    "fil": [
@@ -689,25 +689,25 @@
    ],
    "infill": 20,
    "minutes": {
-    "PLA": 9,
-    "PETG": 11
+    "PLA": 11,
+    "PETG": 12
    },
    "grams": {
-    "PLA": 1.8,
-    "PETG": 1.8
+    "PLA": 3.1,
+    "PETG": 3.1
    },
-   "verified": true
+   "verified": false
   },
   {
    "id": "Shelf-Case-base-only",
    "project": "The Shelf Case",
    "projectId": "shelf-case",
-   "label": "Base only",
+   "label": "Base only, not test printed yet",
    "parts": [
     {
      "stl": "builder/parts/Shelf-Case-base-only-1.stl",
-     "w": 57.1,
-     "d": 56.6,
+     "w": 56.6,
+     "d": 57.1,
      "h": 16.7
     }
    ],
@@ -717,14 +717,14 @@
    ],
    "infill": 20,
    "minutes": {
-    "PLA": 33,
+    "PLA": 34,
     "PETG": 42
    },
    "grams": {
-    "PLA": 15.0,
-    "PETG": 14.9
+    "PLA": 15.2,
+    "PETG": 15.1
    },
-   "verified": true
+   "verified": false
   },
   {
    "id": "Heltec-V3-Case",

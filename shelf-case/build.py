@@ -135,46 +135,63 @@ lid = lid + box(fx1+s_+0.6, X1-1.0, Y1-1.2, Y1+0.01, z_ceil-2.0, z_ceil+0.05)
 
 
 # ================= SD CARD SLOT + POP-ON CAP =================
+# v6: v1-v5 had a ring-shaped collar that began 4.6 mm (base) / 4.3 mm (lid) above the print bed and stuck out
+# sideways over nothing, so its whole underside was printed in mid-air: that was the "stringy" ledge.
+# Now the ledge is a full-height block: it starts ON the bed in both halves (base: z=0, lid: z=z_top), no overhang.
+# The cap no longer wraps under/over it; it is a front plate with two side arms that click onto the block's ends.
 SLOT_W, SLOT_Z0, SLOT_Z1 = 15.0, zb-3.5, zb+5.5        # tall slot: works whether the card sits a bit high or low
-COL, COL_OUT = 3.0, 6.0                                 # collar frame width, how far it stands off the wall (v5: 6.0, was 3.0 - longer ledge for the cap to grip)
+COL, COL_OUT = 3.0, 6.0                                 # side wall of the block, how far it stands off the case
 sdx = BL/2                                              # module + card are centred on the board
 wall_out = Y0 - WALL
-slot = box(sdx-SLOT_W/2, sdx+SLOT_W/2, wall_out-COL_OUT-1, Y0+0.5, SLOT_Z0, SLOT_Z1)
-collar = box(sdx-SLOT_W/2-COL, sdx+SLOT_W/2+COL, wall_out-COL_OUT, wall_out+0.01, SLOT_Z0-COL, SLOT_Z1+COL)
-# snap bumps on the collar's two ends (base half), steep face toward the wall so the cap clicks on and stays
+yE = wall_out - COL_OUT                                 # outer end of the block
 cx_r, cx_l = sdx+SLOT_W/2+COL, sdx-SLOT_W/2-COL
-CAPSNAP = 0.8                                           # v4: 0.8 (v2-v3 0.65) so the click still bites 0.55 mm with the 0.25 clearance
-bz0, bz1 = SLOT_Z0-COL+0.8, SLOT_Z1+COL-0.8          # v4: bumps run the full collar height (base AND lid halves), was base only
-def endbump(x, sgn):
-    pts = [(x-sgn*0.01, wall_out-3.0), (x+sgn*CAPSNAP, wall_out-1.2), (x-sgn*0.01, wall_out-0.9)]   # v5: fixed 2.1 mm bump near the wall
-    cs = CrossSection([ccw(pts)]); return Manifold.extrude(cs, bz1-bz0).translate((0,0,bz0))
+slot = box(sdx-SLOT_W/2, sdx+SLOT_W/2, yE-1, Y0+0.5, SLOT_Z0, SLOT_Z1)
+collar = box(cx_l, cx_r, yE, wall_out+0.01, 0, z_top)
+# click bumps on the two ends: upright ridges (print cleanly), on base AND lid halves, 45 degree tapered top and bottom
+CAPSNAP = 0.65
+bz0, bz1 = 5.0, z_top-5.0
+def endbump(x, sgn, g=0.0):                             # g = how much bigger (for the matching groove in the cap)
+    def prof(h, z):
+        yb, yc, yt = wall_out-3.2-g, wall_out-1.7, wall_out-0.8+g
+        return [(x-sgn*0.3, yb, z), (x+sgn*h, yc-g/2, z), (x+sgn*h, yc+g/2, z), (x-sgn*0.3, yt, z)]
+    h = CAPSNAP+g
+    pts = prof(0.0, bz0-g) + prof(h, bz0-g+h) + prof(h, bz1+g-h) + prof(0.0, bz1+g)
+    return Manifold.hull_points(np.array(pts))
 collar = collar + endbump(cx_r, 1) + endbump(cx_l, -1)
-# v5: finger scoops top and bottom of the collar's outer end, so you can still pinch the card out
-for zc in (SLOT_Z0-COL/2, SLOT_Z1+COL/2):
-    collar = collar - box(sdx-5.0, sdx+5.0, wall_out-COL_OUT-1, wall_out-COL_OUT+3.0, zc-COL, zc+COL)
+# finger scoops, now cut straight through top and bottom (no shelf above the bed), so you can pinch the card out
+SC_W, SC_D = 5.0, 3.0
+collar = collar - box(sdx-SC_W, sdx+SC_W, yE-1, yE+SC_D, -1, z_top+1)
 lower = box(-50, 150, -80, 80, -1, z_seam)
-bot = bot + (collar ^ lower) - slot - box(sdx-SLOT_W/2, sdx+SLOT_W/2, wall_out-COL_OUT-1, Y0+0.5, SLOT_Z0, z_seam+3.2)   # also clear the lip inside the slot
+bot = bot + (collar ^ lower) - slot - box(sdx-SLOT_W/2, sdx+SLOT_W/2, yE-1, Y0+0.5, SLOT_Z0, z_seam+3.2)   # also clear the lip inside the slot
 lid = lid + (collar - lower) - slot
-assert SLOT_Z1+COL < z_top and SLOT_Z0-COL > 0
 
-# cap: a cup that slides over the collar and covers the card end
-CLR, CW = 0.25, 1.4                                     # v4: sliding clearance 0.25 (leftover fuzz can't jam it); the crush ribs below set the fit
-CARD_OUT = 2.5                                          # room past the collar end (v5: the longer collar already covers most of the card)
+# cap: front plate + two springy arms. Prints front plate down; everything rises straight off the bed.
+CLR, CW = 0.25, 1.26                                    # side clearance, arm thickness (3 lines)
+PLATE, POCKET = 1.6, 2.5                                # front plate, room past the block for the card's end
+FIT = 0.3                                               # gap between the cap's inner block and the case block
+cz0, cz1 = 0.3, z_top-0.3                               # just inside the case height, so the case still sits flat
+iy1 = wall_out - 0.2                                    # arms stop just short of the case wall
+iyB = yE - FIT                                          # face of the cap's inner block
+iyP = iyB - POCKET                                      # inner face of the front plate
+iyF = iyP - PLATE                                       # outside face (on the bed)
 ix0, ix1 = cx_l-CLR, cx_r+CLR
-iz0, iz1 = SLOT_Z0-COL-CLR, SLOT_Z1+COL+CLR
-iy1 = wall_out - 0.2                                    # cap rim stops just short of the case wall
-iy0 = wall_out - COL_OUT - CARD_OUT
-cap = box(ix0-CW, ix1+CW, iy0-CW, iy1, iz0-CW, iz1+CW) - box(ix0, ix1, iy0, iy1+1, iz0, iz1)
-for x, sgn in ((ix1, 1), (ix0, -1)):                    # grooves for the collar bumps
-    cap = cap - box(min(x, x+sgn*(CAPSNAP+0.15)), max(x, x+sgn*(CAPSNAP+0.15)), wall_out-3.3, wall_out-0.3, bz0-0.3, bz1+0.3)
-cap = cap - Manifold.hull(box(ix0-0.5,ix1+0.5,iy1-0.01,iy1+0.5,iz0-0.5,iz1+0.5) + box(ix0,ix1,iy1-0.8,iy1-0.79,iz0,iz1))   # v3: 0.5 mm lead-in
-# v4 crush ribs: 3 on the inside top + 3 on the inside bottom, 0.15 mm interference. They squash a little on the
-# first push, so the fit comes out snug every time even when the print is a bit over or under size.
-RIB = CLR + 0.15
-for rx in (sdx-7.0, sdx, sdx+7.0):
-    for z0r, z1r in ((iz0, iz0+RIB), (iz1-RIB, iz1)):
-        cap = cap + box(rx-0.4, rx+0.4, iy0, iy1-1.3, z0r, z1r)
-cap = cap + box(sdx-5, sdx+5, iy0-CW, iy0-CW+2.2, iz1+CW-0.01, iz1+CW+1.4)   # pull ridge on top, flush with the end (prints on the bed)
+cap = box(ix0-CW-1.4, ix1+CW+1.4, iyF, iyP, cz0, cz1)    # plate, 1.4 mm wider each side = pull lips
+for xa in (ix0-CW, ix1): cap = cap + box(xa, xa+CW, iyP-0.01, iy1, cz0, cz1)
+REL = 0.9                                               # relief beside the arms, so they flex over their full length
+core = box(ix0+REL, ix1-REL, iyP-0.01, iyB, cz0, cz1) - box(sdx-SLOT_W/2, sdx+SLOT_W/2, iyP, iyB+1, SLOT_Z0, SLOT_Z1)
+cap = cap + core
+for z0p, z1p in ((cz0, SLOT_Z0), (SLOT_Z1, cz1)):        # plugs that fill the finger scoops, so no dust gets to the card
+    cap = cap + box(sdx-SC_W+FIT, sdx+SC_W-FIT, iyB-0.01, yE+SC_D-FIT, z0p, z1p)
+for z0p, z1p in ((SLOT_Z0-0.5, SLOT_Z0+1.4), (SLOT_Z1-1.4, SLOT_Z1+0.5)):   # keys: hook inside the slot so the cap can't slide up or down
+    cap = cap + box(sdx-SC_W+FIT, sdx+SC_W-FIT, iyP-0.01, yE+SC_D-FIT, z0p, z1p)
+for z0p, z1p in ((SLOT_Z0+FIT, SLOT_Z0+1.4), (SLOT_Z1-1.4, SLOT_Z1-FIT)):
+    cap = cap + box(sdx-SLOT_W/2+FIT, sdx+SLOT_W/2-FIT, iyP-0.01, yE+SC_D-FIT, z0p, z1p)
+cap = cap - endbump(cx_r, 1, 0.15+0.1) - endbump(cx_l, -1, 0.15+0.1)                  # grooves: closed ends keep the cap from sliding up/down
+for x, sgn in ((ix0, 1), (ix1, -1)):                    # 0.5 mm lead-in at the mouth
+    cs = CrossSection([ccw([(x-sgn*0.5, iy1+0.01), (x+sgn*0.01, iy1+0.01), (x+sgn*0.01, iy1-0.8)])])
+    cap = cap - Manifold.extrude(cs, z_top+2).translate((0,0,-1))
+    for zr in (2.2, z_top-3.0):                         # crush ribs: 0.1 mm squeeze takes up the side play
+        cap = cap + box(min(x, x+sgn*(CLR+0.1)), max(x, x+sgn*(CLR+0.1)), iyB+0.5, iy1-1.2, zr, zr+0.8)
 
 # ================= dummy parts for fit check =================
 esp = box(0,BL,0,BW,zb,zb+BT) + box(-1,7.3,BW/2-4.5,BW/2+4.5,zb+BT,zb+BT+3.2) \
@@ -196,7 +213,7 @@ checks = {"bottom vs board":bot^esp, "bottom vs board pins":bot^esp_pins, "lid v
           "lid vs OLED":lid^oled, "bottom vs OLED header/jumpers":bot^oled_hdr, "lid vs OLED header":lid^oled_hdr,
           "board vs OLED":esp^oled, "board vs OLED header":esp^oled_hdr, "lid vs bottom":lid^bot,
           "plungers touching buttons":lid^btns, "SD module vs base":sdmod^bot, "SD module vs lid":sdmod^lid,
-          "card vs base":card^bot, "card vs lid":card^lid, "card vs cap":card^cap, "cap vs base":cap^bot, "cap vs lid":cap^lid}
+          "card vs base":card^bot, "card vs lid":card^lid, "card vs cap":card^cap, "cap vs base (crush ribs only)":cap^bot, "cap vs lid (crush ribs only)":cap^lid}
 for k,v in checks.items():
     print(f"{k:32s} overlap {vol(v):.3f} mm3", flush=True)
 print(f"outer size: {X1-X0+2*WALL:.1f} x {Y1-Y0+2*WALL:.1f} x {z_top:.1f} mm")
@@ -215,6 +232,12 @@ Lp = L.copy(); Lp.apply_transform(trimesh.transformations.rotation_matrix(np.pi,
 B.export("stl/Shelf-Case-base.stl"); Lp.export("stl/Shelf-Case-lid.stl")
 # assembled copies (as it sits on the desk, cap on) for the page's 3D view and preview picture
 import os; os.makedirs("stl/assembled", exist_ok=True)
+# v6 guard: nothing at the SD ledge may print in mid-air again (flat undersides off the bed, in print orientation)
+def midair(m, y0, y1):
+    c, n = m.triangles_center, m.face_normals
+    return m.area_faces[(n[:,2] < -0.75) & (c[:,2] > 0.3) & (c[:,1] > y0) & (c[:,1] < y1)].sum()
+g1, g2 = midair(B, -99, wall_out-0.05), midair(Lp, -wall_out+0.05, 99)
+print(f"mid-air area at the SD ledge: base {g1:.2f}, lid {g2:.2f} mm2"); assert g1 < 0.5 and g2 < 0.5
 B.export("stl/assembled/base.stl"); L.export("stl/assembled/lid.stl"); C.export("stl/assembled/sd-cap.stl")
 tm(box(wx0, wx1, wy0, wy1, z_ceil-0.6, z_ceil-0.5)).export("stl/assembled/screen.stl")
 print("watertight", B.is_watertight, Lp.is_watertight)
