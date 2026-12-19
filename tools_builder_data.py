@@ -10,7 +10,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "builder")
 # infill that reproduces each plate's print-ready file (found by tools_fill_plate.py); others use 20 %
 INFILL = {"Tidbit-Case-v1.4": 15, "Tidbit-Case-Front-v1.3": 15, "Tidbit-Case-Back-v1.4": 15}   # the rest matched 20 %
-SPECIAL = {"greenworks-80v-fan"}   # own print profile (5 walls, 40 %, supports): can't share a plate
+SPECIAL = {"greenworks-80v-fan", "blb479-fan"}   # own print profile (5 walls, 40 %, supports): can't share a plate
 
 
 def stats(path):

@@ -20,6 +20,7 @@ The page shows a preview of every project, its latest change and full history, d
 | Tidbit 2 Computer 32MB case (Waveshare ESP32-P4 7" touch board) | [`tidbit2-computer`](tidbit2-computer) | Not yet |
 | Pi Mesh Backplane Case (Pi 400/500) | [`pi-mesh-case`](pi-mesh-case) | Not yet |
 | A1 mini Poop Bin | [`poop-bin`](poop-bin) | ✓ Yes |
+| Greenworks 80V Blower Fan (BLB479), 9 blades, with fit gauge | [`blb479-fan`](blb479-fan) | Testing |
 | Greenworks 80V Blower Fan (BLB489), MakerWorld design re-sliced | [`greenworks-80v-fan`](greenworks-80v-fan) | Testing |
 | LightShow16 Display Case | [`lightshow16-case`](lightshow16-case) | Not yet |
 | TidyOS Pro XIAO Inline Case (screen soldered on, SD inside) | [`xiao-inline-case`](xiao-inline-case) | Testing |

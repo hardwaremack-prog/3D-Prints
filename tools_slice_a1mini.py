@@ -91,7 +91,7 @@ slowdown_below_layer_time = {F['slow']}
 min_print_speed = 15
 layer_height = 0.2
 first_layer_height = 0.2
-perimeters = 3
+perimeters = {os.environ.get('WALLS','3')}
 top_solid_layers = 5
 bottom_solid_layers = 4
 fill_density = {infill}%
@@ -114,7 +114,11 @@ default_acceleration = 10000
 first_layer_acceleration = 500
 travel_acceleration = 10000
 bridge_acceleration = 5000
-support_material = 0
+support_material = {os.environ.get('SUPPORTS','0')}
+support_material_auto = 1
+support_material_style = organic
+support_material_threshold = 35
+support_material_contact_distance = 0.2
 skirts = 0
 brim_width = {os.environ.get("BRIM", "0")}
 extrusion_width = 0.42
@@ -209,7 +213,7 @@ slice_info = f"""<?xml version="1.0" encoding="UTF-8"?>
     <metadata key="prediction" value="{secs(ptime)}"/>
     <metadata key="weight" value="{fg:.2f}"/>
     <metadata key="outside" value="false"/>
-    <metadata key="support_used" value="false"/>
+    <metadata key="support_used" value="{'true' if os.environ.get("SUPPORTS","0")=="1" else 'false'}"/>
     <metadata key="label_object_enabled" value="false"/>
     <object identify_id="1" name="{label}" skipped="false" />
     <filament id="1" tray_info_idx="{'GFG99' if fil=='PETG' else 'GFL99'}" type="{fil}" color="#FFFFFF" used_m="{fmm/1000:.2f}" used_g="{fg:.2f}" />

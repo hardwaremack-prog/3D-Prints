@@ -3,6 +3,73 @@
   "updated": "2026-12-19",
   "projects": [
     {
+      "id": "blb479-fan",
+      "name": "Greenworks 80V Blower Fan (BLB479)",
+      "tagline": "Replacement impeller for the Greenworks 80V BLB479 (800 CFM) leaf blower, measured from the broken original. 9 blades, 15.0 mm 6-tooth spline. Does not fit the BLB489.",
+      "status": "Testing",
+      "folder": "blb479-fan",
+      "preview": "blb479-fan/images/preview.png",
+      "model": [
+        {
+          "file": "blb479-fan/stl/BLB479-Fan-v1.stl",
+          "color": "#c9ced6",
+          "z": 0
+        }
+      ],
+      "size": "88 x 88 x 35 mm",
+      "material": "PETG only (PLA can break apart at full speed)",
+      "verified": null,
+      "plates": [
+        {
+          "label": "Fan v1 (5 walls, 40% infill, tree supports)",
+          "path": "blb479-fan/plates/BLB479-Fan-v1.3mf",
+          "sd": {
+            "PETG": "blb479-fan/print-ready/BLB479-Fan-v1-5wall-PETG-A1mini.gcode.3mf"
+          },
+          "note": "~2 h 35 min, 47 g PETG"
+        },
+        {
+          "label": "Fit gauge",
+          "path": "blb479-fan/plates/BLB479-Fit-Gauge-v1.3mf",
+          "sd": {
+            "PETG": "blb479-fan/print-ready/BLB479-Fit-Gauge-v1-PETG-A1mini.gcode.3mf"
+          },
+          "note": "~48 min, 15 g. Checks spline, nut and barrel clearance by hand. Never run the motor with it on."
+        },
+        {
+          "label": "Spline test rings (15.0 to 19.0 mm)",
+          "path": "blb479-fan/plates/BLB479-Spline-Test-Rings.3mf",
+          "sd": {
+            "PLA": "blb479-fan/print-ready/BLB479-Spline-Test-Rings-PLA-A1mini.gcode.3mf",
+            "PETG": "blb479-fan/print-ready/BLB479-Spline-Test-Rings-PETG-A1mini.gcode.3mf"
+          },
+          "note": "~1 h, 19 g. Hand fitting only."
+        }
+      ],
+      "files": [
+        {
+          "label": "Fan v1 (STL)",
+          "path": "blb479-fan/stl/BLB479-Fan-v1.stl"
+        },
+        {
+          "label": "Fit gauge (STL)",
+          "path": "blb479-fan/stl/BLB479-Fit-Gauge-v1.stl"
+        },
+        {
+          "label": "Spline test rings (STL)",
+          "path": "blb479-fan/stl/BLB479-Spline-Test-Rings.stl"
+        }
+      ],
+      "changes": [
+        {
+          "date": "2026-12-19",
+          "version": "v1",
+          "text": "First version. The 15.0 mm spline ring and the 88 mm fit gauge both fit the blower. The fan itself has not been printed or run yet. Before using it: spin it by hand with the battery out, then make the first run short, with the housing fully closed, safety glasses on and nobody in front of or beside the blower.",
+          "time": "2026-12-19T00:42-05:00"
+        }
+      ]
+    },
+    {
       "id": "xiao-inline-case",
       "name": "TidyOS Pro XIAO Inline Case",
       "tagline": "Snap case for the XIAO ESP32S3 + Wio-SX1262 with the yellow/blue screen soldered straight onto D2-D5 (no screen wires) and the microSD module inside. For TidyOS Pro 3.6.24 or newer with the OLED set to Inline.",
@@ -2203,5 +2270,5 @@
     }
   ],
   "missing": [],
-  "updated_time": "2026-12-19T00:39-05:00"
+  "updated_time": "2026-12-19T00:42-05:00"
 }
