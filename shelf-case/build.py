@@ -102,8 +102,12 @@ for nm, by in BTN_Y.items():
             + box(fx0-s_,fx1+s_,fe0,fe1,z_ceil-1,z_top+1))
     lid = lid - slot
     hz0, hz1 = (h, h+3.0) if by < BW/2 else (h-3.0, h)
-    lid = lid - box(fx0,fx1,hz0,hz1,z_ceil-0.1,z_ceil+0.6)                   # thinned hinge (1.0 mm)
-    gap_ = 0.0 if nm == 'BOOT' else 0.2       # v3: legs 0.1/0.2 mm longer so they reach the switches
+    # v7: the thinned hinge now ramps in at 45 degrees instead of a sharp step, and the slot ends at the hinge are
+    # rounded, so the bend is spread out instead of cracking at one corner (v6's BOOT flap snapped off there)
+    lid = lid - Manifold.hull(box(fx0,fx1,hz0,hz1,z_ceil-0.1,z_ceil+0.6) + box(fx0,fx1,hz0-0.7,hz1+0.7,z_ceil-0.1,z_ceil-0.09))
+    for xs in (fx0-s_/2, fx1+s_/2):
+        lid = lid - cyl(xs, h, z_ceil-1, z_top+1, 1.0, 24)
+    gap_ = 0.2                                # v7: BOOT now 0.2 mm clear of its switch like EN (v3-v6 BOOT sat right on it, so snapping the lid on pushed down on the switch)
     tip = zt+BTN_H+gap_
     lx = PLX - (0.2 if nm == 'BOOT' else 0.0)   # v5b: BOOT leg 0.3 mm back toward the screen (v4 moved it 0.5 toward USB; EN is right)
     lid = lid + cyl(lx,by,tip,zt+7.6,2.0)                                    # slim leg past the screen edge
@@ -148,7 +152,7 @@ cx_r, cx_l = sdx+SLOT_W/2+COL, sdx-SLOT_W/2-COL
 slot = box(sdx-SLOT_W/2, sdx+SLOT_W/2, yE-1, Y0+0.5, SLOT_Z0, SLOT_Z1)
 collar = box(cx_l, cx_r, yE, wall_out+0.01, 0, z_top)
 # click bumps on the two ends: upright ridges (print cleanly), on base AND lid halves, 45 degree tapered top and bottom
-CAPSNAP = 0.65
+CAPSNAP = 0.9                                           # v7: was 0.65, cap was too loose
 bz0, bz1 = 5.0, z_top-5.0
 def endbump(x, sgn, g=0.0):                             # g = how much bigger (for the matching groove in the cap)
     def prof(h, z):
@@ -166,7 +170,7 @@ bot = bot + (collar ^ lower) - slot - box(sdx-SLOT_W/2, sdx+SLOT_W/2, yE-1, Y0+0
 lid = lid + (collar - lower) - slot
 
 # cap: front plate + two springy arms. Prints front plate down; everything rises straight off the bed.
-CLR, CW = 0.25, 1.26                                    # side clearance, arm thickness (3 lines)
+CLR, CW = 0.15, 1.26                                    # v7: side clearance 0.15 (was 0.25), arm thickness (3 lines)
 PLATE, POCKET = 1.6, 2.5                                # front plate, room past the block for the card's end
 FIT = 0.3                                               # gap between the cap's inner block and the case block
 cz0, cz1 = 0.3, z_top-0.3                               # just inside the case height, so the case still sits flat
@@ -186,12 +190,12 @@ for z0p, z1p in ((SLOT_Z0-0.5, SLOT_Z0+1.4), (SLOT_Z1-1.4, SLOT_Z1+0.5)):   # ke
     cap = cap + box(sdx-SC_W+FIT, sdx+SC_W-FIT, iyP-0.01, yE+SC_D-FIT, z0p, z1p)
 for z0p, z1p in ((SLOT_Z0+FIT, SLOT_Z0+1.4), (SLOT_Z1-1.4, SLOT_Z1-FIT)):
     cap = cap + box(sdx-SLOT_W/2+FIT, sdx+SLOT_W/2-FIT, iyP-0.01, yE+SC_D-FIT, z0p, z1p)
-cap = cap - endbump(cx_r, 1, 0.15+0.1) - endbump(cx_l, -1, 0.15+0.1)                  # grooves: closed ends keep the cap from sliding up/down
+cap = cap - endbump(cx_r, 1, 0.1) - endbump(cx_l, -1, 0.1)                  # grooves: closed ends keep the cap from sliding up/down
 for x, sgn in ((ix0, 1), (ix1, -1)):                    # 0.5 mm lead-in at the mouth
     cs = CrossSection([ccw([(x-sgn*0.5, iy1+0.01), (x+sgn*0.01, iy1+0.01), (x+sgn*0.01, iy1-0.8)])])
     cap = cap - Manifold.extrude(cs, z_top+2).translate((0,0,-1))
     for zr in (2.2, z_top-3.0):                         # crush ribs: 0.1 mm squeeze takes up the side play
-        cap = cap + box(min(x, x+sgn*(CLR+0.1)), max(x, x+sgn*(CLR+0.1)), iyB+0.5, iy1-1.2, zr, zr+0.8)
+        cap = cap + box(min(x, x+sgn*(CLR+0.2)), max(x, x+sgn*(CLR+0.2)), iyB+0.5, iy1-1.2, zr, zr+0.8)
 
 # ================= dummy parts for fit check =================
 esp = box(0,BL,0,BW,zb,zb+BT) + box(-1,7.3,BW/2-4.5,BW/2+4.5,zb+BT,zb+BT+3.2) \

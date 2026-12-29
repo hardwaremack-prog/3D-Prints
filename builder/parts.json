@@ -582,7 +582,7 @@
     },
     {
      "stl": "builder/parts/Shelf-Case-2.stl",
-     "w": 26.8,
+     "w": 26.6,
      "d": 23.3,
      "h": 10.2
     },
@@ -599,12 +599,12 @@
    ],
    "infill": 20,
    "minutes": {
-    "PLA": 66,
+    "PLA": 67,
     "PETG": 81
    },
    "grams": {
-    "PLA": 27.7,
-    "PETG": 27.5
+    "PLA": 27.6,
+    "PETG": 27.4
    },
    "verified": false
   },
@@ -622,7 +622,7 @@
     },
     {
      "stl": "builder/parts/Shelf-Case-lid-and-cap-2.stl",
-     "w": 26.8,
+     "w": 26.6,
      "d": 23.3,
      "h": 10.2
     }
@@ -666,7 +666,7 @@
    },
    "grams": {
     "PLA": 9.4,
-    "PETG": 9.4
+    "PETG": 9.3
    },
    "verified": false
   },
@@ -678,7 +678,7 @@
    "parts": [
     {
      "stl": "builder/parts/Shelf-Case-SD-cap-only-1.stl",
-     "w": 26.8,
+     "w": 26.6,
      "d": 23.3,
      "h": 10.2
     }
@@ -693,8 +693,8 @@
     "PETG": 12
    },
    "grams": {
-    "PLA": 3.1,
-    "PETG": 3.1
+    "PLA": 3.0,
+    "PETG": 3.0
    },
    "verified": false
   },

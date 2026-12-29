@@ -4,6 +4,10 @@ Snap-together case for the NodeMCU-32S with the OLED soldered on its pins (Tidbi
 
 Page: https://hardwaremack-prog.github.io/3D-Prints/changelog.html?p=shelf-case
 
+## v7 (2026-12-29 09:31 ET)
+
+NOT TEST PRINTED YET. From your v6 test print (lid snap good, SD ledge fixed): the BOOT button flap snapped off at its hinge when the lid was pushed on, and the SD cap was too loose. BOOT leg now has 0.2 mm of room above its switch like EN (before it sat right on the switch, so snapping the lid on bent the flap). Both button hinges are stronger: the thin part slopes in instead of a sharp step, and the slots end in small round holes so a crack can't start at a square corner. SD cap is tighter: click bumps 0.9 mm (was 0.65), less side play, harder-squeezing ribs. Lid and cap changed; the v6 base still fits, so the Lid + SD cap print is enough.
+
 ## v6 (2026-12-19 00:44 ET)
 
 NOT TEST PRINTED YET. Fixed the real cause of the stringy SD ledge: on both the base and the lid it started more than 4 mm above the plate and stuck out 6 mm over nothing, so its first layer was printed in mid-air. It is now a solid block that starts right on the plate in both halves, with no overhang. The SD cap is redesigned to match: a front plate with two springy side arms that click onto the ends of the block, keys that stop it sliding up or down, plugs that fill the finger scoops, and a lip on each side to pull it off. Screen window, buttons, SHELF and card slot are unchanged. Base, lid and cap all changed: reprint all three, v5 and v6 parts don't mix.

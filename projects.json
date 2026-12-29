@@ -1,6 +1,6 @@
 {
   "printer": "Bambu Lab A1 mini (180 x 180 x 180 mm)",
-  "updated": "2026-12-22",
+  "updated": "2026-12-29",
   "projects": [
     {
       "id": "blb479-fan",
@@ -942,25 +942,25 @@
       "tagline": "Snap-together case for the NodeMCU-32S with the OLED soldered on its pins (Tidbit Stacked Screen standard) + microSD module, with a pop-on cap that shields the SD card, EN/BOOT flex buttons and SHELF on the lid.",
       "status": "Testing",
       "folder": "shelf-case",
-      "preview": "shelf-case/images/preview.png?v=6",
+      "preview": "shelf-case/images/preview.png?v=7",
       "model": [
         {
-          "file": "shelf-case/stl/assembled/base.stl?v=6",
+          "file": "shelf-case/stl/assembled/base.stl?v=7",
           "color": "#9fc3e8",
           "z": 0
         },
         {
-          "file": "shelf-case/stl/assembled/lid.stl?v=6",
+          "file": "shelf-case/stl/assembled/lid.stl?v=7",
           "color": "#9fc3e8",
           "z": 0
         },
         {
-          "file": "shelf-case/stl/assembled/sd-cap.stl?v=6",
+          "file": "shelf-case/stl/assembled/sd-cap.stl?v=7",
           "color": "#7fb0e0",
           "z": 0
         },
         {
-          "file": "shelf-case/stl/assembled/screen.stl?v=6",
+          "file": "shelf-case/stl/assembled/screen.stl?v=7",
           "color": "#223f9a",
           "z": 0
         }
@@ -975,7 +975,7 @@
             "PLA": "shelf-case/print-ready/Shelf-Case-PLA-A1mini.gcode.3mf",
             "PETG": "shelf-case/print-ready/Shelf-Case-PETG-A1mini.gcode.3mf"
           },
-          "note": "~1 h 6 min-1 h 21 min, 28 g"
+          "note": "~1 h 7 min-1 h 21 min, 28 g"
         },
         {
           "label": "Lid + SD cap only, not test printed yet",
@@ -1020,7 +1020,7 @@
             "PLA": "shelf-case/print-ready/Shelf-Case-x2-PLA-A1mini.gcode.3mf",
             "PETG": "shelf-case/print-ready/Shelf-Case-x2-PETG-A1mini.gcode.3mf"
           },
-          "note": "2 at once, one job: ~2 h 11 min-2 h 40 min, 55 g"
+          "note": "2 at once, one job: ~2 h 12 min-2 h 41 min, 55 g"
         },
         {
           "label": "Fill the plate: 3 \u00d7 Case (base + lid + SD cap), not test printed yet",
@@ -1029,7 +1029,7 @@
             "PLA": "shelf-case/print-ready/Shelf-Case-x3-PLA-A1mini.gcode.3mf",
             "PETG": "shelf-case/print-ready/Shelf-Case-x3-PETG-A1mini.gcode.3mf"
           },
-          "note": "3 at once, one job: ~3 h 17 min-4 h 1 min, 83 g. Tight fit: wash the plate first"
+          "note": "3 at once, one job: ~3 h 18 min-4 h 1 min, 83 g. Tight fit: wash the plate first"
         }
       ],
       "files": [
@@ -1051,6 +1051,12 @@
         }
       ],
       "changes": [
+        {
+          "date": "2026-12-29",
+          "version": "v7",
+          "time": "2026-12-29T09:31-05:00",
+          "text": "NOT TEST PRINTED YET. From your v6 test print (lid snap good, SD ledge fixed): the BOOT button flap snapped off at its hinge when the lid was pushed on, and the SD cap was too loose. BOOT leg now has 0.2 mm of room above its switch like EN (before it sat right on the switch, so snapping the lid on bent the flap). Both button hinges are stronger: the thin part slopes in instead of a sharp step, and the slots end in small round holes so a crack can't start at a square corner. SD cap is tighter: click bumps 0.9 mm (was 0.65), less side play, harder-squeezing ribs. Lid and cap changed; the v6 base still fits, so the Lid + SD cap print is enough."
+        },
         {
           "date": "2026-12-19",
           "version": "v6",
@@ -1115,15 +1121,15 @@
           "label": "Parts as printed",
           "parts": [
             {
-              "file": "shelf-case/stl/Shelf-Case-base.stl?v=6",
+              "file": "shelf-case/stl/Shelf-Case-base.stl?v=7",
               "color": "#9fc3e8"
             },
             {
-              "file": "shelf-case/stl/Shelf-Case-lid.stl?v=6",
+              "file": "shelf-case/stl/Shelf-Case-lid.stl?v=7",
               "color": "#9fc3e8"
             },
             {
-              "file": "shelf-case/stl/Shelf-Case-SD-cap.stl?v=6",
+              "file": "shelf-case/stl/Shelf-Case-SD-cap.stl?v=7",
               "color": "#9fc3e8"
             }
           ]
@@ -2281,5 +2287,5 @@
     }
   ],
   "missing": [],
-  "updated_time": "2026-12-22T11:06-05:00"
+  "updated_time": "2026-12-29T09:31-05:00"
 }
