@@ -1,6 +1,6 @@
 {
   "printer": "Bambu Lab A1 mini (180 x 180 x 180 mm)",
-  "updated": "2026-12-29",
+  "updated": "2026-12-31",
   "projects": [
     {
       "id": "blb479-fan",
@@ -940,7 +940,7 @@
       "id": "shelf-case",
       "name": "The Shelf Case",
       "tagline": "Snap-together case for the NodeMCU-32S with the OLED soldered on its pins (Tidbit Stacked Screen standard) + microSD module, with a pop-on cap that shields the SD card, EN/BOOT flex buttons and SHELF on the lid.",
-      "status": "Testing",
+      "status": "Done",
       "folder": "shelf-case",
       "preview": "shelf-case/images/preview.png?v=7",
       "model": [
@@ -969,7 +969,7 @@
       "material": "Clear PETG, or PLA",
       "plates": [
         {
-          "label": "Case (base + lid + SD cap), not test printed yet",
+          "label": "Case (base + lid + SD cap)",
           "path": "shelf-case/plates/Shelf-Case.3mf",
           "sd": {
             "PLA": "shelf-case/print-ready/Shelf-Case-PLA-A1mini.gcode.3mf",
@@ -978,7 +978,7 @@
           "note": "~1 h 7 min-1 h 21 min, 28 g"
         },
         {
-          "label": "Lid + SD cap only, not test printed yet",
+          "label": "Lid + SD cap only",
           "path": "shelf-case/plates/Shelf-Case-lid-and-cap.3mf",
           "sd": {
             "PLA": "shelf-case/print-ready/Shelf-Case-lid-and-cap-PLA-A1mini.gcode.3mf",
@@ -987,7 +987,7 @@
           "note": "~32 min-38 min, 12 g"
         },
         {
-          "label": "Lid only, not test printed yet",
+          "label": "Lid only",
           "path": "shelf-case/plates/Shelf-Case-lid-only.3mf",
           "sd": {
             "PLA": "shelf-case/print-ready/Shelf-Case-lid-only-PLA-A1mini.gcode.3mf",
@@ -996,7 +996,7 @@
           "note": "~23 min-28 min, 9 g"
         },
         {
-          "label": "SD cap only, not test printed yet",
+          "label": "SD cap only",
           "path": "shelf-case/plates/Shelf-Case-SD-cap-only.3mf",
           "sd": {
             "PLA": "shelf-case/print-ready/Shelf-Case-SD-cap-only-PLA-A1mini.gcode.3mf",
@@ -1005,7 +1005,7 @@
           "note": "~11 min-12 min, 3 g"
         },
         {
-          "label": "Base only, not test printed yet",
+          "label": "Base only",
           "path": "shelf-case/plates/Shelf-Case-base-only.3mf",
           "sd": {
             "PLA": "shelf-case/print-ready/Shelf-Case-base-only-PLA-A1mini.gcode.3mf",
@@ -1014,7 +1014,7 @@
           "note": "~34 min-42 min, 15 g"
         },
         {
-          "label": "Fill the plate: 2 \u00d7 Case (base + lid + SD cap), not test printed yet",
+          "label": "Fill the plate: 2 \u00d7 Case (base + lid + SD cap)",
           "path": "shelf-case/plates/Shelf-Case-x2.3mf",
           "sd": {
             "PLA": "shelf-case/print-ready/Shelf-Case-x2-PLA-A1mini.gcode.3mf",
@@ -1051,6 +1051,12 @@
         }
       ],
       "changes": [
+        {
+          "date": "2026-12-31",
+          "version": "v7",
+          "time": "2026-12-31T19:59-05:00",
+          "text": "Verified on the A1 mini: v7 printed and confirmed working. SD ledge clean, SD cap holds, lid snaps on secure, EN and BOOT buttons work. The 3x plate is the same v7 parts but hasn't been test printed as a full plate."
+        },
         {
           "date": "2026-12-29",
           "version": "v7",
@@ -1134,7 +1140,12 @@
             }
           ]
         }
-      ]
+      ],
+      "verified": {
+        "date": "2026-12-31",
+        "time": "2026-12-31T19:59-05:00",
+        "note": "v7 printed on the A1 mini and confirmed working: the SD ledge prints clean, the SD cap clicks on and holds, the lid snaps on secure, and both EN and BOOT buttons press without the flaps breaking."
+      }
     },
     {
       "id": "heltec-v3-case",
@@ -2287,5 +2298,5 @@
     }
   ],
   "missing": [],
-  "updated_time": "2026-12-29T09:31-05:00"
+  "updated_time": "2026-12-31T19:59-05:00"
 }
